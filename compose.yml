@@ -1,6 +1,6 @@
 services:
   app:
-    container_name: skeleton-app
+    container_name: portal-juridico-app
     build:
       context: .
       dockerfile: ./devops/dev/php/Dockerfile
@@ -8,28 +8,13 @@ services:
     volumes:
       - ./:/var/www/html:${CHACHED_VOLUMES:-cached}
     networks:
-      - skeleton-network
+      - portal-juridico-network
     depends_on:
       mysql:
         condition: service_healthy
-
-  worker:
-    container_name: skeleton-worker
-    build:
-      context: .
-      dockerfile: ./devops/dev/php/Dockerfile
-    restart: unless-stopped
-    volumes:
-      - ./:/var/www/html:${CHACHED_VOLUMES:-cached}
-    networks:
-      - skeleton-network
-    depends_on:
-      mysql:
-        condition: service_healthy
-    command: bin/start-workers
 
   nginx:
-    container_name: skeleton-webserver
+    container_name: portal-juridico-webserver
     image: nginx:alpine
     restart: unless-stopped
     ports:
@@ -40,19 +25,19 @@ services:
     depends_on:
       - app
     networks:
-      - skeleton-network
+      - portal-juridico-network
     extra_hosts:
-      - 'skeleton.test:host-gateway'
+      - 'portal-juridico.test:host-gateway'
 
   mysql:
-    container_name: skeleton-database
+    container_name: portal-juridico-database
     image: mysql:9.7
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: skeleton
-      MYSQL_PASSWORD: skeleton
-      MYSQL_USER: skeleton
+      MYSQL_DATABASE: portaljuridico
+      MYSQL_PASSWORD: portaljuridico
+      MYSQL_USER: portaljuridico
     volumes:
       - mysql-data:/var/lib/mysql
     ports:
@@ -63,16 +48,16 @@ services:
       timeout: 5s
       retries: 3
     networks:
-      - skeleton-network
+      - portal-juridico-network
 
   redis:
-    container_name: skeleton-redis
+    container_name: portal-juridico-redis
     image: redis:alpine
     networks:
-      - skeleton-network
+      - portal-juridico-network
 
 networks:
-  skeleton-network:
+  portal-juridico-network:
     driver: bridge
 
 volumes:

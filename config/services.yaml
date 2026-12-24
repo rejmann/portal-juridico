@@ -21,9 +21,9 @@ services:
         resource: '../src/App/Controller/**/*Controller.php'
         tags: ['controller.service_arguments']
 
-    Skeleton\:
-        resource: '../src/Skeleton'
-        exclude: '../src/Skeleton/**/{*DTO.php,*Exception.php}'
+    PortalJuridico\:
+        resource: '../src/PortalJuridico'
+        exclude: '../src/PortalJuridico/**/{*DTO.php,*Exception.php}'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

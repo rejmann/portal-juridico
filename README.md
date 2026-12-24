@@ -1,6 +1,6 @@
-# Skeleton Project
+# PortalJuridico Project
 
-Um skeleton (template) de projeto PHP moderno usando Symfony 7.4 com Docker, ferramentas de qualidade de código e ambiente de desenvolvimento completo.
+Um template (template) de projeto PHP moderno usando Symfony 7.4 com Docker, ferramentas de qualidade de código e ambiente de desenvolvimento completo.
 
 ## 📋 Visão Geral
 
@@ -34,7 +34,7 @@ Este projeto é um template base para desenvolvimento de aplicações web usando
 
 ### 📌 Política de Versões (Symfony LTS)
 
-Este skeleton utiliza **somente versões LTS (Long-Term Support) do Symfony**, atualmente a **7.4**, com correções de bugs até novembro de 2028 e de segurança até novembro de 2029.
+Este projeto utiliza **somente versões LTS (Long-Term Support) do Symfony**, atualmente a **7.4**, com correções de bugs até novembro de 2028 e de segurança até novembro de 2029.
 
 A versão é travada em dois pontos do `composer.json`:
 
@@ -57,7 +57,7 @@ Ao atualizar dependências:
 ### 1. Clone o projeto
 ```bash
 git clone <repository-url>
-cd skeleton
+cd portal-juridico
 ```
 
 ### 2. Configuração inicial
@@ -77,7 +77,7 @@ Este comando irá:
 
 ### 3. Acesso à aplicação
 Após a instalação, a aplicação estará disponível em:
-- **Web**: http://skeleton.test:8080 ou http://localhost:8080
+- **Web**: http://portal-juridico.test:8080 ou http://localhost:8080
 - **MySQL**: localhost:3310
 - **Redis**: localhost:6379
 
@@ -88,10 +88,6 @@ O projeto utiliza os seguintes serviços Docker:
 ### app
 - Container principal da aplicação PHP-FPM
 - Base: PHP 8.5-FPM com extensões necessárias
-
-### worker
-- Container para processamento de filas/workers
-- Executa jobs assíncronos via Symfony Messenger
 
 ### nginx
 - Servidor web
@@ -123,10 +119,10 @@ O projeto utiliza os seguintes serviços Docker:
 ## 📁 Estrutura do Projeto
 
 ```
-skeleton/
+portal-juridico/
 ├── src/
 │   ├── App/           # Código da aplicação principal
-│   └── Skeleton/      # Módulos/domínios específicos
+│   └── PortalJuridico/      # Módulos/domínios específicos
 ├── config/            # Configurações do Symfony
 ├── templates/         # Templates Twig
 ├── tests/            # Testes automatizados
@@ -205,28 +201,12 @@ As principais variáveis estão no arquivo `.env`:
 ```env
 APP_ENV=dev                    # Ambiente (dev/prod)
 APP_SECRET=<secret>            # Chave secreta do Symfony
-APP_DOMAIN=skeleton.test       # Domínio da aplicação
+APP_DOMAIN=portal-juridico.test       # Domínio da aplicação
 APP_PORT=8080                  # Porta da aplicação
 DATABASE_URL=mysql://...       # URL do banco de dados
 REDIS_URL=redis://redis        # URL do Redis
 MAILER_DSN=null://null         # Configuração do mailer
 ```
-
-## 🚀 Deploy e Produção
-
-### Workers e Crons
-```bash
-# Iniciar workers supervisor (executar como root)
-make start-crons
-```
-
-### Considerações para Produção
-- Configurar `APP_ENV=prod`
-- Definir `APP_SECRET` seguro
-- Configurar `MAILER_DSN` apropriado
-- Configurar volumes persistentes para uploads
-- Configurar backup do banco de dados
-- Configurar monitoramento e logs
 
 ## 🤝 Contribuição
 
@@ -262,7 +242,7 @@ docker compose up -d --remove-orphans
 - Verificar logs: `docker compose logs mysql`
 
 **Site não carrega:**
-- Verificar se foi adicionado ao `/etc/hosts`: `127.0.0.1 skeleton.test`
+- Verificar se foi adicionado ao `/etc/hosts`: `127.0.0.1 portal-juridico.test`
 - Verificar se a porta 8080 está livre
 
 ### Comandos Úteis de Debug
