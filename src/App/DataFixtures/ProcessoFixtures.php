@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\DataFixtures\Movimentacao\TipoFixtures;
 use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Override;
 use PortalJuridico\Assunto;
@@ -17,13 +18,25 @@ use PortalJuridico\Processo;
 use PortalJuridico\SituacaoRepository;
 use ReflectionProperty;
 
-class ProcessoFixtures extends Fixture
+class ProcessoFixtures extends Fixture implements DependentFixtureInterface
 {
     private const int QUANTIDADE_MAXIMA = 22;
 
     public function __construct(
         private readonly SituacaoRepository $situacaoRepository,
     ) {
+    }
+
+    #[Override]
+    public function getDependencies(): array
+    {
+        return [
+            ClasseFixtures::class,
+            AssuntoFixtures::class,
+            TipoFixtures::class,
+            PoloFixtures::class,
+            ParteFixtures::class,
+        ];
     }
 
     #[Override]
