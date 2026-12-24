@@ -89,10 +89,6 @@ O projeto utiliza os seguintes serviços Docker:
 - Container principal da aplicação PHP-FPM
 - Base: PHP 8.5-FPM com extensões necessárias
 
-### worker
-- Container para processamento de filas/workers
-- Executa jobs assíncronos via Symfony Messenger
-
 ### nginx
 - Servidor web
 - Proxy reverso para a aplicação PHP
@@ -211,22 +207,6 @@ DATABASE_URL=mysql://...       # URL do banco de dados
 REDIS_URL=redis://redis        # URL do Redis
 MAILER_DSN=null://null         # Configuração do mailer
 ```
-
-## 🚀 Deploy e Produção
-
-### Workers e Crons
-```bash
-# Iniciar workers supervisor (executar como root)
-make start-crons
-```
-
-### Considerações para Produção
-- Configurar `APP_ENV=prod`
-- Definir `APP_SECRET` seguro
-- Configurar `MAILER_DSN` apropriado
-- Configurar volumes persistentes para uploads
-- Configurar backup do banco de dados
-- Configurar monitoramento e logs
 
 ## 🤝 Contribuição
 

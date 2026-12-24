@@ -13,21 +13,6 @@ services:
       mysql:
         condition: service_healthy
 
-  worker:
-    container_name: portal-juridico-worker
-    build:
-      context: .
-      dockerfile: ./devops/dev/php/Dockerfile
-    restart: unless-stopped
-    volumes:
-      - ./:/var/www/html:${CHACHED_VOLUMES:-cached}
-    networks:
-      - portal-juridico-network
-    depends_on:
-      mysql:
-        condition: service_healthy
-    command: bin/start-workers
-
   nginx:
     container_name: portal-juridico-webserver
     image: nginx:alpine

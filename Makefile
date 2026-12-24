@@ -81,9 +81,3 @@ check:
 tests:
 	cli/run-at-container ./cli/tests
 
-
-##### Deploy #####
-
-# executar como root para supervisor funcionar
-start-crons:
-	docker compose exec --user root worker bin/supervisorctl start crons:
