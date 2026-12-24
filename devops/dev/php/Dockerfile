@@ -1,3 +1,12 @@
+FROM node:lts-slim AS assets
+
+COPY --chown=www-data:www-data ./package*.json /var/www/html/
+WORKDIR /var/www/html
+
+RUN npm install --pure-lockfile
+
+COPY --chown=www-data:www-data ./assets /var/www/html/assets
+
 FROM php:8.5-fpm
 
 ENV TZ=America/Sao_Paulo
