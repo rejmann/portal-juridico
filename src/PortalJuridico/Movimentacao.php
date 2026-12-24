@@ -2,6 +2,7 @@
 
 namespace PortalJuridico;
 
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\ManyToOne;
@@ -15,6 +16,9 @@ class Movimentacao
     #[ORM\Column]
     public private(set) int $id;
 
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    public private(set) DateTimeImmutable $dataMovimentacao;
+
     public function __construct(
         #[ManyToOne(targetEntity: Processo::class, inversedBy: 'movimentacoes')]
         #[ORM\JoinColumn(nullable: false)]
@@ -25,5 +29,6 @@ class Movimentacao
         #[ORM\JoinColumn(nullable: false)]
         public private(set) Tipo $tipo,
     ) {
+        $this->dataMovimentacao = new DateTimeImmutable();
     }
 }
