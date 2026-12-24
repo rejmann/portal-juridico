@@ -6,7 +6,8 @@ use DateTimeImmutable;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\ORM\Mapping\OneToOne;
+use Doctrine\ORM\Mapping\JoinColumn;
+use Doctrine\ORM\Mapping\ManyToOne;
 
 #[ORM\Entity]
 class Processo
@@ -29,13 +30,16 @@ class Processo
     public function __construct(
         #[ORM\Column(length: 30)]
         public private(set) string $numero,
-        #[ORM\Column(length: 200)]
+        #[ORM\Column(type: Types::TEXT)]
         public private(set) string $descricao,
-        #[OneToOne(targetEntity: Classe::class)]
+        #[ManyToOne(targetEntity: Classe::class)]
+        #[JoinColumn(nullable: false)]
         public private(set) Classe $classe,
-        #[OneToOne(targetEntity: Assunto::class)]
+        #[ManyToOne(targetEntity: Assunto::class)]
+        #[JoinColumn(nullable: false)]
         public private(set) Assunto $assunto,
-        #[OneToOne(targetEntity: Situacao::class)]
+        #[ManyToOne(targetEntity: Situacao::class)]
+        #[JoinColumn(nullable: false)]
         public private(set) Situacao $situacao,
     ) {
         $this->dataDistribuicao = new DateTimeImmutable();
