@@ -6,6 +6,7 @@ use DateTimeImmutable;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\ORM\Mapping\OneToOne;
 
 #[ORM\Entity]
 class Processo
@@ -30,6 +31,12 @@ class Processo
         public private(set) string $numero,
         #[ORM\Column(length: 200)]
         public private(set) string $descricao,
+        #[OneToOne(targetEntity: Classe::class)]
+        public private(set) Classe $classe,
+        #[OneToOne(targetEntity: Assunto::class)]
+        public private(set) Assunto $assunto,
+        #[OneToOne(targetEntity: Situacao::class)]
+        public private(set) Situacao $situacao,
     ) {
         $this->dataDistribuicao = new DateTimeImmutable();
     }
