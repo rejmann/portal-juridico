@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20261224031545 extends AbstractMigration
+final class Version20261224180758 extends AbstractMigration
 {
     private const array SITUACOES = [
         'Em andamento',
