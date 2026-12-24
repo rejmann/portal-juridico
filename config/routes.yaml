@@ -2,5 +2,5 @@ controllers:
   resource:
     path: ../src/App/Controller/
     namespace: App\Controller
-  prefix: /app
+  prefix: /
   type: attribute
