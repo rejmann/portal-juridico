@@ -14,7 +14,7 @@ class PoloFixtures extends Fixture
     public const string POLO_TERCEIRO =  'Terceiro';
     public const string POLO_INTERESSADO = 'Interessado';
 
-    private const array POLOS = [
+    public const array POLOS = [
         self::POLO_AUTOR,
         self::POLO_REU,
         self::POLO_TERCEIRO,

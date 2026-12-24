@@ -42,6 +42,8 @@ migrate: ## run migrations
 migrations-check: ## Display migrations execution status
 	cli/console doctrine:migrations:status
 
+fixtures: ## append fake data into database for local tests
+	cli/console doctrine:fixtures:load --append
 
 ##### static analysis #####
 ## Back-end

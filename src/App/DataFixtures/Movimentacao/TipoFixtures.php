@@ -15,7 +15,7 @@ class TipoFixtures extends Fixture
     public const string TIPO_JUNTADA = 'Juntada';
     public const string TIPO_CONCLUSAO = 'Conclusão';
 
-    private const array TIPOS = [
+    public const array TIPOS = [
         self::TIPO_DESPACHO,
         self::TIPO_DECISAO,
         self::TIPO_SENTENCA,
