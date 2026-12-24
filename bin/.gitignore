@@ -1,7 +1,6 @@
 *
 !console
 !.gitignore
-!start-workers
 !decrypt-env
 !deploy-decrypt-env
 !encrypt-env

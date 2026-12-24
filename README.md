@@ -34,7 +34,7 @@ Este projeto é um template base para desenvolvimento de aplicações web usando
 
 ### 📌 Política de Versões (Symfony LTS)
 
-Este skeleton utiliza **somente versões LTS (Long-Term Support) do Symfony**, atualmente a **7.4**, com correções de bugs até novembro de 2028 e de segurança até novembro de 2029.
+Este projeto utiliza **somente versões LTS (Long-Term Support) do Symfony**, atualmente a **7.4**, com correções de bugs até novembro de 2028 e de segurança até novembro de 2029.
 
 A versão é travada em dois pontos do `composer.json`:
 
