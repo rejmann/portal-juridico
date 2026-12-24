@@ -31,32 +31,28 @@ class ProcessoFixtures extends Fixture
     {
         $situacoes = $this->situacaoRepository->buscarTodos();
 
-        /** @var Classe */
         $classe = $this->getReference(
             name: ClasseFixtures::CLASSE_ACAO_CIVIL_PUBLICA,
-            class: ClasseFixtures::class,
+            class: Classe::class,
         );
 
-        /** @var Assunto */
         $assunto = $this->getReference(
             name: AssuntoFixtures::ASSUNTO_RESPONSABILIDADE_CIVIL,
-            class: AssuntoFixtures::class,
+            class: Assunto::class,
         );
 
         $tipos = $this->getTipos();
 
         $polos = $this->getPolos();
 
-        /** @var Parte */
         $parteDinoSauro = $this->getReference(
             name: ParteFixtures::PARTE_DINO_SAURO,
-            class: ParteFixtures::class,
+            class: Parte::class,
         );
 
-        /** @var Parte */
         $parteArmandoGuerra = $this->getReference(
             name: ParteFixtures::PARTE_ARMANDO_GUERRA,
-            class: ParteFixtures::class,
+            class: Parte::class,
         );
 
         foreach (range(1, self::QUANTIDADE_MAXIMA) as $i) {
@@ -100,7 +96,7 @@ class ProcessoFixtures extends Fixture
         return array_map(
             callback: fn (string $tipo) => $this->getReference(
                 name: $tipo,
-                class: TipoFixtures::class,
+                class: Tipo::class,
             ),
             array: TipoFixtures::TIPOS,
         );
@@ -113,7 +109,7 @@ class ProcessoFixtures extends Fixture
         return array_map(
             callback: fn (string $polo) => $this->getReference(
                 name: $polo,
-                class: PoloFixtures::class,
+                class: Polo::class,
             ),
             array: PoloFixtures::POLOS,
         );
