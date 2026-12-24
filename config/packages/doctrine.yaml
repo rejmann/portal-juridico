@@ -17,8 +17,8 @@ doctrine:
             App:
                 type: attribute
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Skeleton'
-                prefix: 'Skeleton'
+                dir: '%kernel.project_dir%/src/PortalJuridico'
+                prefix: 'PortalJuridico'
 
 when@test:
     doctrine:

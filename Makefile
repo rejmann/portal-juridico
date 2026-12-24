@@ -24,7 +24,7 @@ docker-up: ## start the dev server
 up: docker-up composer-install migrate fix-permissions ## prepare and start the dev server
 
 setup: env git/hooks/pre-commit up ## initialize the project
-	grep -qxF '127.0.0.1	skeleton.test' /etc/hosts || echo '127.0.0.1	skeleton.test' | sudo tee -a /etc/hosts
+	grep -qxF '127.0.0.1	portal-juridico.test' /etc/hosts || echo '127.0.0.1	portal-juridico.test' | sudo tee -a /etc/hosts
 
 
 ##### Doctrine #####
