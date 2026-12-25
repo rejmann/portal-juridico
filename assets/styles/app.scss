@@ -6,11 +6,21 @@ $body-secondary-color: #5a6480;
 $border-color: #e1e5ee;
 $danger-bg-subtle: #f8d7da;
 
+$border-radius-sm: 6px;
+$border-radius: 10px;
+$border-radius-lg: 16px;
+
+$pj-accent: #0bc0ef;
+
+$focus-ring-width: 3px;
+$focus-ring-color: rgba($pj-accent, .5);
+$input-focus-border-color: $primary;
+
 @import 'bootstrap';
 
 :root {
   --pj-navy: #061a3f;
-  --pj-accent: #0bc0ef;
+  --pj-accent: #{$pj-accent};
   --pj-surface: #ffffff;
   --pj-primary-subtle: #cff4fc;
   --pj-favorito-color: #ca6510;
