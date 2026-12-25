@@ -1,0 +1,10 @@
+{% props text, variant = 'primary', size = null %}
+
+<button
+    {{ attributes.defaults({
+        type: 'button',
+        class: 'btn btn-' ~ variant ~ (size ? ' btn-' ~ size)
+    }) }}
+>
+    {{ text }}
+</button>
