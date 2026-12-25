@@ -16,6 +16,15 @@ $focus-ring-width: 3px;
 $focus-ring-color: rgba($pj-accent, .5);
 $input-focus-border-color: $primary;
 
+$enable-rfs: false;
+$font-weight-semibold: 600;
+$font-family-base: "Inter", sans-serif;
+$headings-font-family: "Outfit", sans-serif;
+$headings-font-weight: $font-weight-semibold;
+$h1-font-size: 32px;
+$h2-font-size: 24px;
+$h3-font-size: 18px;
+
 @import 'bootstrap';
 
 :root {
@@ -33,4 +42,18 @@ $input-focus-border-color: $primary;
   --pj-situacao-baixado-bg: #d1e7dd;
   --pj-situacao-baixado-color: #0f5132;
   --pj-danger-text: #842029;
+}
+
+h1 {
+  line-height: 40px;
+  letter-spacing: -.5px;
+}
+
+h2 {
+  line-height: 32px;
+  letter-spacing: -.25px;
+}
+
+h3 {
+  line-height: 24px;
 }
