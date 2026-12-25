@@ -45,6 +45,8 @@ $btn-line-height: 20px;
   --pj-situacao-aguardando-color: #664d03;
   --pj-situacao-baixado-bg: #d1e7dd;
   --pj-situacao-baixado-color: #0f5132;
+  --pj-situacao-suspenso-bg: #e2e3e5;
+  --pj-situacao-suspenso-color: #41464b;
   --pj-danger-text: #842029;
 }
 
@@ -60,4 +62,11 @@ h2 {
 
 h3 {
   line-height: 24px;
+}
+
+@each $situacao in (andamento, aguardando, baixado, suspenso) {
+  .badge-situacao-#{$situacao} {
+    --bs-badge-color: var(--pj-situacao-#{$situacao}-color);
+    background-color: var(--pj-situacao-#{$situacao}-bg);
+  }
 }
