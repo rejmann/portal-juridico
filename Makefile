@@ -21,7 +21,7 @@ composer-install: ## run composer install
 docker-up: ## start the dev server
 	docker compose up -d --remove-orphans
 
-up: docker-up composer-install migrate fix-permissions ## prepare and start the dev server
+up: docker-up composer-install migrate sass-build fix-permissions ## prepare and start the dev server
 
 setup: env git/hooks/pre-commit up ## initialize the project
 	grep -qxF '127.0.0.1	portal-juridico.test' /etc/hosts || echo '127.0.0.1	portal-juridico.test' | sudo tee -a /etc/hosts
@@ -44,6 +44,14 @@ migrations-check: ## Display migrations execution status
 
 fixtures: ## append fake data into database for local tests
 	cli/console doctrine:fixtures:load --append
+
+##### Assets #####
+sass-build: ## compile the scss files once
+	cli/console sass:build
+
+sass-watch: ## compile the scss files on every change (keep it running)
+	cli/console sass:build --watch
+
 
 ##### static analysis #####
 ## Back-end
