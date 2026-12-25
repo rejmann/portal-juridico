@@ -1,0 +1,7 @@
+{% props padding = true %}
+
+<div {{ attributes.defaults({ class: 'card shadow-sm' ~ (not padding ? ' overflow-hidden') }) }}>
+    <div class="{{ padding ? 'card-body' : 'table-responsive' }}">
+        {% block content %}{% endblock %}
+    </div>
+</div>

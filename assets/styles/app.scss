@@ -29,6 +29,14 @@ $btn-font-size: 14px;
 $btn-font-weight: $font-weight-semibold;
 $btn-line-height: 20px;
 
+$card-bg: #ffffff;
+$card-border-width: 0;
+$card-border-radius: $border-radius-lg;
+$card-spacer-x: 24px;
+$card-spacer-y: 24px;
+
+$table-bg: transparent;
+
 @import 'bootstrap';
 
 :root {
