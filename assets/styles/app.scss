@@ -28,6 +28,13 @@ $h3-font-size: 18px;
 $btn-font-size: 14px;
 $btn-font-weight: $font-weight-semibold;
 $btn-line-height: 20px;
+$btn-padding-y: 11px;
+$btn-padding-x: 17px;
+
+$badge-font-size: 12px;
+$badge-font-weight: 500;
+$badge-padding-y: 4px;
+$badge-padding-x: 10px;
 
 $card-bg: #ffffff;
 $card-border-width: 0;
@@ -70,6 +77,36 @@ h2 {
 
 h3 {
   line-height: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-outline-primary {
+  --bs-btn-bg: var(--pj-surface);
+  --bs-btn-border-color: var(--pj-input-border);
+  --bs-btn-hover-color: #{$primary};
+  --bs-btn-hover-bg: var(--pj-primary-subtle);
+  --bs-btn-hover-border-color: var(--pj-input-border);
+  --bs-btn-active-color: #{$primary};
+  --bs-btn-active-bg: var(--pj-primary-subtle);
+  --bs-btn-active-border-color: var(--pj-input-border);
+}
+
+.btn-icon {
+  --bs-btn-color: var(--pj-muted);
+  --bs-btn-hover-color: var(--pj-favorito-color);
+  --bs-btn-padding-y: 7px;
+  --bs-btn-padding-x: 7px;
+}
+
+.badge {
+  gap: 6px;
+  line-height: 16px;
 }
 
 @each $situacao in (andamento, aguardando, baixado, suspenso) {
