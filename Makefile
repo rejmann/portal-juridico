@@ -18,10 +18,13 @@ fix-permissions: ## fix directories and file permissions
 composer-install: ## run composer install
 	cli/composer install -n
 
+npm-install: ## run npm install
+	cli/npm install
+
 docker-up: ## start the dev server
 	docker compose up -d --remove-orphans
 
-up: docker-up composer-install migrate fix-permissions ## prepare and start the dev server
+up: docker-up composer-install migrate npm-install sass-build ts-build fix-permissions ## prepare and start the dev server
 
 setup: env git/hooks/pre-commit up ## initialize the project
 	grep -qxF '127.0.0.1	portal-juridico.test' /etc/hosts || echo '127.0.0.1	portal-juridico.test' | sudo tee -a /etc/hosts
@@ -44,6 +47,26 @@ migrations-check: ## Display migrations execution status
 
 fixtures: ## append fake data into database for local tests
 	cli/console doctrine:fixtures:load --append
+
+##### Assets #####
+sass-build: ## compile the scss files once
+	cli/console sass:build
+
+sass-watch: ## compile the scss files on every change (keep it running)
+	cli/console sass:build --watch
+
+ts-build: ## compile the typescript files once
+	cli/console typescript:build
+
+ts-watch: ## compile the typescript files on every change (keep it running)
+	cli/console typescript:build --watch
+
+ts-types: ## download the type definitions of the importmap packages
+	cli/console typescript:types:install
+
+ts-check: ## check the types (the build does not do it); needs ts-types once
+	cli/npm run ts-check
+
 
 ##### static analysis #####
 ## Back-end

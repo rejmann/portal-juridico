@@ -87,4 +87,22 @@ class Processo
 
         return $this;
     }
+
+    public function getUltimaMovimentacao(): ?Movimentacao
+    {
+        return $this->movimentacoes->last() ?: null;
+    }
+
+    public function getSituacaoBadge(): string
+    {
+        return match ($this->situacao->descricao) {
+            'Em andamento' => 'andamento',
+            'Aguardando ato' => 'aguardando',
+            'Baixado' => 'baixado',
+            'Suspenso' => 'suspenso',
+            default => throw new \DomainException(
+                'Situação sem badge definido: ' . $this->situacao->descricao,
+            ),
+        };
+    }
 }

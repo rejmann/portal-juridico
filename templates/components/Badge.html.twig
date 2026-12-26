@@ -1,0 +1,6 @@
+{% props descricao, situacao %}
+
+<span {{ attributes.defaults({ class: 'badge rounded-pill d-inline-flex align-items-center badge-situacao-' ~ situacao }) }}>
+    {{ ux_icon('bi:circle-fill', { width: '6px', height: '6px' }) }}
+    {{ descricao }}
+</span>

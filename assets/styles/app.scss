@@ -1,0 +1,159 @@
+$primary: #29398e;
+$body-bg: #f2f2f2;
+$body-tertiary-bg: #f6f7fa;
+$body-color: #061a3f;
+$body-secondary-color: #5a6480;
+$border-color: #e1e5ee;
+$danger-bg-subtle: #f8d7da;
+
+$border-radius-sm: 6px;
+$border-radius: 10px;
+$border-radius-lg: 16px;
+
+$pj-accent: #0bc0ef;
+
+$focus-ring-width: 3px;
+$focus-ring-color: rgba($pj-accent, .5);
+$input-focus-border-color: $primary;
+
+$enable-rfs: false;
+$font-weight-semibold: 600;
+$font-family-base: "Inter", sans-serif;
+$headings-font-family: "Outfit", sans-serif;
+$headings-font-weight: $font-weight-semibold;
+$h1-font-size: 32px;
+$h2-font-size: 24px;
+$h3-font-size: 18px;
+
+$btn-font-size: 14px;
+$btn-font-weight: $font-weight-semibold;
+$btn-line-height: 20px;
+$btn-padding-y: 11px;
+$btn-padding-x: 17px;
+
+$badge-font-size: 12px;
+$badge-font-weight: 500;
+$badge-padding-y: 4px;
+$badge-padding-x: 10px;
+
+$card-bg: #ffffff;
+$card-border-width: 0;
+$card-border-radius: $border-radius-lg;
+$card-spacer-x: 24px;
+$card-spacer-y: 24px;
+
+$table-bg: transparent;
+$table-color: $body-color;
+$table-border-color: $border-color;
+
+@import 'bootstrap';
+
+:root {
+  --pj-navy: #061a3f;
+  --pj-accent: #{$pj-accent};
+  --pj-surface: #ffffff;
+  --pj-primary-subtle: #cff4fc;
+  --pj-favorito-color: #ca6510;
+  --pj-muted: #8a93ab;
+  --pj-input-border: #c8cedc;
+  --pj-situacao-andamento-bg: #cff4fc;
+  --pj-situacao-andamento-color: #055160;
+  --pj-situacao-aguardando-bg: #fff3cd;
+  --pj-situacao-aguardando-color: #664d03;
+  --pj-situacao-baixado-bg: #d1e7dd;
+  --pj-situacao-baixado-color: #0f5132;
+  --pj-situacao-suspenso-bg: #e2e3e5;
+  --pj-situacao-suspenso-color: #41464b;
+  --pj-danger-text: #842029;
+}
+
+h1 {
+  line-height: 40px;
+  letter-spacing: -.5px;
+}
+
+h2 {
+  line-height: 32px;
+  letter-spacing: -.25px;
+}
+
+h3 {
+  line-height: 24px;
+}
+
+.table-row:hover > .table-col {
+  --bs-table-bg-state: #{$body-tertiary-bg};
+}
+
+.table .table-col {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.table .table-col-header {
+  padding: 13.5px 16px;
+  background-color: $body-tertiary-bg;
+  color: $body-secondary-color;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.table-legenda {
+  margin-top: 2px;
+  color: $body-secondary-color;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-outline-primary {
+  --bs-btn-bg: var(--pj-surface);
+  --bs-btn-border-color: var(--pj-input-border);
+  --bs-btn-hover-color: #{$primary};
+  --bs-btn-hover-bg: var(--pj-primary-subtle);
+  --bs-btn-hover-border-color: var(--pj-input-border);
+  --bs-btn-active-color: #{$primary};
+  --bs-btn-active-bg: var(--pj-primary-subtle);
+  --bs-btn-active-border-color: var(--pj-input-border);
+}
+
+.btn-icon {
+  --bs-btn-color: var(--pj-muted);
+  --bs-btn-hover-color: var(--pj-favorito-color);
+  --bs-btn-padding-y: 7px;
+  --bs-btn-padding-x: 7px;
+}
+
+.badge {
+  gap: 6px;
+  line-height: 16px;
+}
+
+@each $situacao in (andamento, aguardando, baixado, suspenso) {
+  .badge-situacao-#{$situacao} {
+    --bs-badge-color: var(--pj-situacao-#{$situacao}-color);
+    background-color: var(--pj-situacao-#{$situacao}-bg);
+  }
+}
+
+.offcanvas {
+  --bs-offcanvas-bg: var(--pj-surface);
+
+  .btn-icon {
+    --bs-btn-hover-color: #{$body-color};
+  }
+}

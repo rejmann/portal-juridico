@@ -162,6 +162,15 @@ make php-cs-fixer-check # Verificar formatação sem corrigir
 make auto-fix           # Corrigir problemas automaticamente
 ```
 
+### TypeScript
+Os controllers Stimulus ficam em `assets/controllers/*_controller.ts`. O build só remove os tipos, sem conferi-los; para isso existe o `ts-check`.
+```bash
+make ts-build           # Compilar uma vez
+make ts-watch           # Compilar a cada mudança
+make ts-types           # Baixar os tipos do Stimulus e do Bootstrap (uma vez, ou ao mudar o importmap)
+make ts-check           # Conferir os tipos
+```
+
 ### Testes
 ```bash
 make tests              # Executar todos os testes
