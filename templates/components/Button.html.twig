@@ -1,4 +1,4 @@
-{% props text, variant = 'primary', size = 'md', icon = null %}
+{% props text = null, variant = 'primary', size = 'md', icon = null %}
 
 <button {{ attributes.defaults({ type: 'button', class: 'btn btn-' ~ variant ~ (size ? ' btn-' ~ size) }) }}>
     {% if icon %}

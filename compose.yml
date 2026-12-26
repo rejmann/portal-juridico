@@ -50,6 +50,15 @@ services:
     networks:
       - portal-juridico-network
 
+  node:
+    image: node:lts-slim
+    profiles: ['tools']
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html:${CHACHED_VOLUMES:-cached}
+    networks:
+      - portal-juridico-network
+
   redis:
     container_name: portal-juridico-redis
     image: redis:alpine

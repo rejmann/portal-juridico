@@ -83,6 +83,9 @@
             "bin/phpunit"
         ]
     },
+    "sensiolabs/typescript-bundle": {
+        "version": "v0.3.0"
+    },
     "symfony/asset-mapper": {
         "version": "7.4",
         "recipe": {

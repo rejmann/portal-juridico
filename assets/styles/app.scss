@@ -149,3 +149,11 @@ h3 {
     background-color: var(--pj-situacao-#{$situacao}-bg);
   }
 }
+
+.offcanvas {
+  --bs-offcanvas-bg: var(--pj-surface);
+
+  .btn-icon {
+    --bs-btn-hover-color: #{$body-color};
+  }
+}

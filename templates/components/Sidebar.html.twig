@@ -1,0 +1,26 @@
+{% props id, titulo, lado = 'direita' %}
+
+{% set posicao = { direita: 'end', esquerda: 'start' }[lado] %}
+
+<div
+    {{ attributes.defaults({ class: 'offcanvas offcanvas-' ~ posicao }) }}
+    id="{{ id }}"
+    tabindex="-1"
+    aria-labelledby="{{ id }}-titulo"
+    data-sidebar-target="painel"
+    data-action="hidden.bs.offcanvas->sidebar#close"
+>
+    <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title" id="{{ id }}-titulo">{{ titulo }}</h2>
+        <twig:Button
+            variant="icon"
+            icon="bi:x-lg"
+            class="ms-auto"
+            aria-label="Fechar"
+            data-bs-dismiss="offcanvas"
+        />
+    </div>
+    <div class="offcanvas-body">
+        {% block content %}{% endblock %}
+    </div>
+</div>
