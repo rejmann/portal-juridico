@@ -1,0 +1,11 @@
+{% props text, icon, route %}
+
+<li class="nav-item">
+    <a
+        class="nav-link {{ route == app.current_route ? 'active'}}"
+        href="{{ route == '#' ? '#' : path(route) }}"
+    >
+        {{ ux_icon(icon) }}
+        {{ text }}
+    </a>
+</li>
