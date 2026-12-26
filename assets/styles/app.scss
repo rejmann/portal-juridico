@@ -43,6 +43,8 @@ $card-spacer-x: 24px;
 $card-spacer-y: 24px;
 
 $table-bg: transparent;
+$table-color: $body-color;
+$table-border-color: $border-color;
 
 @import 'bootstrap';
 
@@ -77,6 +79,38 @@ h2 {
 
 h3 {
   line-height: 24px;
+}
+
+.table-row:hover > .table-col {
+  --bs-table-bg-state: #{$body-tertiary-bg};
+}
+
+.table .table-col {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.table .table-col-header {
+  padding: 13.5px 16px;
+  background-color: $body-tertiary-bg;
+  color: $body-secondary-color;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.table-legenda {
+  margin-top: 2px;
+  color: $body-secondary-color;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .btn {

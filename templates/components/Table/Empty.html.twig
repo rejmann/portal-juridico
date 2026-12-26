@@ -1,0 +1,7 @@
+{% props colspan, text = 'Nenhum registro encontrado.' %}
+
+<twig:Table:Row {{ ...attributes }}>
+    <twig:Table:Col colspan="{{ colspan }}" class="text-center text-body-secondary">
+        {{ text }}
+    </twig:Table:Col>
+</twig:Table:Row>

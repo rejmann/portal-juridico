@@ -7,7 +7,52 @@
 
         <twig:Badge descricao="Em andamento" situacao="andamento" />
 
-        <twig:Card :padding="false" class="mt-4">
+        <twig:Card :padding="false" class="border mt-4">
+            <twig:Table>
+                <twig:Table:Header>
+                    <twig:Table:Col header style="width: 236px">Processo</twig:Table:Col>
+                    <twig:Table:Col header>Partes</twig:Table:Col>
+                    <twig:Table:Col header class="d-none d-lg-table-cell" style="width: 190px">Classe</twig:Table:Col>
+                    <twig:Table:Col header style="width: 156px">Situação</twig:Table:Col>
+                    <twig:Table:Col
+                        header
+                        class="d-none d-lg-table-cell"
+                        style="width: 200px"
+                    >
+                        Última movimentação
+                    </twig:Table:Col>
+                    <twig:Table:Col header style="width: 196px">Ações</twig:Table:Col>
+                </twig:Table:Header>
+                <tbody>
+                    <twig:Table:Row>
+                        <twig:Table:Col class="text-nowrap text-primary fw-semibold tabular-nums">
+                            0001234-56.2024.8.19.0001
+                        </twig:Table:Col>
+                        <twig:Table:Col>João da Silva × Município de Vila Nova</twig:Table:Col>
+                        <twig:Table:Col class="d-none d-lg-table-cell">Ação Civil Pública</twig:Table:Col>
+                        <twig:Table:Col>
+                            <twig:Badge descricao="Baixado" situacao="baixado" />
+                        </twig:Table:Col>
+                        <twig:Table:Col class="d-none d-lg-table-cell">
+                            <div class="fw-semibold">Despacho</div>
+                            <div class="table-legenda">17/11/2026 14:32</div>
+                        </twig:Table:Col>
+                        <twig:Table:Col>
+                            <div class="d-flex align-items-center gap-1">
+                                <twig:Button text="Detalhes" variant="outline-primary" icon="bi:eye" />
+                                <button
+                                    type="button"
+                                    class="btn btn-icon"
+                                    aria-label="Adicionar aos favoritos"
+                                    aria-pressed="false"
+                                >
+                                    {{ ux_icon('bi:star', { width: '20px', height: '20px' }) }}
+                                </button>
+                            </div>
+                        </twig:Table:Col>
+                    </twig:Table:Row>
+                </tbody>
+            </twig:Table>
         </twig:Card>
     </div>
 
