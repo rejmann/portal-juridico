@@ -1,0 +1,26 @@
+<twig:Sidebar id="painel-detalhes" titulo="Detalhes do processo" voltar>
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <h3 class="flex-fill mb-0 text-break tabular-nums" data-detalhes-target="campo" data-campo="numero"></h3>
+        <twig:Button variant="icon" icon="bi:star" />
+    </div>
+
+    <div class="d-grid gap-3 small mb-4">
+        <twig:Processo:Dado icon="bi:file-earmark-text" label="Classe" data-detalhes-target="campo" data-campo="classe" />
+        <twig:Processo:Dado icon="bi:people" label="Partes" data-detalhes-target="campo" data-campo="partes" />
+        <twig:Processo:Dado icon="bi:clock" label="Situação" data-detalhes-target="situacao" />
+        <twig:Processo:Dado icon="bi:calendar3" label="Distribuição" data-detalhes-target="campo" data-campo="distribuicao" />
+    </div>
+
+    <div class="border-top pt-4">
+        <h3 class="mb-4">Movimentações</h3>
+        <ol class="movimentacoes list-unstyled small mb-0" data-detalhes-target="movimentacoes"></ol>
+    </div>
+
+    <template data-detalhes-target="modeloMovimentacao">
+        <li>
+            <div class="fw-semibold" data-campo="tipo"></div>
+            <div class="legenda text-body-secondary" data-campo="data"></div>
+            <div class="text-body-secondary" data-campo="descricao"></div>
+        </li>
+    </template>
+</twig:Sidebar>

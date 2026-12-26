@@ -1,4 +1,4 @@
-{% props id, titulo, lado = 'direita' %}
+{% props id, titulo, lado = 'direita', voltar = false %}
 
 {% set posicao = { direita: 'end', esquerda: 'start' }[lado] %}
 
@@ -10,11 +10,19 @@
     data-action="hidden.bs.offcanvas->sidebar#close"
 >
     <div class="offcanvas-header border-bottom">
+        {% if voltar %}
+            <twig:Button
+                variant="icon"
+                icon="bi:arrow-left"
+                class="d-md-none"
+                data-bs-dismiss="offcanvas"
+            />
+        {% endif %}
         <h2 class="offcanvas-title" id="{{ id }}-titulo">{% block titulo %}{{ titulo }}{% endblock %}</h2>
         <twig:Button
             variant="icon"
             icon="bi:x-lg"
-            class="ms-auto"
+            class="ms-auto {{ voltar ? 'd-none d-md-inline-flex' }}"
             data-bs-dismiss="offcanvas"
         />
     </div>

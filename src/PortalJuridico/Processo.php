@@ -3,15 +3,17 @@
 namespace PortalJuridico;
 
 use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\JoinColumn;
 use Doctrine\ORM\Mapping\ManyToOne;
+use Override;
 
 #[ORM\Entity]
-class Processo
+class Processo implements \JsonSerializable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -26,10 +28,12 @@ class Processo
 
     /** @var Collection<int,Movimentacao> */
     #[ORM\OneToMany(targetEntity: Movimentacao::class, mappedBy: 'processo', cascade: ['persist'])]
+    #[ORM\OrderBy(['dataMovimentacao' => 'DESC'])]
     public private(set) Collection $movimentacoes;
 
     /** @var Collection<int,ProcessoParte> */
     #[ORM\OneToMany(targetEntity: ProcessoParte::class, mappedBy: 'processo', cascade: ['persist'])]
+    #[ORM\OrderBy(['id' => 'ASC'])]
     public private(set) Collection $processoPartes;
 
     public function __construct(
@@ -50,6 +54,20 @@ class Processo
         $this->dataDistribuicao = new DateTimeImmutable();
         $this->movimentacoes = new ArrayCollection();
         $this->processoPartes = new ArrayCollection();
+    }
+
+    /** @return Collection<int,Parte> */
+    public function partes(): Collection
+    {
+        return $this->processoPartes
+            ->map(fn (ProcessoParte $processoParte) => $processoParte->parte);
+    }
+
+    public function ultimaMovimentacao(): ?Movimentacao
+    {
+        return $this->movimentacoes->findFirst(fn (int $_, Movimentacao $movimentacao) => (
+            $this->dataUltimaMovimentacao == $movimentacao->dataMovimentacao
+        ));
     }
 
     public function addMovimentacao(Movimentacao $movimentacao): self
@@ -88,21 +106,17 @@ class Processo
         return $this;
     }
 
-    public function getUltimaMovimentacao(): ?Movimentacao
+    /** @return mixed[] */
+    #[Override]
+    public function jsonSerialize(): array
     {
-        return $this->movimentacoes->last() ?: null;
-    }
-
-    public function getSituacaoBadge(): string
-    {
-        return match ($this->situacao->descricao) {
-            'Em andamento' => 'andamento',
-            'Aguardando ato' => 'aguardando',
-            'Baixado' => 'baixado',
-            'Suspenso' => 'suspenso',
-            default => throw new \DomainException(
-                'Situação sem badge definido: ' . $this->situacao->descricao,
-            ),
-        };
+        return [
+            'numero' => $this->numero,
+            'classe' => $this->classe,
+            'partes' => $this->partes()->toArray(),
+            'situacao' => $this->situacao,
+            'dataDistribuicao' => $this->dataDistribuicao->format(DateTimeInterface::ATOM),
+            'movimentacoes' => $this->movimentacoes->toArray(),
+        ];
     }
 }

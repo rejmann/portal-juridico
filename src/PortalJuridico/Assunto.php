@@ -3,9 +3,10 @@
 namespace PortalJuridico;
 
 use Doctrine\ORM\Mapping as ORM;
+use Override;
 
 #[ORM\Entity]
-class Assunto
+class Assunto implements \JsonSerializable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -16,5 +17,14 @@ class Assunto
         #[ORM\Column(length: 200)]
         public private(set) string $descricao,
     ) {
+    }
+
+    /** @return mixed[] */
+    #[Override]
+    public function jsonSerialize(): array
+    {
+        return [
+            'descricao' => $this->descricao,
+        ];
     }
 }

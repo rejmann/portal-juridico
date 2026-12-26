@@ -10,7 +10,8 @@
         "noUnusedLocals": true,
         "isolatedModules": true,
         "skipLibCheck": true,
-        "noEmit": true
+        "noEmit": true,
+        "allowImportingTsExtensions": true
     },
-    "include": ["assets/controllers/**/*.ts"]
+    "include": ["assets/controllers/**/*.ts", "assets/utils/**/*.ts"]
 }

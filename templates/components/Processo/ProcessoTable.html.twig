@@ -1,0 +1,64 @@
+<div class="gap-5 m-4" data-controller="detalhes sidebar">
+    <twig:Card :padding="false" class="border mt-4">
+        <twig:Table>
+            <twig:Table:Header>
+                <twig:Table:Col header style="width: 1%">Processo</twig:Table:Col>
+                <twig:Table:Col header>Partes</twig:Table:Col>
+                <twig:Table:Col header class="d-none d-lg-table-cell" style="width: 1%">Classe</twig:Table:Col>
+                <twig:Table:Col header style="width: 1%">Situação</twig:Table:Col>
+                <twig:Table:Col
+                    header
+                    class="d-none d-lg-table-cell"
+                    style="width: 1%"
+                >
+                    Última movimentação
+                </twig:Table:Col>
+                <twig:Table:Col header style="width: 1%">Ações</twig:Table:Col>
+            </twig:Table:Header>
+            <tbody>
+                {% for processo in processos %}
+                    <twig:Table:Row>
+                        <twig:Table:Col class="text-nowrap text-primary fw-semibold tabular-nums">
+                            {{ processo.numero }}
+                        </twig:Table:Col>
+                        <twig:Table:Col>{{ processo.partes|map(parte => parte.nome)|join(' × ') }}</twig:Table:Col>
+                        <twig:Table:Col class="d-none d-lg-table-cell text-nowrap">{{ processo.classe }}</twig:Table:Col>
+                        <twig:Table:Col>
+                            <twig:Badge descricao="{{ processo.situacao }}" situacao="{{ processo.situacao.badge }}" />
+                        </twig:Table:Col>
+                        <twig:Table:Col class="d-none d-lg-table-cell text-nowrap">
+                            {% set movimentacao = processo.ultimaMovimentacao %}
+                            {% if movimentacao %}
+                                <div class="fw-semibold">{{ movimentacao.tipo }}</div>
+                                <div class="table-legenda">{{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}</div>
+                            {% endif %}
+                        </twig:Table:Col>
+                        <twig:Table:Col>
+                            <div class="d-flex align-items-center gap-1">
+                                <twig:Button
+                                    title="Ver detalhes do processo {{ processo.numero }}"
+                                    variant="outline-primary"
+                                    icon="bi:eye"
+                                    data-action="detalhes#mostrar sidebar#open"
+                                    data-detalhes-processo-param="{{ processo|json_encode }}"
+                                >
+                                    <span class="d-none d-xl-inline">Detalhes</span>
+                                </twig:Button>
+                                <button
+                                    type="button"
+                                    class="btn btn-icon"
+                                >
+                                    {{ ux_icon('bi:star', { width: '20px', height: '20px' }) }}
+                                </button>
+                            </div>
+                        </twig:Table:Col>
+                    </twig:Table:Row>
+                {% else %}
+                    <twig:Table:Empty colspan="6" text="Nenhum processo encontrado." />
+                {% endfor %}
+            </tbody>
+        </twig:Table>
+    </twig:Card>
+
+    {{ include('processo/_painel_detalhes.html.twig') }}
+</div>

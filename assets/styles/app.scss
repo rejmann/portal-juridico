@@ -158,6 +158,117 @@ h3 {
   }
 }
 
+.offcanvas-header .btn-icon {
+  --bs-btn-color: #{$body-color};
+}
+
+.offcanvas-end {
+  --bs-offcanvas-width: 480px;
+  --bs-offcanvas-border-width: 0;
+  --bs-offcanvas-padding-x: 24px;
+  --bs-offcanvas-padding-y: 24px;
+
+  @include media-breakpoint-down(md) {
+    --bs-offcanvas-width: 100%;
+  }
+
+  .offcanvas-header {
+    gap: 8px;
+    padding: 16px 16px 16px 24px;
+
+    @include media-breakpoint-down(md) {
+      padding-left: 12px;
+    }
+  }
+
+  .offcanvas-title {
+    font-size: $h3-font-size;
+    line-height: 24px;
+  }
+
+  .offcanvas-body {
+    padding-bottom: 32px;
+  }
+}
+
+.detalhes-dados {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.detalhes-dado {
+  display: flex;
+  gap: 10px;
+
+  >svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: $body-secondary-color;
+  }
+
+  >dt {
+    flex-shrink: 0;
+    width: 96px;
+    color: $body-secondary-color;
+    font-weight: $font-weight-semibold;
+  }
+
+  >dd {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+}
+
+.movimentacoes {
+  margin-bottom: 0;
+  padding-left: 0;
+  font-size: 14px;
+  line-height: 20px;
+  list-style: none;
+
+  >li {
+    position: relative;
+    padding: 0 0 20px 26px;
+
+    &::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--pj-input-border);
+      border-radius: 50%;
+      background-color: var(--pj-surface);
+      content: "";
+    }
+
+    &:first-child::before {
+      border: 3px solid var(--pj-navy);
+      background-color: var(--pj-accent);
+    }
+
+    &:not(:last-child)::after {
+      position: absolute;
+      top: 22px;
+      bottom: 0;
+      left: 6px;
+      width: 2px;
+      background-color: $border-color;
+      content: "";
+    }
+  }
+}
+
+.movimentacoes-descricao {
+  margin-top: 2px;
+  color: $body-secondary-color;
+}
+
 .navbar {
   min-height: 72px;
   background-color: var(--pj-navy);
