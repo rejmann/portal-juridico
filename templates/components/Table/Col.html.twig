@@ -1,11 +1,11 @@
 {% props header = false %}
 
 {% if header %}
-    <th {{ attributes.defaults({ scope: 'col', class: 'table-col-header' }) }}>
+    <th {{ attributes.defaults({ scope: 'col', class: 'table-col-header legenda bg-body-tertiary text-body-secondary text-nowrap' }) }}>
         {% block content %}{% endblock %}
     </th>
 {% else %}
-    <td {{ attributes.defaults({ class: 'table-col' }) }}>
+    <td {{ attributes }}>
         {{ block('content') }}
     </td>
 {% endif %}

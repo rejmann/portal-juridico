@@ -9,7 +9,7 @@
     data-sidebar-target="painel"
     data-action="hidden.bs.offcanvas->sidebar#close"
 >
-    <div class="offcanvas-header border-bottom">
+    <div class="offcanvas-header gap-2 border-bottom">
         {% if voltar %}
             <twig:Button
                 variant="icon"
@@ -18,7 +18,7 @@
                 data-bs-dismiss="offcanvas"
             />
         {% endif %}
-        <h2 class="offcanvas-title" id="{{ id }}-titulo">{% block titulo %}{{ titulo }}{% endblock %}</h2>
+        <h2 class="offcanvas-title h3" id="{{ id }}-titulo">{% block titulo %}{{ titulo }}{% endblock %}</h2>
         <twig:Button
             variant="icon"
             icon="bi:x-lg"

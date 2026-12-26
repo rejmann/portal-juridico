@@ -30,7 +30,7 @@
                             {% set movimentacao = processo.ultimaMovimentacao %}
                             {% if movimentacao %}
                                 <div class="fw-semibold">{{ movimentacao.tipo }}</div>
-                                <div class="table-legenda">{{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}</div>
+                                <div class="legenda text-body-secondary">{{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}</div>
                             {% endif %}
                         </twig:Table:Col>
                         <twig:Table:Col>
