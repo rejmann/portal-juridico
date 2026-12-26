@@ -1,0 +1,30 @@
+<nav {{ attributes.defaults({ class: 'navbar navbar-expand-lg' }) }} data-controller="sidebar">
+    <div class="container-lg">
+        <twig:Button variant="icon" icon="bi:list" class="navbar-toggler-menu d-lg-none" data-action="sidebar#open" />
+
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <twig:Navbar:Brand />
+        </a>
+
+        <twig:Sidebar id="menu-principal" titulo="Menu" lado="esquerda">
+            <twig:block name="titulo">
+                <twig:Navbar:Brand />
+            </twig:block>
+            <twig:block name="content">
+                <ul class="navbar-nav">
+                    <twig:Navbar:NavLink text="Processos" icon="bi:folder2" route="app_home" />
+                    <twig:Navbar:NavLink text="Favoritos" icon="bi:star" route="#" />
+                </ul>
+            </twig:block>
+        </twig:Sidebar>
+
+        <div class="navbar-notificacoes ms-auto">{{ ux_icon('bi:bell', { width: '20px', height: '20px' }) }}</div>
+
+        <div class="navbar-usuario">
+            <span class="avatar">R
+            </span>
+            <span class="d-none d-lg-inline">Rejman Nascimento</span>
+            {{ ux_icon('bi:chevron-down', { width: '16px', height: '16px', class: 'd-none d-lg-block' }) }}
+        </div>
+    </div>
+</nav>
