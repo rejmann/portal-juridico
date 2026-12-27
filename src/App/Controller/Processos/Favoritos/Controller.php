@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Controller\Favorito;
+namespace App\Controller\Processos\Favoritos;
 
-use App\Controller\Home\Controller as HomeController;
+use App\Controller\Processos\Controller as HomeController;
 use PortalJuridico\Processo\BuscarProcessosFavoritosFeature;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
