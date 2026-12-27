@@ -134,12 +134,20 @@ class Processo implements \JsonSerializable
         return $this;
     }
 
+    public function desfavoritar(): self
+    {
+        $this->favorito = false;
+
+        return $this;
+    }
+
     /** @return mixed[] */
     #[Override]
     public function jsonSerialize(): array
     {
         return [
             'numero' => $this->numero,
+            'favorito' => $this->favorito,
             'classe' => $this->classe,
             'partes' => $this->nomesPartes(),
             'situacao' => $this->situacao,

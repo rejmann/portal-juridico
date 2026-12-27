@@ -130,7 +130,20 @@ h2 {
 
   &[data-favorito="true"] {
     --bs-btn-color: var(--pj-favorito-color);
+
+    .estrela-vazia {
+      display: none;
+    }
   }
+
+  &[data-favorito="false"] .estrela-cheia {
+    display: none;
+  }
+}
+
+.favoritos-icone {
+  padding: 14px;
+  color: var(--pj-favorito-color);
 }
 
 .badge {

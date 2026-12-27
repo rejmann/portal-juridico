@@ -35,9 +35,8 @@ export default class extends Controller<HTMLElement> {
 
         const favorito = item?.querySelector<HTMLElement>('[data-favorito]');
         if (favorito) {
-            this.favoritoTarget.innerHTML = favorito.innerHTML;
-            this.favoritoTarget.title = favorito.title;
             this.favoritoTarget.dataset.favorito = favorito.dataset.favorito;
+            this.favoritoTarget.dataset.favoritoIdParam = favorito.dataset.favoritoIdParam;
         }
     }
 

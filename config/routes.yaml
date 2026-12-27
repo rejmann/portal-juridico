@@ -2,5 +2,19 @@ controllers:
   resource:
     path: ../src/App/Controller/
     namespace: App\Controller
-  prefix: /
+  exclude: ../src/App/Controller/ApiController/
+  prefix: /app
   type: attribute
+
+api_controllers:
+  resource:
+    path: ../src/App/Controller/ApiController/
+    namespace: App\Controller\ApiController
+  prefix: /api
+  type: attribute
+
+raiz:
+  path: /
+  controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+  defaults:
+    route: processos

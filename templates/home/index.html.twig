@@ -1,16 +1,24 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar">
-        <twig:Processo:ProcessoTable :processos="processos ?? []" />
+    {% set favoritos = app.current_route == 'processos_favoritos' %}
 
-        <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px">
-            {% for processo in processos %}
-                <twig:Processo:ProcessoCard :processo="processo" />
-            {% else %}
-                <li class="card border shadow-sm p-3 text-center text-body-secondary">Nenhum processo encontrado.</li>
-            {% endfor %}
-        </ul>
+    <div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar favorito">
+        <div data-favorito-target="lista" {{ favoritos and processos is empty ? 'hidden' }}>
+            <twig:Processo:ProcessoTable :processos="processos ?? []" />
+
+            <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px">
+                {% for processo in processos %}
+                    <twig:Processo:ProcessoCard :processo="processo" />
+                {% else %}
+                    <li class="card border shadow-sm p-3 text-center text-body-secondary">Nenhum processo encontrado.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if favoritos %}
+            <twig:Processo:FavoritosVazio data-favorito-target="vazio" :hidden="processos is not empty" />
+        {% endif %}
 
         {{ include('processo/_painel_detalhes.html.twig') }}
     </div>
