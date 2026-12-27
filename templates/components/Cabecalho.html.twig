@@ -1,0 +1,8 @@
+{% props titulo, texto = '' %}
+
+<header {{ attributes.defaults({ class: 'cabecalho' }) }}>
+    <h1 class="mb-0">{{ titulo }}</h1>
+    {% if texto %}
+        <p class="cabecalho-texto d-none d-md-block mb-0 text-body-secondary">{{ texto }}</p>
+    {% endif %}
+</header>
