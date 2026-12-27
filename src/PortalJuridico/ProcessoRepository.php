@@ -68,14 +68,14 @@ class ProcessoRepository extends ServiceEntityRepository
         return $this->findBy(['favorito' => true]);
     }
 
-    public function buscarPorId(int $id): ?Processo
+    public function buscarPorNumero(string $numero): ?Processo
     {
-        return $this->find($id);
+        return $this->findOneBy(['numero' => $numero]);
     }
 
-    public function buscarPorIdOuFalhar(int $id): Processo
+    public function buscarPorNumeroOuFalhar(string $numero): Processo
     {
-        return $this->buscarPorId($id)
-            ?? throw ProcessoNaoEncontradoException::forId($id);
+        return $this->buscarPorNumero($numero)
+            ?? throw new ProcessoNaoEncontradoException($numero);
     }
 }

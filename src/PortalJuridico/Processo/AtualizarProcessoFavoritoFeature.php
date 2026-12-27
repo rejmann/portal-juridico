@@ -12,9 +12,9 @@ readonly class AtualizarProcessoFavoritoFeature
     ) {
     }
 
-    public function execute(int $processoId): Processo
+    public function execute(string $numero): Processo
     {
-        $processo = $this->processoRepository->buscarPorIdOuFalhar($processoId);
+        $processo = $this->processoRepository->buscarPorNumeroOuFalhar($numero);
 
         if ($processo->favorito) {
             $processo->desfavoritar();

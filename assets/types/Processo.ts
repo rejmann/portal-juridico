@@ -24,5 +24,6 @@ export type Processo = {
     partes: string
     situacao: Situacao
     dataDistribuicao: string
+    dataUltimaMovimentacao: string
     movimentacoes: Movimentacao[]
 }

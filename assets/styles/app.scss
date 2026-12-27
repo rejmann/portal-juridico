@@ -148,11 +148,6 @@ h2 {
   }
 }
 
-.favoritos-icone {
-  padding: 14px;
-  color: var(--pj-favorito-color);
-}
-
 .badge {
   gap: 6px;
   line-height: 16px;
@@ -394,5 +389,43 @@ h2 {
   @include media-breakpoint-up(lg) {
     flex: 0 0 auto;
     width: calc(220px + var(--bs-gutter-x));
+  }
+}
+
+.estado {
+  .card-body {
+    gap: 12px;
+  }
+
+  .spinner-border {
+    --bs-spinner-width: 40px;
+    --bs-spinner-height: 40px;
+  }
+}
+
+.estado-icone {
+  padding: 14px;
+  background-color: var(--bs-tertiary-bg);
+}
+
+.estado-texto {
+  color: var(--bs-secondary-color);
+}
+
+.estado-favorito .estado-icone {
+  background-color: var(--bs-warning-bg-subtle);
+  color: var(--pj-favorito-color);
+}
+
+.estado-erro {
+  --bs-card-bg: var(--bs-danger-bg-subtle);
+  --bs-card-color: var(--pj-danger-text);
+
+  .estado-icone {
+    background-color: var(--pj-surface);
+  }
+
+  .estado-texto {
+    color: inherit;
   }
 }

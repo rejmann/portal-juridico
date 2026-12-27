@@ -3,6 +3,7 @@ props
     numero = '',
     parte = '',
     situacao = '',
+    situacoes = [],
     id = 'filtro-consulta'
 %}
 
@@ -11,7 +12,9 @@ props
         class: 'filtro',
         role: 'search',
         action: '#',
-        'aria-label': 'Filtros de consulta'
+        'aria-label': 'Filtros de consulta',
+        'data-processos-target': 'form',
+        'data-action': 'processos#buscar:prevent'
     }) }}
 >
     <twig:Button
@@ -32,11 +35,12 @@ props
             <div class="col-12 col-md-6 col-lg">
                 <twig:Input
                     label="Número do processo"
-                    name="numero"
+                    name="numeroProcesso"
                     id="{{ id }}-numero"
                     icon="bi:search"
                     value="{{ numero }}"
                     placeholder="Ex.: 0001234-56.2024.8.19.0001"
+                    maxlength="30"
                     autocomplete="off"
                 />
             </div>
@@ -44,11 +48,12 @@ props
             <div class="col-12 col-md-6 col-lg">
                 <twig:Input
                     label="Parte"
-                    name="parte"
+                    name="nomeParte"
                     id="{{ id }}-parte"
                     icon="bi:person"
                     value="{{ parte }}"
                     placeholder="Nome da parte"
+                    maxlength="255"
                     autocomplete="off"
                 />
             </div>
@@ -68,6 +73,7 @@ props
                 <a
                     href="{{ action ?: '?' }}"
                     class="btn btn-link px-1 text-nowrap text-decoration-none fw-semibold"
+                    data-action="processos#limpar:prevent"
                 >
                     Limpar filtros
                 </a>

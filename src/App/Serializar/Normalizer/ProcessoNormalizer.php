@@ -24,7 +24,9 @@ class ProcessoNormalizer implements NormalizerInterface
             'partes' => $data->nomesPartes(),
             'classe' => $data->classe,
             'situacao' => $data->situacao,
+            'dataDistribuicao' => $data->dataDistribuicao->format(DateTimeInterface::ATOM),
             'dataUltimaMovimentacao' => $data->dataUltimaMovimentacao->format(DateTimeInterface::ATOM),
+            'movimentacoes' => $data->movimentacoes->toArray(),
         ];
     }
 

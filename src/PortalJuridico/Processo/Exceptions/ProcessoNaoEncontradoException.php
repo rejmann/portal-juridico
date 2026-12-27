@@ -6,18 +6,10 @@ use Doctrine\ORM\EntityNotFoundException;
 
 class ProcessoNaoEncontradoException extends EntityNotFoundException
 {
-    public static function forId(int $processoId): self
+    public function __construct(string $numero)
     {
-        return new self(
-            message: 'Processo #' . $processoId . ' não encontrado',
-            code: 404,
-        );
-    }
-
-    public static function forZero(): self
-    {
-        return new self(
-            message: 'Processo não encontrado',
+        parent::__construct(
+            message: 'Processo ' . $numero . ' não encontrado',
             code: 404,
         );
     }

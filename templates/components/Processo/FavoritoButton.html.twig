@@ -1,11 +1,9 @@
-{% props processo = null %}
-
 <twig:Button
     variant="icon"
-    data-favorito="{{ processo and processo.favorito ? 'true' : 'false' }}"
+    data-favorito="false"
     data-favorito-target="botao"
     data-action="favorito#alternar"
-    data-favorito-id-param="{{ processo ? processo.id }}"
+    data-favorito-numero-param=""
     {{ ...attributes }}
 >
     <span class="estrela-vazia" title="Adicionar aos favoritos">

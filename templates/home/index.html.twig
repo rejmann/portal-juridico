@@ -3,33 +3,43 @@
 {% block body %}
     {% set favoritos = app.current_route == 'processos_favoritos' %}
 
-    <div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar favorito">
+    <div
+        class="gap-5 mx-3 mx-md-4 my-4"
+        data-controller="detalhes sidebar favorito processos"
+        data-processos-url-value="{{ favoritos ? '/v1/processos/favoritos' : '/v1/processos' }}"
+    >
         {% if not favoritos %}
             <twig:Processo:FiltrarProcessoForm
                 class="mb-4"
                 action="{{ path('processos') }}"
-                numero="{{ app.request.query.get('numero') }}"
-                parte="{{ app.request.query.get('parte') }}"
+                numero="{{ app.request.query.get('numeroProcesso') }}"
+                parte="{{ app.request.query.get('nomeParte') }}"
                 situacao="{{ app.request.query.get('situacao') }}"
                 :situacoes="situacoes"
             />
         {% endif %}
 
-        <div data-favorito-target="lista" {{ favoritos and processos is empty ? 'hidden' }}>
-            <twig:Processo:ProcessoTable :processos="processos ?? []" />
+        <twig:Processo:ProcessoList
+            data-favorito-target="lista"
+            data-processos-target="estado"
+            data-estado="lista"
+            hidden
+        />
 
-            <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px">
-                {% for processo in processos %}
-                    <twig:Processo:ProcessoCard :processo="processo" />
-                {% else %}
-                    <li class="card border shadow-sm p-3 text-center text-body-secondary">Nenhum processo encontrado.</li>
-                {% endfor %}
-            </ul>
-        </div>
+        <twig:Processo:Loading data-processos-target="estado" data-estado="carregando" />
 
         {% if favoritos %}
-            <twig:Processo:FavoritosVazio data-favorito-target="vazio" :hidden="processos is not empty" />
+            <twig:Processo:FavoritoEmpty
+                data-favorito-target="vazio"
+                data-processos-target="estado"
+                data-estado="vazio"
+                hidden
+            />
+        {% else %}
+            <twig:Processo:Empty data-processos-target="estado" data-estado="vazio" hidden />
         {% endif %}
+
+        <twig:Processo:Error data-processos-target="estado" data-estado="erro" hidden />
 
         {{ include('processo/_painel_detalhes.html.twig') }}
     </div>
