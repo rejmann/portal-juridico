@@ -2,7 +2,7 @@
 
 <li class="nav-item">
     <a
-        class="nav-link {{ route == app.current_route ? 'active'}}"
+        class="nav-link d-flex align-items-center rounded {{ route == app.current_route ? 'active'}}"
         href="{{ route == '#' ? '#' : path(route) }}"
     >
         {{ ux_icon(icon) }}

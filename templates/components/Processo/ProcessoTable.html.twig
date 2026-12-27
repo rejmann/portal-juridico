@@ -1,0 +1,64 @@
+<div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar">
+    <twig:Card :padding="false" class="border mt-4 d-none d-md-block">
+        <twig:Table>
+            <twig:Table:Header>
+                <twig:Table:Col header style="width: 1%">Processo</twig:Table:Col>
+                <twig:Table:Col header>Partes</twig:Table:Col>
+                <twig:Table:Col header class="d-none d-lg-table-cell" style="width: 1%">Classe</twig:Table:Col>
+                <twig:Table:Col header style="width: 1%">Situação</twig:Table:Col>
+                <twig:Table:Col
+                    header
+                    class="d-none d-lg-table-cell"
+                    style="width: 1%"
+                >
+                    Última movimentação
+                </twig:Table:Col>
+                <twig:Table:Col header style="width: 1%">Ações</twig:Table:Col>
+            </twig:Table:Header>
+            <tbody>
+                {% for processo in processos %}
+                    <twig:Table:Row>
+                        <twig:Table:Col class="text-nowrap text-primary fw-semibold tabular-nums">
+                            {{ processo.numero }}
+                        </twig:Table:Col>
+                        <twig:Table:Col>{{ processo.nomesPartes }}</twig:Table:Col>
+                        <twig:Table:Col class="d-none d-lg-table-cell text-nowrap">{{ processo.classe }}</twig:Table:Col>
+                        <twig:Table:Col>
+                            <twig:Badge descricao="{{ processo.situacao }}" situacao="{{ processo.situacao.badge }}" />
+                        </twig:Table:Col>
+                        <twig:Table:Col class="d-none d-lg-table-cell text-nowrap">
+                            {% set movimentacao = processo.ultimaMovimentacao %}
+                            {% if movimentacao %}
+                                <div class="fw-semibold">{{ movimentacao.tipo }}</div>
+                                <div class="legenda text-body-secondary">{{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}</div>
+                            {% endif %}
+                        </twig:Table:Col>
+                        <twig:Table:Col>
+                            <div class="d-flex align-items-center gap-1">
+                                <twig:Processo:DetalhesButton :processo="processo" label="Detalhes" compacto />
+                                <button
+                                    type="button"
+                                    class="btn btn-icon"
+                                >
+                                    {{ ux_icon('bi:star', { width: '20px', height: '20px' }) }}
+                                </button>
+                            </div>
+                        </twig:Table:Col>
+                    </twig:Table:Row>
+                {% else %}
+                    <twig:Table:Empty colspan="6" text="Nenhum processo encontrado." />
+                {% endfor %}
+            </tbody>
+        </twig:Table>
+    </twig:Card>
+
+    <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px">
+        {% for processo in processos %}
+            <twig:Processo:ProcessoCard :processo="processo" />
+        {% else %}
+            <li class="card border shadow-sm p-3 text-center text-body-secondary">Nenhum processo encontrado.</li>
+        {% endfor %}
+    </ul>
+
+    {{ include('processo/_painel_detalhes.html.twig') }}
+</div>

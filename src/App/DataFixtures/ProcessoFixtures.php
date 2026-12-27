@@ -56,43 +56,51 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
 
         $tipos = $this->getTipos();
 
-        $polos = $this->getPolos();
-
-        $parteDinoSauro = $this->getReference(
-            name: ParteFixtures::PARTE_DINO_SAURO,
-            class: Parte::class,
+        $poloAutor = $this->getReference(
+            name: PoloFixtures::POLO_AUTOR,
+            class: Polo::class,
         );
 
-        $parteArmandoGuerra = $this->getReference(
-            name: ParteFixtures::PARTE_ARMANDO_GUERRA,
-            class: Parte::class,
+        $poloReu = $this->getReference(
+            name: PoloFixtures::POLO_REU,
+            class: Polo::class,
         );
+
+        $autores = $this->getPartes(ParteFixtures::AUTORES);
+
+        $reus = $this->getPartes(ParteFixtures::REUS);
 
         foreach (range(1, self::QUANTIDADE_MAXIMA) as $i) {
             $situacao = $situacoes[array_rand($situacoes)]
                 ?? throw new \RuntimeException('Situação não encontrada');
 
-            $tipo = $tipos[array_rand($tipos)]
-                ?? throw new \RuntimeException('Tipo não encontrado');
+            $autor = $autores[array_rand($autores)]
+                ?? throw new \RuntimeException('Autor não encontrado');
 
-            $polo = $polos[array_rand($polos)]
-                ?? throw new \RuntimeException('Polo não encontrado');
+            $reu = $reus[array_rand($reus)]
+                ?? throw new \RuntimeException('Réu não encontrado');
 
             $processo = new Processo(
-                numero: substr(str_shuffle(md5((string) $i)), offset: 0, length: 30),
+                numero: sprintf('0001234-56.2024.8.19.%04d', $i),
                 descricao: 'Processo com descrição ' . $i,
                 classe: $classe,
                 assunto: $assunto,
                 situacao: $situacao,
             )
-                ->vincularParte(
-                    parte: rand(min: 0, max: 1) ? $parteDinoSauro : $parteArmandoGuerra,
-                    polo: $polo,
-                );
+                ->vincularParte(parte: $autor, polo: $poloAutor)
+                ->vincularParte(parte: $reu, polo: $poloReu);
+
+            $data = new DateTimeImmutable('-30 days');
+
+            $this->setData($processo, 'dataDistribuicao', $data);
+
+            shuffle($tipos);
 
             for ($j = 1; $j <= random_int(min: 3, max: 7); $j++) {
+                $data = $data->modify('+' . random_int(1, 72) . ' hours');
+
                 $processo->addMovimentacao(
-                    $this->buildMovimentacao($processo, $tipo),
+                    $this->buildMovimentacao($processo, $tipos[$j % count($tipos)], $data),
                 );
             }
 
@@ -115,22 +123,25 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
         );
     }
 
-    /** @return Polo[] */
-    private function getPolos(): array
+    /**
+     * @param string[] $nomes
+     * @return Parte[]
+     */
+    private function getPartes(array $nomes): array
     {
-        /** @var Polo[] */
         return array_map(
-            callback: fn (string $polo) => $this->getReference(
-                name: $polo,
-                class: Polo::class,
+            callback: fn (string $nome) => $this->getReference(
+                name: $nome,
+                class: Parte::class,
             ),
-            array: PoloFixtures::POLOS,
+            array: $nomes,
         );
     }
 
     private function buildMovimentacao(
         Processo $processo,
         Tipo $tipo,
+        DateTimeImmutable $data,
     ): Movimentacao {
         $movimentacao = new Movimentacao(
             processo: $processo,
@@ -138,17 +149,20 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
             tipo: $tipo,
         );
 
-        new ReflectionProperty(
-            class: $movimentacao,
-            property: 'dataMovimentacao',
-        )
-            ->setValue(
-                objectOrValue: $movimentacao,
-                value: new DateTimeImmutable(
-                    datetime: '+' . random_int(1, 72) . ' hours',
-                ),
-            );
+        $this->setData($movimentacao, 'dataMovimentacao', $data);
 
         return $movimentacao;
+    }
+
+    private function setData(
+        Processo|Movimentacao $entidade,
+        string $propriedade,
+        DateTimeImmutable $data,
+    ): void {
+        new ReflectionProperty(
+            class: $entidade,
+            property: $propriedade,
+        )
+            ->setValue(objectOrValue: $entidade, value: $data);
     }
 }

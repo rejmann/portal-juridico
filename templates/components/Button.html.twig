@@ -4,5 +4,5 @@
     {% if icon %}
         {{ ux_icon(icon, { width: '20px', height: '20px' }) }}
     {% endif %}
-    {{ text }}
+    {% block content %}{{ text }}{% endblock %}
 </button>

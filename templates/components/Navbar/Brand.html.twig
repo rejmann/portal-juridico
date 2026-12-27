@@ -1,6 +1,6 @@
 {% props text = 'Portal Jurídico' %}
 
-<span {{ attributes.defaults({ class: 'navbar-marca' }) }}>
+<span {{ attributes.defaults({ class: 'd-flex align-items-center gap-2' }) }}>
     {{ ux_icon('logo', { width: '32px', height: '32px' }) }}
-    <span class="navbar-titulo">{{ text }}</span>
+    <span class="navbar-titulo fs-5 fw-semibold text-nowrap">{{ text }}</span>
 </span>

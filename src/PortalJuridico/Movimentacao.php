@@ -3,13 +3,15 @@
 namespace PortalJuridico;
 
 use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\ManyToOne;
+use Override;
 use PortalJuridico\Movimentacao\Tipo;
 
 #[ORM\Entity]
-class Movimentacao
+class Movimentacao implements \JsonSerializable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -30,5 +32,16 @@ class Movimentacao
         public private(set) Tipo $tipo,
     ) {
         $this->dataMovimentacao = new DateTimeImmutable();
+    }
+
+    /** @return mixed[] */
+    #[Override]
+    public function jsonSerialize(): array
+    {
+        return [
+            'descricao' => $this->descricao,
+            'tipo' => $this->tipo,
+            'dataMovimentacao' => $this->dataMovimentacao->format(DateTimeInterface::ATOM),
+        ];
     }
 }
