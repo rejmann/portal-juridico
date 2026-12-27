@@ -9,6 +9,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 class ProcessoNormalizer implements NormalizerInterface
 {
+    public const string CONTEXT_DETALHADO = self::class . '::CONTEXT_DETALHADO';
+
     /** @return mixed[] */
     #[Override]
     public function normalize(
@@ -18,16 +20,23 @@ class ProcessoNormalizer implements NormalizerInterface
     ): array {
         assert($data instanceof Processo);
 
-        return [
+        $default = [
             'numero' => $data->numero,
             'favorito' => $data->favorito,
             'partes' => $data->nomesPartes(),
             'classe' => $data->classe,
             'situacao' => $data->situacao,
             'dataDistribuicao' => $data->dataDistribuicao->format(DateTimeInterface::ATOM),
-            'dataUltimaMovimentacao' => $data->dataUltimaMovimentacao->format(DateTimeInterface::ATOM),
-            'movimentacoes' => $data->movimentacoes->toArray(),
         ];
+
+        if ($context[self::CONTEXT_DETALHADO] ?? false) {
+            return $default + [
+                'dataUltimaMovimentacao' => $data->dataUltimaMovimentacao->format(DateTimeInterface::ATOM),
+                'movimentacoes' => $data->movimentacoes->toArray(),
+            ];
+        }
+
+        return $default;
     }
 
     #[Override]
