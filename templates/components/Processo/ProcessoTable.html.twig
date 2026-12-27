@@ -1,5 +1,5 @@
-<div class="gap-5 m-4" data-controller="detalhes sidebar">
-    <twig:Card :padding="false" class="border mt-4">
+<div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar">
+    <twig:Card :padding="false" class="border mt-4 d-none d-md-block">
         <twig:Table>
             <twig:Table:Header>
                 <twig:Table:Col header style="width: 1%">Processo</twig:Table:Col>
@@ -21,7 +21,7 @@
                         <twig:Table:Col class="text-nowrap text-primary fw-semibold tabular-nums">
                             {{ processo.numero }}
                         </twig:Table:Col>
-                        <twig:Table:Col>{{ processo.partes|map(parte => parte.nome)|join(' × ') }}</twig:Table:Col>
+                        <twig:Table:Col>{{ processo.nomesPartes }}</twig:Table:Col>
                         <twig:Table:Col class="d-none d-lg-table-cell text-nowrap">{{ processo.classe }}</twig:Table:Col>
                         <twig:Table:Col>
                             <twig:Badge descricao="{{ processo.situacao }}" situacao="{{ processo.situacao.badge }}" />
@@ -35,15 +35,7 @@
                         </twig:Table:Col>
                         <twig:Table:Col>
                             <div class="d-flex align-items-center gap-1">
-                                <twig:Button
-                                    title="Ver detalhes do processo {{ processo.numero }}"
-                                    variant="outline-primary"
-                                    icon="bi:eye"
-                                    data-action="detalhes#mostrar sidebar#open"
-                                    data-detalhes-processo-param="{{ processo|json_encode }}"
-                                >
-                                    <span class="d-none d-xl-inline">Detalhes</span>
-                                </twig:Button>
+                                <twig:Processo:DetalhesButton :processo="processo" label="Detalhes" compacto />
                                 <button
                                     type="button"
                                     class="btn btn-icon"
@@ -59,6 +51,14 @@
             </tbody>
         </twig:Table>
     </twig:Card>
+
+    <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px">
+        {% for processo in processos %}
+            <twig:Processo:ProcessoCard :processo="processo" />
+        {% else %}
+            <li class="card border shadow-sm p-3 text-center text-body-secondary">Nenhum processo encontrado.</li>
+        {% endfor %}
+    </ul>
 
     {{ include('processo/_painel_detalhes.html.twig') }}
 </div>

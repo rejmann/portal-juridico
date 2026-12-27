@@ -27,7 +27,7 @@ export default class extends Controller<HTMLElement> {
             ...processo.movimentacoes.map((movimentacao) => this.criarMovimentacao(movimentacao)),
         );
 
-        const badge = currentTarget.closest('tr')?.querySelector('.badge');
+        const badge = currentTarget.closest('tr, li')?.querySelector('.badge');
         this.situacaoTarget.replaceChildren(...(badge ? [badge.cloneNode(true)] : []));
     }
 

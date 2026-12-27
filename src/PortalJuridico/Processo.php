@@ -63,6 +63,14 @@ class Processo implements \JsonSerializable
             ->map(fn (ProcessoParte $processoParte) => $processoParte->parte);
     }
 
+    public function nomesPartes(): string
+    {
+        return implode(
+            separator: ' × ',
+            array: $this->partes()->map(fn (Parte $parte) => $parte->nome)->toArray(),
+        );
+    }
+
     public function ultimaMovimentacao(): ?Movimentacao
     {
         return $this->movimentacoes->findFirst(fn (int $_, Movimentacao $movimentacao) => (

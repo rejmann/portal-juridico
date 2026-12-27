@@ -1,0 +1,12 @@
+{% props processo, label = 'Ver detalhes', compacto = false %}
+
+<twig:Button
+    title="Ver detalhes do processo {{ processo.numero }}"
+    variant="outline-primary"
+    icon="bi:eye"
+    data-action="detalhes#mostrar sidebar#open"
+    data-detalhes-processo-param="{{ processo|json_encode }}"
+    {{ ...attributes }}
+>
+    <span class="{{ compacto ? 'd-none d-xl-inline' }}">{{ label }}</span>
+</twig:Button>
