@@ -1,35 +1,30 @@
-{% props processo %}
-
-{% set movimentacao = processo.ultimaMovimentacao %}
 {% set icone = { width: '16px', height: '16px', class: 'flex-shrink-0 text-body-secondary' } %}
 
 <li {{ attributes.defaults({ class: 'card border shadow-sm p-3', style: 'gap: 12px' }) }}>
     <div class="d-flex align-items-center gap-2">
-        <span class="flex-fill text-break text-primary fw-medium tabular-nums">{{ processo.numero }}</span>
-        <twig:Processo:FavoritoButton :processo="processo" />
+        <span class="flex-fill text-break text-primary fw-medium tabular-nums" data-campo="numero"></span>
+        <twig:Processo:FavoritoButton />
     </div>
 
     <div class="d-flex gap-2 small">
         {{ ux_icon('bi:people', icone) }}
-        <span>{{ processo.nomesPartes }}</span>
+        <span data-campo="partes"></span>
     </div>
 
     <div class="d-flex gap-2 small">
         {{ ux_icon('bi:file-earmark-text', icone) }}
-        <span>{{ processo.classe }}</span>
+        <span data-campo="classe"></span>
     </div>
 
-    <twig:Badge class="align-self-start" descricao="{{ processo.situacao }}" situacao="{{ processo.situacao.badge }}" />
+    <twig:Badge class="align-self-start" />
 
-    {% if movimentacao %}
-        <div class="d-flex gap-2 small">
-            {{ ux_icon('bi:calendar3', icone) }}
-            <div>
-                <div class="fw-semibold">{{ movimentacao.tipo }}</div>
-                <div class="legenda text-body-secondary">{{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}</div>
-            </div>
+    <div class="d-flex gap-2 small">
+        {{ ux_icon('bi:calendar3', icone) }}
+        <div>
+            <div class="fw-semibold" data-campo="tipo"></div>
+            <div class="legenda text-body-secondary" data-campo="data"></div>
         </div>
-    {% endif %}
+    </div>
 
-    <twig:Processo:DetalhesButton :processo="processo" />
+    <twig:Processo:DetalhesButton />
 </li>

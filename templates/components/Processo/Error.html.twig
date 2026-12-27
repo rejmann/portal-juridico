@@ -1,0 +1,9 @@
+<twig:Estado
+    tipo="erro"
+    icon="bi:exclamation-triangle"
+    titulo="Não foi possível consultar os processos"
+    texto="Verifique sua conexão e tente novamente."
+    {{ ...attributes }}
+>
+    <twig:Button variant="outline-primary" text="Tentar novamente" data-action="processos#buscar" />
+</twig:Estado>

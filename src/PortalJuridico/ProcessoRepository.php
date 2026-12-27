@@ -4,6 +4,7 @@ namespace PortalJuridico;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use PortalJuridico\Processo\BuscarProcessosDTO;
 use PortalJuridico\Processo\Exceptions\ProcessoNaoEncontradoException;
 
 /** @extends ServiceEntityRepository<Processo> */
@@ -30,9 +31,35 @@ class ProcessoRepository extends ServiceEntityRepository
     }
 
     /** @return Processo[] */
-    public function buscarTodos(): array
+    public function buscarFiltrado(BuscarProcessosDTO $dto): array
     {
-        return $this->findAll();
+        $query = $this->createQueryBuilder('processo')
+            ->orderBy('processo.id', 'ASC');
+
+        if (null !== $dto->numeroProcesso) {
+            $query
+                ->andWhere('processo.numero LIKE :numeroProcesso')
+                ->setParameter('numeroProcesso', '%' . $dto->numeroProcesso . '%');
+        }
+
+        if (null !== $dto->nomeParte) {
+            $query
+                ->distinct()
+                ->join('processo.processoPartes', 'processoParte')
+                ->join('processoParte.parte', 'parte')
+                ->andWhere('parte.nome LIKE :nomeParte')
+                ->setParameter('nomeParte', '%' . $dto->nomeParte . '%');
+        }
+
+        if (null !== $dto->situacao) {
+            $query
+                ->join('processo.situacao', 'situacao')
+                ->andWhere('situacao.descricao = :situacao')
+                ->setParameter('situacao', $dto->situacao);
+        }
+
+        /** @var Processo[] */
+        return $query->getQuery()->getResult();
     }
 
     /** @return Processo[] */
@@ -41,14 +68,14 @@ class ProcessoRepository extends ServiceEntityRepository
         return $this->findBy(['favorito' => true]);
     }
 
-    public function buscarPorId(int $id): ?Processo
+    public function buscarPorNumero(string $numero): ?Processo
     {
-        return $this->find($id);
+        return $this->findOneBy(['numero' => $numero]);
     }
 
-    public function buscarPorIdOuFalhar(int $id): Processo
+    public function buscarPorNumeroOuFalhar(string $numero): Processo
     {
-        return $this->buscarPorId($id)
-            ?? throw ProcessoNaoEncontradoException::forId($id);
+        return $this->buscarPorNumero($numero)
+            ?? throw new ProcessoNaoEncontradoException($numero);
     }
 }

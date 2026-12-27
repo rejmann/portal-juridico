@@ -1,0 +1,42 @@
+<div {{ attributes }}>
+    <twig:Card :padding="false" class="border mt-4 d-none d-md-block">
+        <twig:Table>
+            <twig:Table:Header>
+                <twig:Table:Col header style="width: 1%">Processo</twig:Table:Col>
+                <twig:Table:Col header>Partes</twig:Table:Col>
+                <twig:Table:Col header class="d-none d-lg-table-cell" style="width: 1%">Classe</twig:Table:Col>
+                <twig:Table:Col header style="width: 1%">Situação</twig:Table:Col>
+                <twig:Table:Col header class="d-none d-lg-table-cell" style="width: 1%">
+                    Última movimentação
+                </twig:Table:Col>
+                <twig:Table:Col header style="width: 1%">Ações</twig:Table:Col>
+            </twig:Table:Header>
+            <tbody data-processos-target="linhas"></tbody>
+        </twig:Table>
+    </twig:Card>
+
+    <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px" data-processos-target="cards"></ul>
+
+    <template data-processos-target="modeloLinha">
+        <twig:Table:Row>
+            <twig:Table:Col class="text-nowrap text-primary fw-semibold tabular-nums" data-campo="numero" />
+            <twig:Table:Col data-campo="partes" />
+            <twig:Table:Col class="d-none d-lg-table-cell text-nowrap" data-campo="classe" />
+            <twig:Table:Col><twig:Badge /></twig:Table:Col>
+            <twig:Table:Col class="d-none d-lg-table-cell text-nowrap">
+                <div class="fw-semibold" data-campo="tipo"></div>
+                <div class="legenda text-body-secondary" data-campo="data"></div>
+            </twig:Table:Col>
+            <twig:Table:Col>
+                <div class="d-flex align-items-center gap-1">
+                    <twig:Processo:DetalhesButton label="Detalhes" compacto />
+                    <twig:Processo:FavoritoButton />
+                </div>
+            </twig:Table:Col>
+        </twig:Table:Row>
+    </template>
+
+    <template data-processos-target="modeloCard">
+        <twig:Processo:ProcessoCard />
+    </template>
+</div>

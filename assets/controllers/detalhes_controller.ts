@@ -17,7 +17,7 @@ export default class extends Controller<HTMLElement> {
     declare readonly modeloMovimentacaoTarget: HTMLTemplateElement;
 
     mostrar({ currentTarget, params: { processo } }: MostrarEvent): void {
-        this.preencher(this.campoTargets, {
+        this.preencherCampos(this.campoTargets, {
             numero: processo.numero,
             classe: processo.classe.descricao,
             partes: processo.partes,
@@ -36,7 +36,7 @@ export default class extends Controller<HTMLElement> {
         const favorito = item?.querySelector<HTMLElement>('[data-favorito]');
         if (favorito) {
             this.favoritoTarget.dataset.favorito = favorito.dataset.favorito;
-            this.favoritoTarget.dataset.favoritoIdParam = favorito.dataset.favoritoIdParam;
+            this.favoritoTarget.dataset.favoritoNumeroParam = favorito.dataset.favoritoNumeroParam;
         }
     }
 
@@ -47,7 +47,7 @@ export default class extends Controller<HTMLElement> {
     }: Processo['movimentacoes'][number]): DocumentFragment {
         const copia = this.modeloMovimentacaoTarget.content.cloneNode(true) as DocumentFragment;
 
-        this.preencher(copia.querySelectorAll<HTMLElement>('[data-campo]'), {
+        this.preencherCampos(copia.querySelectorAll<HTMLElement>('[data-campo]'), {
             tipo: tipo.descricao,
             data: formatDateTime(dataMovimentacao),
             descricao,
@@ -56,7 +56,7 @@ export default class extends Controller<HTMLElement> {
         return copia;
     }
 
-    private preencher(elementos: Iterable<HTMLElement>, dados: object): void {
+    private preencherCampos(elementos: Iterable<HTMLElement>, dados: object): void {
         const valores = new Map<string, unknown>(Object.entries(dados));
 
         for (const elemento of elementos) {

@@ -1,0 +1,12 @@
+<twig:Estado
+    tipo="favorito"
+    icon="bi:star"
+    titulo="Você ainda não tem favoritos"
+    texto="Use a estrela nos resultados da consulta para acompanhar um processo por aqui."
+    {{ ...attributes }}
+>
+    <a class="btn btn-primary" href="{{ path('processos') }}">
+        {{ ux_icon('bi:search', { width: '20px', height: '20px' }) }}
+        Ir para a consulta
+    </a>
+</twig:Estado>

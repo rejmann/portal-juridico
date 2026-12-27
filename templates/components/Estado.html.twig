@@ -1,0 +1,12 @@
+{% props titulo, texto, icon, tipo = 'vazio' %}
+
+<div {{ attributes.defaults({ class: 'estado estado-' ~ tipo ~ ' card border shadow-sm mt-4', role: tipo == 'erro' ? 'alert' : 'status' }) }}>
+    <div class="card-body d-flex flex-column align-items-center text-center py-5">
+        <span class="estado-icone d-flex rounded-circle">
+            {{ ux_icon(icon, { width: '28px', height: '28px' }) }}
+        </span>
+        <h2 class="h3 mb-0">{{ titulo }}</h2>
+        <p class="estado-texto small mb-0">{{ texto }}</p>
+        {% block content %}{% endblock %}
+    </div>
+</div>

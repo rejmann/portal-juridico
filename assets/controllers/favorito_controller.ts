@@ -1,8 +1,9 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { Processo } from '../types/Processo';
+import { httpRequest } from '../utils/httpRequest.ts';
 
 type AlternarEvent = ActionEvent & {
-    params: { id: number };
+    params: { numero: string };
 };
 
 export default class extends Controller<HTMLElement> {
@@ -15,7 +16,7 @@ export default class extends Controller<HTMLElement> {
 
     private enviando = false;
 
-    async alternar({ params: { id } }: AlternarEvent): Promise<void> {
+    async alternar({ params: { numero } }: AlternarEvent): Promise<void> {
         if (this.enviando) {
             return;
         }
@@ -23,11 +24,14 @@ export default class extends Controller<HTMLElement> {
         this.enviando = true;
 
         try {
-            const { favorito } = await this.atualizarFavorito(id);
+            const { data } = await httpRequest<Processo>(
+                `/v1/processos/${encodeURIComponent(numero)}/favoritos`,
+                { method: 'PUT' },
+            );
 
             this.element
-                .querySelectorAll<HTMLElement>(`[data-favorito-id-param="${id}"]`)
-                .forEach((botao) => (botao.dataset.favorito = String(favorito)));
+                .querySelectorAll<HTMLElement>(`[data-favorito-numero-param="${numero}"]`)
+                .forEach((botao) => (botao.dataset.favorito = String(data.favorito)));
 
             if (this.hasVazioTarget) {
                 this.atualizarLista();
@@ -50,15 +54,5 @@ export default class extends Controller<HTMLElement> {
 
         this.listaTarget.hidden = vazia;
         this.vazioTarget.hidden = !vazia;
-    }
-
-    private async atualizarFavorito(id: number): Promise<Processo> {
-        const resposta = await fetch(`/api/v1/processos/${id}/favoritos`, { method: 'PUT' });
-
-        if (!resposta.ok) {
-            throw new Error(`Não foi possível atualizar o favorito (${resposta.status})`);
-        }
-
-        return resposta.json();
     }
 }
