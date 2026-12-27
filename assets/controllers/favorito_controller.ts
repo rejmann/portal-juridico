@@ -1,9 +1,9 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
-import type { Processo } from '../types/Processo';
+import type { Processo, ProcessoNumero } from '../types/Processo';
 import { httpRequest } from '../utils/httpRequest.ts';
 
 type AlternarEvent = ActionEvent & {
-    params: { numero: string };
+    params: ProcessoNumero;
 };
 
 export default class extends Controller<HTMLElement> {

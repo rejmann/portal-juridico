@@ -1,19 +1,44 @@
 <twig:Sidebar id="painel-detalhes" titulo="Detalhes do processo" voltar>
-    <div class="d-flex align-items-center gap-2 mb-4">
-        <h3 class="flex-fill mb-0 text-break tabular-nums" data-detalhes-target="campo" data-campo="numero"></h3>
-        <twig:Processo:FavoritoButton data-detalhes-target="favorito" />
-    </div>
+    <twig:Processo:Loading
+        titulo="Buscando detalhes…"
+        texto="Os dados do processo aparecem aqui em instantes."
+        class="border-0 shadow-none"
+        data-detalhes-target="estado"
+        data-estado="carregando"
+        hidden
+    />
 
-    <div class="d-grid gap-3 small mb-4">
-        <twig:Processo:Dado icon="bi:file-earmark-text" label="Classe" data-detalhes-target="campo" data-campo="classe" />
-        <twig:Processo:Dado icon="bi:people" label="Partes" data-detalhes-target="campo" data-campo="partes" />
-        <twig:Processo:Dado icon="bi:clock" label="Situação" data-detalhes-target="situacao" />
-        <twig:Processo:Dado icon="bi:calendar3" label="Distribuição" data-detalhes-target="campo" data-campo="distribuicao" />
-    </div>
+    <twig:Estado
+        tipo="erro"
+        icon="bi:exclamation-triangle"
+        titulo="Não foi possível carregar os detalhes"
+        texto="Verifique sua conexão e tente novamente."
+        data-detalhes-target="estado"
+        data-estado="erro"
+        hidden
+    >
+        <twig:Button variant="outline-primary" text="Tentar novamente" data-action="detalhes#buscar" />
+    </twig:Estado>
 
-    <div class="border-top pt-4">
-        <h3 class="mb-4">Movimentações</h3>
-        <ol class="movimentacoes list-unstyled small mb-0" data-detalhes-target="movimentacoes"></ol>
+    <div data-detalhes-target="estado" data-estado="detalhes" hidden>
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <h3 class="flex-fill mb-0 text-break tabular-nums" data-detalhes-target="campo" data-campo="numero"></h3>
+            <twig:Processo:FavoritoButton data-detalhes-target="favorito" />
+        </div>
+
+        <div class="d-grid gap-3 small mb-4">
+            <twig:Processo:Dado icon="bi:file-earmark-text" label="Classe" data-detalhes-target="campo" data-campo="classe" />
+            <twig:Processo:Dado icon="bi:people" label="Partes" data-detalhes-target="campo" data-campo="partes" />
+            <twig:Processo:Dado icon="bi:clock" label="Situação">
+                <twig:Badge data-detalhes-target="situacao" />
+            </twig:Processo:Dado>
+            <twig:Processo:Dado icon="bi:calendar3" label="Distribuição" data-detalhes-target="campo" data-campo="distribuicao" />
+        </div>
+
+        <div class="border-top pt-4">
+            <h3 class="mb-4">Movimentações</h3>
+            <ol class="movimentacoes list-unstyled small mb-0" data-detalhes-target="movimentacoes"></ol>
+        </div>
     </div>
 
     <template data-detalhes-target="modeloMovimentacao">

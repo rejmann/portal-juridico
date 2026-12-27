@@ -27,6 +27,7 @@ class ProcessoNormalizer implements NormalizerInterface
             'classe' => $data->classe,
             'situacao' => $data->situacao,
             'dataDistribuicao' => $data->dataDistribuicao->format(DateTimeInterface::ATOM),
+            'ultimaMovimentacao' => $data->ultimaMovimentacao(),
         ];
 
         if ($context[self::CONTEXT_DETALHADO] ?? false) {

@@ -17,13 +17,20 @@ type Movimentacao = {
     dataMovimentacao: string
 }
 
-export type Processo = {
+export type ProcessoNumero = {
     numero: string
+}
+
+export type Processo = ProcessoNumero & {
     favorito: boolean
     classe: Classe
     partes: string
     situacao: Situacao
     dataDistribuicao: string
+    ultimaMovimentacao: Movimentacao | null
+}
+
+export type ProcessoDetalhado = Processo & {
     dataUltimaMovimentacao: string
     movimentacoes: Movimentacao[]
 }
