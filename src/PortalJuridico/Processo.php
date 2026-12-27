@@ -36,6 +36,9 @@ class Processo implements \JsonSerializable
     #[ORM\OrderBy(['id' => 'ASC'])]
     public private(set) Collection $processoPartes;
 
+    #[ORM\Column(options: ['default' => false])]
+    public private(set) bool $favorito = false;
+
     public function __construct(
         #[ORM\Column(length: 30)]
         public private(set) string $numero,
@@ -120,6 +123,13 @@ class Processo implements \JsonSerializable
         if (! $this->processoPartes->contains($processoParte)) {
             $this->processoPartes->add($processoParte);
         }
+
+        return $this;
+    }
+
+    public function favoritar(): self
+    {
+        $this->favorito = true;
 
         return $this;
     }

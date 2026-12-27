@@ -18,4 +18,10 @@ class ProcessoRepository extends ServiceEntityRepository
     {
         return $this->findAll();
     }
+
+    /** @return Processo[] */
+    public function buscarFavoritos(): array
+    {
+        return $this->findBy(['favorito' => true]);
+    }
 }

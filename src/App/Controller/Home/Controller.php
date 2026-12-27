@@ -10,10 +10,12 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route(path: '/', name: 'app_home', methods: 'GET')]
 class Controller extends AbstractController
 {
+    public const string INDEX_VIEW = 'home/index.html.twig';
+
     public function __invoke(
         BuscarProcessosFeature $feature,
     ): Response {
-        return $this->render('home/index.html.twig', [
+        return $this->render(self::INDEX_VIEW, [
             'processos' => $feature->execute(),
         ]);
     }

@@ -1,7 +1,7 @@
 <twig:Sidebar id="painel-detalhes" titulo="Detalhes do processo" voltar>
     <div class="d-flex align-items-center gap-2 mb-4">
         <h3 class="flex-fill mb-0 text-break tabular-nums" data-detalhes-target="campo" data-campo="numero"></h3>
-        <twig:Button variant="icon" icon="bi:star" />
+        <twig:Processo:FavoritoButton data-detalhes-target="favorito" />
     </div>
 
     <div class="d-grid gap-3 small mb-4">

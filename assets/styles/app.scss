@@ -127,6 +127,10 @@ h2 {
   --bs-btn-hover-color: var(--pj-favorito-color);
   --bs-btn-padding-y: 7px;
   --bs-btn-padding-x: 7px;
+
+  &[data-favorito="true"] {
+    --bs-btn-color: var(--pj-favorito-color);
+  }
 }
 
 .badge {

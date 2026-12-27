@@ -94,6 +94,10 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
                     poloReu: $poloReu,
                 );
 
+            if (rand(min: 0, max: 1)) {
+                $processo->favoritar();
+            }
+
             $data = new DateTimeImmutable('-30 days');
 
             $this->setData($processo, 'dataDistribuicao', $data);

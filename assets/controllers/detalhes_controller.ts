@@ -8,9 +8,10 @@ type MostrarEvent = ActionEvent & {
 };
 
 export default class extends Controller<HTMLElement> {
-    static targets = ['campo', 'situacao', 'movimentacoes', 'modeloMovimentacao'];
+    static targets = ['campo', 'favorito', 'situacao', 'movimentacoes', 'modeloMovimentacao'];
 
     declare readonly campoTargets: HTMLElement[];
+    declare readonly favoritoTarget: HTMLElement;
     declare readonly situacaoTarget: HTMLElement;
     declare readonly movimentacoesTarget: HTMLElement;
     declare readonly modeloMovimentacaoTarget: HTMLTemplateElement;
@@ -27,8 +28,17 @@ export default class extends Controller<HTMLElement> {
             ...processo.movimentacoes.map((movimentacao) => this.criarMovimentacao(movimentacao)),
         );
 
-        const badge = currentTarget.closest('tr, li')?.querySelector('.badge');
+        const item = currentTarget.closest('tr, li');
+
+        const badge = item?.querySelector('.badge');
         this.situacaoTarget.replaceChildren(...(badge ? [badge.cloneNode(true)] : []));
+
+        const favorito = item?.querySelector<HTMLElement>('[data-favorito]');
+        if (favorito) {
+            this.favoritoTarget.innerHTML = favorito.innerHTML;
+            this.favoritoTarget.title = favorito.title;
+            this.favoritoTarget.dataset.favorito = favorito.dataset.favorito;
+        }
     }
 
     private criarMovimentacao({
