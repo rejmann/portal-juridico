@@ -1,5 +1,17 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <twig:Processo:ProcessoTable :processos="processos ?? []" />
+    <div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar">
+        <twig:Processo:ProcessoTable :processos="processos ?? []" />
+
+        <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px">
+            {% for processo in processos %}
+                <twig:Processo:ProcessoCard :processo="processo" />
+            {% else %}
+                <li class="card border shadow-sm p-3 text-center text-body-secondary">Nenhum processo encontrado.</li>
+            {% endfor %}
+        </ul>
+
+        {{ include('processo/_painel_detalhes.html.twig') }}
+    </div>
 {% endblock %}

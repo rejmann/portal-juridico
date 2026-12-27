@@ -1,0 +1,9 @@
+{% props favorito = false %}
+
+<twig:Button
+    title="{{ favorito ? 'Processo favorito' : 'Favoritar processo' }}"
+    variant="icon"
+    icon="{{ favorito ? 'bi:star-fill' : 'bi:star' }}"
+    data-favorito="{{ favorito ? 'true' : 'false' }}"
+    {{ ...attributes }}
+/>

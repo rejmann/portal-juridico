@@ -36,6 +36,9 @@ class Processo implements \JsonSerializable
     #[ORM\OrderBy(['id' => 'ASC'])]
     public private(set) Collection $processoPartes;
 
+    #[ORM\Column(options: ['default' => false])]
+    public private(set) bool $favorito = false;
+
     public function __construct(
         #[ORM\Column(length: 30)]
         public private(set) string $numero,
@@ -96,12 +99,22 @@ class Processo implements \JsonSerializable
         return $this;
     }
 
-    public function vincularParte(Parte $parte, Polo $polo): self
-    {
+    public function vincularPartes(
+        Parte $autor,
+        Polo $poloAutor,
+        Parte $reu,
+        Polo $poloReu,
+    ): self {
+        $this->addProcessoParte(new ProcessoParte(
+            processo: $this,
+            parte: $autor,
+            polo: $poloAutor,
+        ));
+
         return $this->addProcessoParte(new ProcessoParte(
             processo: $this,
-            parte: $parte,
-            polo: $polo,
+            parte: $reu,
+            polo: $poloReu,
         ));
     }
 
@@ -114,6 +127,13 @@ class Processo implements \JsonSerializable
         return $this;
     }
 
+    public function favoritar(): self
+    {
+        $this->favorito = true;
+
+        return $this;
+    }
+
     /** @return mixed[] */
     #[Override]
     public function jsonSerialize(): array
@@ -121,7 +141,7 @@ class Processo implements \JsonSerializable
         return [
             'numero' => $this->numero,
             'classe' => $this->classe,
-            'partes' => $this->partes()->toArray(),
+            'partes' => $this->nomesPartes(),
             'situacao' => $this->situacao,
             'dataDistribuicao' => $this->dataDistribuicao->format(DateTimeInterface::ATOM),
             'movimentacoes' => $this->movimentacoes->toArray(),
