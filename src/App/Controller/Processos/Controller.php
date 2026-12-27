@@ -15,6 +15,7 @@ class Controller extends AbstractController
     {
         return $this->render('home/index.html.twig', [
             'situacoes' => Situacao::SITUACOES,
+            'badges' => Situacao::BADGES,
         ]);
     }
 }

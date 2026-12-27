@@ -1,0 +1,33 @@
+{% props badges %}
+
+{% set icones = {
+    total: 'bi:folder2',
+    andamento: 'bi:arrow-repeat',
+    aguardando: 'bi:hourglass-split',
+    baixado: 'bi:check-circle',
+} %}
+
+<section {{ attributes.defaults({ class: 'indicadores', 'aria-label': 'Indicadores do resultado' }) }}>
+    {% for label, tipo in { Processos: 'total' }|merge(badges) %}
+        <twig:Card class="border justify-content-center">
+            <div class="indicador d-flex align-items-center">
+                <span class="indicador-icone indicador-icone-{{ tipo }} d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle">
+                    {{ ux_icon(icones[tipo], { width: '24px', height: '24px' }) }}
+                </span>
+                <div>
+                    <div
+                        class="indicador-numero tabular-nums"
+                        data-processos-target="indicador"
+                        data-indicador="{{ tipo }}"
+                    >–</div>
+                    <div class="indicador-label small text-body-secondary">
+                        {{ label }}
+                        {% if tipo == 'total' %}
+                            <span class="d-none d-md-inline">encontrados</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </twig:Card>
+    {% endfor %}
+</section>

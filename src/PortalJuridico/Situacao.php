@@ -18,7 +18,7 @@ class Situacao implements \JsonSerializable, \Stringable
         self::BAIXADO,
     ];
 
-    private const array BADGES = [
+    public const array BADGES = [
         self::EM_ANDAMENTO => 'andamento',
         self::AGUARDANDO_ATO => 'aguardando',
         self::BAIXADO => 'baixado',

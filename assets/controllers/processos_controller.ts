@@ -6,7 +6,7 @@ import { httpRequest } from '../utils/httpRequest.ts';
 type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 
 export default class extends Controller<HTMLElement> {
-    static targets = ['form', 'estado', 'linhas', 'cards', 'modeloLinha', 'modeloCard'];
+    static targets = ['form', 'estado', 'linhas', 'cards', 'modeloLinha', 'modeloCard', 'indicador'];
     static values = { url: String };
 
     declare readonly urlValue: string;
@@ -17,6 +17,7 @@ export default class extends Controller<HTMLElement> {
     declare readonly cardsTarget: HTMLElement;
     declare readonly modeloLinhaTarget: HTMLTemplateElement;
     declare readonly modeloCardTarget: HTMLTemplateElement;
+    declare readonly indicadorTargets: HTMLElement[];
 
     private requisicao: AbortController | null = null;
 
@@ -45,9 +46,11 @@ export default class extends Controller<HTMLElement> {
             });
 
             this.listar(processos);
+            this.atualizarIndicadores(processos);
             this.mostrar(processos.length > 0 ? 'lista' : 'vazio');
         } catch {
             if (!requisicao.signal.aborted) {
+                this.limparIndicadores();
                 this.mostrar('erro');
             }
         }
@@ -90,6 +93,24 @@ export default class extends Controller<HTMLElement> {
         this.cardsTarget.replaceChildren(
             ...processos.map((processo) => this.criarItem(this.modeloCardTarget, processo)),
         );
+    }
+
+    private atualizarIndicadores(processos: Processo[]): void {
+        for (const indicador of this.indicadorTargets) {
+            const { indicador: tipo } = indicador.dataset;
+            const total =
+                tipo === 'total'
+                    ? processos.length
+                    : processos.filter(({ situacao }) => situacao.badge === tipo).length;
+
+            indicador.textContent = total.toLocaleString('pt-BR');
+        }
+    }
+
+    private limparIndicadores(): void {
+        for (const indicador of this.indicadorTargets) {
+            indicador.textContent = '–';
+        }
     }
 
     private criarItem(modelo: HTMLTemplateElement, processo: Processo): DocumentFragment {
