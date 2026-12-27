@@ -1,0 +1,20 @@
+{% props label, name, id = name, icon = null %}
+
+<label for="{{ id }}" class="form-label">{{ label }}</label>
+<div class="position-relative">
+    {% if icon %}
+        {{ ux_icon(icon, {
+            class: 'input-icone position-absolute top-50 translate-middle-y pe-none',
+            width: '20px',
+            height: '20px'
+        }) }}
+    {% endif %}
+    <input
+        {{ attributes.defaults({
+            type: 'text',
+            id: id,
+            name: name,
+            class: 'form-control' ~ (icon ? ' input-com-icone')
+        }) }}
+    >
+</div>

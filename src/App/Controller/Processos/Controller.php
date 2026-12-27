@@ -3,6 +3,7 @@
 namespace App\Controller\Processos;
 
 use PortalJuridico\Processo\BuscarProcessosFeature;
+use PortalJuridico\Situacao;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -17,6 +18,7 @@ class Controller extends AbstractController
     ): Response {
         return $this->render(self::INDEX_VIEW, [
             'processos' => $feature->execute(),
+            'situacoes' => Situacao::SITUACOES,
         ]);
     }
 }

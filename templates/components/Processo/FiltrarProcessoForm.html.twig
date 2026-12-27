@@ -1,0 +1,77 @@
+{%
+props
+    numero = '',
+    parte = '',
+    situacao = '',
+    id = 'filtro-consulta'
+%}
+
+<twig:Form
+    {{ ...attributes.defaults({
+        class: 'filtro',
+        role: 'search',
+        action: '#',
+        'aria-label': 'Filtros de consulta'
+    }) }}
+>
+    <twig:Button
+        variant="link"
+        icon="bi:funnel"
+        class="filtro-toggle d-flex d-md-none w-100 p-0 border-0 text-start text-body text-decoration-none fw-semibold collapsed"
+        data-bs-toggle="collapse"
+        data-bs-target="#{{ id }}-campos"
+        aria-expanded="false"
+        aria-controls="{{ id }}-campos"
+    >
+        <span class="flex-grow-1">Filtros de consulta</span>
+        {{ ux_icon('bi:chevron-down', {class: 'filtro-chevron', width: 16, height: 16, 'aria-hidden': 'true'}) }}
+    </twig:Button>
+
+    <div id="{{ id }}-campos" class="collapse d-md-block">
+        <div class="row g-3 align-items-end pt-3 pt-md-0">
+            <div class="col-12 col-md-6 col-lg">
+                <twig:Input
+                    label="Número do processo"
+                    name="numero"
+                    id="{{ id }}-numero"
+                    icon="bi:search"
+                    value="{{ numero }}"
+                    placeholder="Ex.: 0001234-56.2024.8.19.0001"
+                    autocomplete="off"
+                />
+            </div>
+
+            <div class="col-12 col-md-6 col-lg">
+                <twig:Input
+                    label="Parte"
+                    name="parte"
+                    id="{{ id }}-parte"
+                    icon="bi:person"
+                    value="{{ parte }}"
+                    placeholder="Nome da parte"
+                    autocomplete="off"
+                />
+            </div>
+
+            <div class="filtro-situacao col-12 col-md">
+                <label for="{{ id }}-situacao" class="form-label">Situação</label>
+                <select id="{{ id }}-situacao" name="situacao" class="form-select">
+                    <option value="">Todas</option>
+                    {% for opcao in situacoes %}
+                        <option value="{{ opcao }}" {{ opcao == situacao ? ' selected' }}>{{ opcao }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filtro-acoes col-12 col-md-auto d-flex">
+                <twig:Button type="submit" icon="bi:search" text="Buscar" class="flex-grow-1" />
+                <a
+                    href="{{ action ?: '?' }}"
+                    class="btn btn-link px-1 text-nowrap text-decoration-none fw-semibold"
+                >
+                    Limpar filtros
+                </a>
+            </div>
+        </div>
+    </div>
+</twig:Form>

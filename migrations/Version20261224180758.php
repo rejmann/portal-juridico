@@ -16,7 +16,6 @@ final class Version20261224180758 extends AbstractMigration
         'Em andamento',
         'Aguardando ato',
         'Baixado',
-        'Suspenso',
     ];
 
     public function getDescription(): string
