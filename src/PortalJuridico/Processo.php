@@ -3,17 +3,15 @@
 namespace PortalJuridico;
 
 use DateTimeImmutable;
-use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\JoinColumn;
 use Doctrine\ORM\Mapping\ManyToOne;
-use Override;
 
 #[ORM\Entity]
-class Processo implements \JsonSerializable
+class Processo
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -139,20 +137,5 @@ class Processo implements \JsonSerializable
         $this->favorito = false;
 
         return $this;
-    }
-
-    /** @return mixed[] */
-    #[Override]
-    public function jsonSerialize(): array
-    {
-        return [
-            'numero' => $this->numero,
-            'favorito' => $this->favorito,
-            'classe' => $this->classe,
-            'partes' => $this->nomesPartes(),
-            'situacao' => $this->situacao,
-            'dataDistribuicao' => $this->dataDistribuicao->format(DateTimeInterface::ATOM),
-            'movimentacoes' => $this->movimentacoes->toArray(),
-        ];
     }
 }

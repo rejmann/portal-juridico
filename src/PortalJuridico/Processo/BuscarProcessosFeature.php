@@ -13,8 +13,8 @@ readonly class BuscarProcessosFeature
     }
 
     /** @return Processo[] */
-    public function execute(): array
+    public function execute(BuscarProcessosDTO $dto = new BuscarProcessosDTO()): array
     {
-        return $this->processoRepository->buscarTodos();
+        return $this->processoRepository->buscarFiltrado($dto);
     }
 }
