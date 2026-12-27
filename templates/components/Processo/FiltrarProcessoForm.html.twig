@@ -69,14 +69,20 @@ props
             </div>
 
             <div class="filtro-acoes col-12 col-md-auto d-flex">
-                <twig:Button type="submit" icon="bi:search" text="Buscar" class="flex-grow-1" />
-                <a
-                    href="{{ action ?: '?' }}"
-                    class="btn btn-link px-1 text-nowrap text-decoration-none fw-semibold"
-                    data-action="processos#limpar:prevent"
-                >
-                    Limpar filtros
-                </a>
+                <twig:Button
+                    type="submit"
+                    icon="bi:search"
+                    text="Buscar"
+                    class="flex-grow-1"
+                    data-processos-target="botao"
+                />
+                <twig:Button
+                    variant="link"
+                    text="Limpar filtros"
+                    class="px-1 text-nowrap text-decoration-none fw-semibold"
+                    data-processos-target="botao"
+                    data-action="processos#limpar"
+                />
             </div>
         </div>
     </div>
