@@ -16,7 +16,11 @@
             texto="{{ favoritos
                 ? 'Processos que você marcou com a estrela para acompanhar.'
                 : 'Pesquise e acompanhe processos judiciais de forma rápida e segura.' }}"
-        />
+        >
+            {% if favoritos %}
+                <twig:Processo:Total class="d-block d-md-none mt-1" />
+            {% endif %}
+        </twig:Cabecalho>
 
         {% if not favoritos %}
             <twig:Processo:FiltrarProcessoForm
@@ -32,6 +36,8 @@
         {% endif %}
 
         <twig:Processo:ProcessoList
+            titulo="{{ favoritos ? 'Favoritos' : 'Resultados' }}"
+            :ordenavel="not favoritos"
             data-favorito-target="lista"
             data-processos-target="estado"
             data-estado="lista"

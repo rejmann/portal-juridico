@@ -33,8 +33,17 @@ class ProcessoRepository extends ServiceEntityRepository
     /** @return Processo[] */
     public function buscarFiltrado(BuscarProcessosDTO $dto): array
     {
-        $query = $this->createQueryBuilder('processo')
-            ->orderBy('processo.id', 'ASC');
+        $query = $this->createQueryBuilder('processo');
+
+        if ($dto->isOrdenarPorDistribuicao()) {
+            $query->orderBy('processo.dataDistribuicao', 'DESC');
+        } elseif ($dto->isOrdenarPorNumero()) {
+            $query->orderBy('processo.numero', 'ASC');
+        } else {
+            $query->orderBy('processo.dataUltimaMovimentacao', 'DESC');
+        }
+
+        $query->addOrderBy('processo.id', 'ASC');
 
         if (null !== $dto->numeroProcesso) {
             $query

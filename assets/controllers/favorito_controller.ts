@@ -1,5 +1,6 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { Processo, ProcessoNumero } from '../types/Processo';
+import { formatTotal } from '../utils/formatTotal.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
 
 type AlternarEvent = ActionEvent & {
@@ -7,12 +8,13 @@ type AlternarEvent = ActionEvent & {
 };
 
 export default class extends Controller<HTMLElement> {
-    static targets = ['botao', 'lista', 'vazio'];
+    static targets = ['botao', 'lista', 'vazio', 'total'];
 
     declare readonly botaoTargets: HTMLElement[];
     declare readonly listaTarget: HTMLElement;
     declare readonly vazioTarget: HTMLElement;
     declare readonly hasVazioTarget: boolean;
+    declare readonly totalTargets: HTMLElement[];
 
     private enviando = false;
 
@@ -50,9 +52,18 @@ export default class extends Controller<HTMLElement> {
             }
         }
 
-        const vazia = this.botaoTargets.every((botao) => botao.dataset.favorito !== 'true');
+        const favoritos = this.listaTarget.querySelectorAll('tbody [data-favorito="true"]').length;
+        const vazia = favoritos === 0;
+
+        this.atualizarTotal(favoritos);
 
         this.listaTarget.hidden = vazia;
         this.vazioTarget.hidden = !vazia;
+    }
+
+    private atualizarTotal(total: number): void {
+        const texto = total === 1 ? '1 processo' : `${formatTotal(total)} processos`;
+
+        this.totalTargets.forEach((elemento) => (elemento.textContent = texto));
     }
 }

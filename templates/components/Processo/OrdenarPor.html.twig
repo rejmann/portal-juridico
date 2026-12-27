@@ -1,0 +1,19 @@
+{% props form, valor = '' %}
+
+<label for="ordenar-por" class="small text-body-secondary d-none d-md-block">Ordenar por</label>
+<div class="ordenacao">
+    {{ ux_icon('bi:arrow-down-up', { width: '20px', height: '20px', class: 'd-md-none' }) }}
+    <select
+        id="ordenar-por"
+        name="ordenarPor"
+        form="{{ form }}"
+        class="form-select"
+        aria-label="Ordenar por"
+        data-processos-target="ordenacao"
+        data-action="processos#ordenar"
+    >
+        <option value="">Última movimentação</option>
+        <option value="distribuicao" {{ valor == 'distribuicao' ? 'selected' }}>Data de distribuição</option>
+        <option value="numero" {{ valor == 'numero' ? 'selected' }}>Número do processo</option>
+    </select>
+</div>

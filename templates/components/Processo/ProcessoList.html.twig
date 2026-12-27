@@ -1,5 +1,17 @@
-<div {{ attributes }}>
-    <twig:Card :padding="false" class="border mt-4 d-none d-md-block">
+{% props titulo = 'Resultados', ordenavel = false %}
+
+<div {{ attributes.defaults({ class: 'resultados' }) }}>
+    <div class="resultados-cabecalho {{ ordenavel ? 'd-flex' : 'd-none d-md-flex' }} align-items-center gap-3">
+        <div class="d-flex align-items-baseline gap-2 me-auto">
+            <h2 class="h3 mb-0">{{ titulo }}</h2>
+            <twig:Processo:Total />
+        </div>
+        {% if ordenavel %}
+            <twig:Processo:OrdenarPor form="filtro-consulta" valor="{{ app.request.query.get('ordenarPor') }}" />
+        {% endif %}
+    </div>
+
+    <div class="table-responsive d-none d-md-block">
         <twig:Table>
             <twig:Table:Header>
                 <twig:Table:Col header style="width: 1%">Processo</twig:Table:Col>
@@ -13,7 +25,7 @@
             </twig:Table:Header>
             <tbody data-processos-target="linhas"></tbody>
         </twig:Table>
-    </twig:Card>
+    </div>
 
     <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px" data-processos-target="cards"></ul>
 
