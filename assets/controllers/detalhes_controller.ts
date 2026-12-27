@@ -19,7 +19,7 @@ export default class extends Controller<HTMLElement> {
         this.preencher(this.campoTargets, {
             numero: processo.numero,
             classe: processo.classe.descricao,
-            partes: processo.partes.map(({ nome }) => nome).join(' × '),
+            partes: processo.partes,
             distribuicao: formatDate(processo.dataDistribuicao),
         });
 

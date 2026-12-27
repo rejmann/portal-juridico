@@ -2,10 +2,6 @@ type Classe = {
     descricao: string
 }
 
-type Parte = {
-    nome: string
-}
-
 type Situacao = {
     descricao: string
     badge: string
@@ -24,7 +20,7 @@ type Movimentacao = {
 export type Processo = {
     numero: string
     classe: Classe
-    partes: Parte[]
+    partes: string
     situacao: Situacao
     dataDistribuicao: string
     movimentacoes: Movimentacao[]

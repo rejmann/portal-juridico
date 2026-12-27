@@ -87,8 +87,12 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
                 assunto: $assunto,
                 situacao: $situacao,
             )
-                ->vincularParte(parte: $autor, polo: $poloAutor)
-                ->vincularParte(parte: $reu, polo: $poloReu);
+                ->vincularPartes(
+                    autor: $autor,
+                    poloAutor: $poloAutor,
+                    reu: $reu,
+                    poloReu: $poloReu,
+                );
 
             $data = new DateTimeImmutable('-30 days');
 

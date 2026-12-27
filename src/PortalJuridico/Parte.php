@@ -4,12 +4,11 @@ namespace PortalJuridico;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Override;
 use PortalJuridico\Common\Booleano;
 use PortalJuridico\Parte\CpfCnpj;
 
 #[ORM\Entity]
-class Parte implements \JsonSerializable
+class Parte
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -24,14 +23,5 @@ class Parte implements \JsonSerializable
         #[ORM\Column(enumType: Booleano::class, type: Types::INTEGER)]
         public private(set) Booleano $advogado,
     ) {
-    }
-
-    /** @return mixed[] */
-    #[Override]
-    public function jsonSerialize(): array
-    {
-        return [
-            'nome' => $this->nome,
-        ];
     }
 }

@@ -11,10 +11,10 @@ use Symfony\Component\Routing\Annotation\Route;
 class Controller extends AbstractController
 {
     public function __invoke(
-        BuscarProcessosFeature $buscarProcessosFeature,
+        BuscarProcessosFeature $feature,
     ): Response {
         return $this->render('home/index.html.twig', [
-            'processos' => $buscarProcessosFeature->execute(),
+            'processos' => $feature->execute(),
         ]);
     }
 }
