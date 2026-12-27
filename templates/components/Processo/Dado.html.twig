@@ -3,5 +3,5 @@
 <div class="d-flex gap-2">
     {{ ux_icon(icon, { width: '18px', height: '18px', class: 'flex-shrink-0 text-body-secondary' }) }}
     <span class="flex-shrink-0 fw-semibold text-body-secondary" style="width: 96px">{{ label }}</span>
-    <span {{ attributes.defaults({ class: 'flex-fill' }) }}></span>
+    <span {{ attributes.defaults({ class: 'flex-fill' }) }}>{% block content %}{% endblock %}</span>
 </div>

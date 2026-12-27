@@ -94,7 +94,7 @@ export default class extends Controller<HTMLElement> {
 
     private criarItem(modelo: HTMLTemplateElement, processo: Processo): DocumentFragment {
         const item = modelo.content.cloneNode(true) as DocumentFragment;
-        const [ultimaMovimentacao] = processo.movimentacoes;
+        const { ultimaMovimentacao } = processo;
 
         this.preencherCampos(item.querySelectorAll<HTMLElement>('[data-campo]'), {
             numero: processo.numero,
@@ -107,10 +107,10 @@ export default class extends Controller<HTMLElement> {
 
         item.querySelector('.badge')?.classList.add(`badge-situacao-${processo.situacao.badge}`);
 
-        const detalhes = item.querySelector<HTMLElement>('[data-detalhes-processo-param]');
+        const detalhes = item.querySelector<HTMLElement>('[data-detalhes-numero-param]');
         if (detalhes) {
             detalhes.title = `Ver detalhes do processo ${processo.numero}`;
-            detalhes.dataset.detalhesProcessoParam = JSON.stringify(processo);
+            detalhes.dataset.detalhesNumeroParam = processo.numero;
         }
 
         const favorito = item.querySelector<HTMLElement>('[data-favorito]');
