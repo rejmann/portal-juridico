@@ -4,6 +4,17 @@
     {% set favoritos = app.current_route == 'processos_favoritos' %}
 
     <div class="gap-5 mx-3 mx-md-4 my-4" data-controller="detalhes sidebar favorito">
+        {% if not favoritos %}
+            <twig:Processo:FiltrarProcessoForm
+                class="mb-4"
+                action="{{ path('processos') }}"
+                numero="{{ app.request.query.get('numero') }}"
+                parte="{{ app.request.query.get('parte') }}"
+                situacao="{{ app.request.query.get('situacao') }}"
+                :situacoes="situacoes"
+            />
+        {% endif %}
+
         <div data-favorito-target="lista" {{ favoritos and processos is empty ? 'hidden' }}>
             <twig:Processo:ProcessoTable :processos="processos ?? []" />
 

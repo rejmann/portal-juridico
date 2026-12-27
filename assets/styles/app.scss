@@ -32,6 +32,15 @@ $btn-line-height: 20px;
 $btn-padding-y: 11px;
 $btn-padding-x: 17px;
 
+$input-bg: var(--pj-surface);
+$input-padding-y: 9px;
+$input-padding-x: 14px;
+$input-border-color: #c8cedc;
+$input-placeholder-color: #8a93ab;
+$form-label-margin-bottom: 6px;
+$form-label-font-size: 14px;
+$form-label-font-weight: $font-weight-semibold;
+
 $badge-font-size: 12px;
 $badge-font-weight: 500;
 $badge-padding-y: 4px;
@@ -76,8 +85,6 @@ $offcanvas-title-line-height: $headings-line-height;
   --pj-situacao-aguardando-color: #664d03;
   --pj-situacao-baixado-bg: #d1e7dd;
   --pj-situacao-baixado-color: #0f5132;
-  --pj-situacao-suspenso-bg: #e2e3e5;
-  --pj-situacao-suspenso-color: #41464b;
   --pj-danger-text: #842029;
 }
 
@@ -151,7 +158,7 @@ h2 {
   line-height: 16px;
 }
 
-@each $situacao in (andamento, aguardando, baixado, suspenso) {
+@each $situacao in (andamento, aguardando, baixado) {
   .badge-situacao-#{$situacao} {
     --bs-badge-color: var(--pj-situacao-#{$situacao}-color);
     background-color: var(--pj-situacao-#{$situacao}-bg);
@@ -317,5 +324,75 @@ h2 {
       width: 18px;
       height: 18px;
     }
+  }
+}
+
+.form-label {
+  line-height: 20px;
+}
+
+.input-icone {
+  left: 14px;
+  color: var(--pj-muted);
+}
+
+.input-com-icone {
+  padding-left: 44px;
+}
+
+.filtro {
+  box-shadow: 0 1px 2px rgba($body-color, .04), 0 4px 12px rgba($body-color, .06);
+
+  @include media-breakpoint-down(lg) {
+    --bs-card-spacer-x: 20px;
+    --bs-card-spacer-y: 20px;
+  }
+
+  @include media-breakpoint-down(md) {
+    --bs-card-spacer-x: 16px;
+    --bs-card-spacer-y: 16px;
+  }
+
+  .btn-primary {
+    --bs-btn-hover-bg: var(--pj-navy);
+    --bs-btn-hover-border-color: var(--pj-navy);
+    --bs-btn-active-bg: var(--pj-navy);
+    --bs-btn-active-border-color: var(--pj-navy);
+  }
+
+  .btn-link {
+    --bs-btn-hover-color: var(--pj-navy);
+    --bs-btn-active-color: var(--pj-navy);
+  }
+}
+
+.filtro-toggle {
+  gap: 10px;
+
+  &:not(.collapsed) .filtro-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.filtro-chevron {
+  transition: transform .2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.filtro-acoes {
+  gap: 12px;
+
+  @include media-breakpoint-up(md) {
+    gap: 16px;
+  }
+}
+
+.filtro-situacao {
+  @include media-breakpoint-up(lg) {
+    flex: 0 0 auto;
+    width: calc(220px + var(--bs-gutter-x));
   }
 }

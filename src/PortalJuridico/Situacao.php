@@ -8,6 +8,22 @@ use Override;
 #[ORM\Entity]
 class Situacao implements \JsonSerializable, \Stringable
 {
+    public const string EM_ANDAMENTO = 'Em andamento';
+    public const string AGUARDANDO_ATO = 'Aguardando ato';
+    public const string BAIXADO = 'Baixado';
+
+    public const array SITUACOES = [
+        self::EM_ANDAMENTO,
+        self::AGUARDANDO_ATO,
+        self::BAIXADO,
+    ];
+
+    private const array BADGES = [
+        self::EM_ANDAMENTO => 'andamento',
+        self::AGUARDANDO_ATO => 'aguardando',
+        self::BAIXADO => 'baixado',
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -37,14 +53,9 @@ class Situacao implements \JsonSerializable, \Stringable
 
     public function badge(): string
     {
-        return match ($this->descricao) {
-            'Em andamento' => 'andamento',
-            'Aguardando ato' => 'aguardando',
-            'Baixado' => 'baixado',
-            'Suspenso' => 'suspenso',
-            default => throw new \DomainException(
+        return self::BADGES[$this->descricao]
+            ?? throw new \DomainException(
                 'Situação sem badge definido: ' . $this->descricao,
-            ),
-        };
+            );
     }
 }
