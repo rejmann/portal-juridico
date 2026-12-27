@@ -392,6 +392,70 @@ h2 {
   }
 }
 
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @include media-breakpoint-up(md) {
+    gap: 16px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.indicadores .card {
+  --bs-card-spacer-x: 20px;
+  --bs-card-spacer-y: 20px;
+
+  @include media-breakpoint-down(md) {
+    --bs-card-spacer-x: 12px;
+    --bs-card-spacer-y: 14px;
+  }
+
+  .card-body {
+    flex-grow: 0;
+  }
+}
+
+.indicador {
+  gap: 10px;
+
+  @include media-breakpoint-up(md) {
+    gap: 16px;
+  }
+}
+
+.indicador-label {
+  line-height: 20px;
+}
+
+.indicador-icone {
+  width: 48px;
+  height: 48px;
+  background-color: $body-tertiary-bg;
+  color: $primary;
+}
+
+@each $situacao in (andamento, aguardando, baixado) {
+  .indicador-icone-#{$situacao} {
+    background-color: var(--pj-situacao-#{$situacao}-bg);
+    color: var(--pj-situacao-#{$situacao}-color);
+  }
+}
+
+.indicador-numero {
+  margin-bottom: 2px;
+  font-family: $headings-font-family;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -.5px;
+}
+
 .estado {
   .card-body {
     gap: 12px;
