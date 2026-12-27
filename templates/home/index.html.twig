@@ -1,13 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}
-    {% set favoritos = app.current_route == 'processos_favoritos' %}
+{% set favoritos = app.current_route == 'processos_favoritos' %}
+{% set titulo = favoritos ? 'Meus favoritos' : 'Consulta de processos' %}
 
+{% block title %}{{ titulo }} · Portal Jurídico{% endblock %}
+
+{% block body %}
     <div
         class="gap-5 mx-3 mx-md-4 my-4"
         data-controller="detalhes sidebar favorito processos"
         data-processos-url-value="{{ favoritos ? '/v1/processos/favoritos' : '/v1/processos' }}"
     >
+        <twig:Cabecalho
+            titulo="{{ titulo }}"
+            texto="{{ favoritos
+                ? 'Processos que você marcou com a estrela para acompanhar.'
+                : 'Pesquise e acompanhe processos judiciais de forma rápida e segura.' }}"
+        />
+
         {% if not favoritos %}
             <twig:Processo:FiltrarProcessoForm
                 class="mb-4"
