@@ -1,17 +1,19 @@
 import { Controller } from '@hotwired/stimulus';
 import type { Processo } from '../types/Processo';
+import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
 
 type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 
 export default class extends Controller<HTMLElement> {
-    static targets = ['form', 'estado', 'linhas', 'cards', 'modeloLinha', 'modeloCard', 'indicador'];
+    static targets = ['form', 'botao', 'estado', 'linhas', 'cards', 'modeloLinha', 'modeloCard', 'indicador'];
     static values = { url: String };
 
     declare readonly urlValue: string;
     declare readonly formTarget: HTMLFormElement;
     declare readonly hasFormTarget: boolean;
+    declare readonly botaoTargets: HTMLButtonElement[];
     declare readonly estadoTargets: HTMLElement[];
     declare readonly linhasTarget: HTMLElement;
     declare readonly cardsTarget: HTMLElement;
@@ -20,18 +22,32 @@ export default class extends Controller<HTMLElement> {
     declare readonly indicadorTargets: HTMLElement[];
 
     private requisicao: AbortController | null = null;
+    private agendarConsulta = debounce(() => void this.consultar());
 
     connect(): void {
-        void this.buscar();
+        void this.consultar();
     }
 
     disconnect(): void {
+        this.agendarConsulta.cancel();
         this.requisicao?.abort();
     }
 
-    async buscar(): Promise<void> {
+    buscar(): void {
         this.requisicao?.abort();
+        this.mostrar('carregando');
+        this.agendarConsulta();
+    }
 
+    limpar(): void {
+        this.formTarget
+            .querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')
+            .forEach((campo) => (campo.value = ''));
+
+        this.buscar();
+    }
+
+    private async consultar(): Promise<void> {
         const requisicao = new AbortController();
         this.requisicao = requisicao;
 
@@ -54,14 +70,6 @@ export default class extends Controller<HTMLElement> {
                 this.mostrar('erro');
             }
         }
-    }
-
-    limpar(): Promise<void> {
-        this.formTarget
-            .querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')
-            .forEach((campo) => (campo.value = ''));
-
-        return this.buscar();
     }
 
     private filtros(): URLSearchParams {
@@ -148,7 +156,13 @@ export default class extends Controller<HTMLElement> {
             elemento.hidden = elemento.dataset.estado !== estado;
         }
 
-        this.element.setAttribute('aria-busy', String(estado === 'carregando'));
+        const carregando = estado === 'carregando';
+
+        for (const botao of this.botaoTargets) {
+            botao.disabled = carregando;
+        }
+
+        this.element.setAttribute('aria-busy', String(carregando));
     }
 
     private preencherCampos(elementos: Iterable<HTMLElement>, dados: object): void {
