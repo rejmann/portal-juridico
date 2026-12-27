@@ -2,7 +2,7 @@
     <div class="container-lg flex-nowrap gap-2 gap-lg-4">
         <twig:Button variant="icon" icon="bi:list" class="navbar-toggler-menu d-lg-none" data-action="sidebar#open" />
 
-        <a class="navbar-brand focus-ring rounded-1" href="{{ path('app_home') }}">
+        <a class="navbar-brand focus-ring rounded-1" href="{{ path('processos') }}">
             <twig:Navbar:Brand />
         </a>
 
@@ -12,13 +12,15 @@
             </twig:block>
             <twig:block name="content">
                 <ul class="navbar-nav gap-1 gap-lg-2">
-                    <twig:Navbar:NavLink text="Processos" icon="bi:folder2" route="app_home" />
+                    <twig:Navbar:NavLink text="Processos" icon="bi:folder2" route="processos" />
                     <twig:Navbar:NavLink text="Favoritos" icon="bi:star" route="processos_favoritos" />
                 </ul>
             </twig:block>
         </twig:Sidebar>
 
-        <div class="navbar-notificacoes position-relative d-flex p-2 ms-auto">{{ ux_icon('bi:bell', { width: '20px', height: '20px' }) }}</div>
+        <div class="navbar-notificacoes position-relative d-flex p-2 ms-auto">
+            {{ ux_icon('bi:bell', { width: '20px', height: '20px' }) }}
+        </div>
 
         <div class="d-flex align-items-center gap-2 small fw-semibold text-nowrap">
             <span class="avatar d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-body">R

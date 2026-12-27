@@ -2,5 +2,11 @@ controllers:
   resource:
     path: ../src/App/Controller/
     namespace: App\Controller
-  prefix: /
+  prefix: /app
   type: attribute
+
+raiz:
+  path: /
+  controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+  defaults:
+    route: processos
