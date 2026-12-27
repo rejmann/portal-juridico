@@ -1,0 +1,15 @@
+<twig:Card class="border mt-4" {{ ...attributes }}>
+    <div class="d-flex flex-column align-items-center text-center py-4" style="gap: 12px">
+        <span class="favoritos-icone d-flex rounded-circle bg-warning-subtle">
+            {{ ux_icon('bi:star', { width: '28px', height: '28px' }) }}
+        </span>
+        <h2 class="h3 mb-0">Você ainda não tem favoritos</h2>
+        <p class="small text-body-secondary mb-0">
+            Use a estrela nos resultados da consulta para acompanhar um processo por aqui.
+        </p>
+        <a class="btn btn-primary" href="{{ path('processos') }}">
+            {{ ux_icon('bi:search', { width: '20px', height: '20px' }) }}
+            Ir para a consulta
+        </a>
+    </div>
+</twig:Card>

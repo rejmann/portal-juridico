@@ -19,6 +19,7 @@ type Movimentacao = {
 
 export type Processo = {
     numero: string
+    favorito: boolean
     classe: Classe
     partes: string
     situacao: Situacao
