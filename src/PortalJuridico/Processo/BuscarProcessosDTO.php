@@ -8,6 +8,14 @@ use Symfony\Component\Validator\Constraints\Length;
 
 class BuscarProcessosDTO
 {
+    public const string ORDENAR_POR_DISTRIBUICAO = 'distribuicao';
+    public const string ORDENAR_POR_NUMERO = 'numero';
+
+    public const array ORDENACOES = [
+        self::ORDENAR_POR_DISTRIBUICAO,
+        self::ORDENAR_POR_NUMERO,
+    ];
+
     public function __construct(
         #[Length(
             max: 30,
@@ -30,7 +38,24 @@ class BuscarProcessosDTO
         public private(set) ?string $situacao = null {
             set => self::normalize($value);
         },
+        #[Choice(
+            choices: self::ORDENACOES,
+            message: 'Ordenação inválida.',
+        )]
+        public private(set) ?string $ordenarPor = null {
+            set => self::normalize($value);
+        },
     ) {
+    }
+
+    public function isOrdenarPorDistribuicao(): bool
+    {
+        return self::ORDENAR_POR_DISTRIBUICAO === $this->ordenarPor;
+    }
+
+    public function isOrdenarPorNumero(): bool
+    {
+        return self::ORDENAR_POR_NUMERO === $this->ordenarPor;
     }
 
     private static function normalize(?string $value): ?string

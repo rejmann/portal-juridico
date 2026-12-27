@@ -2,12 +2,24 @@ import { Controller } from '@hotwired/stimulus';
 import type { Processo } from '../types/Processo';
 import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
+import { formatTotal } from '../utils/formatTotal.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
 
 type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 
 export default class extends Controller<HTMLElement> {
-    static targets = ['form', 'botao', 'estado', 'linhas', 'cards', 'modeloLinha', 'modeloCard', 'indicador'];
+    static targets = [
+        'form',
+        'botao',
+        'estado',
+        'linhas',
+        'cards',
+        'modeloLinha',
+        'modeloCard',
+        'indicador',
+        'ordenacao',
+        'total',
+    ];
     static values = { url: String };
 
     declare readonly urlValue: string;
@@ -20,6 +32,8 @@ export default class extends Controller<HTMLElement> {
     declare readonly modeloLinhaTarget: HTMLTemplateElement;
     declare readonly modeloCardTarget: HTMLTemplateElement;
     declare readonly indicadorTargets: HTMLElement[];
+    declare readonly ordenacaoTarget: HTMLSelectElement;
+    declare readonly totalTargets: HTMLElement[];
 
     private requisicao: AbortController | null = null;
     private agendarConsulta = debounce(() => void this.consultar());
@@ -45,6 +59,12 @@ export default class extends Controller<HTMLElement> {
             .forEach((campo) => (campo.value = ''));
 
         this.buscar();
+    }
+
+    async ordenar(): Promise<void> {
+        this.requisicao?.abort();
+        await this.consultar();
+        this.ordenacaoTarget.focus();
     }
 
     private async consultar(): Promise<void> {
@@ -101,6 +121,13 @@ export default class extends Controller<HTMLElement> {
         this.cardsTarget.replaceChildren(
             ...processos.map((processo) => this.criarItem(this.modeloCardTarget, processo)),
         );
+        this.atualizarTotal(processos.length);
+    }
+
+    private atualizarTotal(total: number): void {
+        const texto = total === 1 ? '1 processo' : `${formatTotal(total)} processos`;
+
+        this.totalTargets.forEach((elemento) => (elemento.textContent = texto));
     }
 
     private atualizarIndicadores(processos: Processo[]): void {
