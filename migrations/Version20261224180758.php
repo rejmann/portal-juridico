@@ -6,18 +6,13 @@ namespace DoctrineMigrations;
 
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
+use PortalJuridico\Situacao;
 
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
 final class Version20261224180758 extends AbstractMigration
 {
-    private const array SITUACOES = [
-        'Em andamento',
-        'Aguardando ato',
-        'Baixado',
-    ];
-
     public function getDescription(): string
     {
         return 'popular situações do processo';
@@ -25,7 +20,7 @@ final class Version20261224180758 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        foreach (self::SITUACOES as $situacao) {
+        foreach (Situacao::SITUACOES as $situacao) {
             $this->addSql(
                 sql: 'INSERT INTO situacao SET descricao = :descricao',
                 params: ['descricao' => $situacao],

@@ -10,7 +10,7 @@ class Situacao implements \JsonSerializable, \Stringable
 {
     public const string EM_ANDAMENTO = 'Em andamento';
     public const string AGUARDANDO_ATO = 'Aguardando ato';
-    public const string BAIXADO = 'Baixado';
+    public const string BAIXADO = 'Baixados';
 
     public const array SITUACOES = [
         self::EM_ANDAMENTO,

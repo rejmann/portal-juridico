@@ -1,8 +1,8 @@
 <nav {{ attributes.defaults({ class: 'navbar navbar-expand-lg' }) }} data-controller="sidebar">
-    <div class="container-lg flex-nowrap gap-2 gap-lg-4">
+    <div class="container-lg flex-nowrap gap-1 gap-sm-2 gap-lg-4">
         <twig:Button variant="icon" icon="bi:list" class="navbar-toggler-menu d-lg-none" data-action="sidebar#open" />
 
-        <a class="navbar-brand focus-ring rounded-1" href="{{ path('processos') }}">
+        <a class="navbar-brand me-0 me-sm-3 focus-ring rounded-1" href="{{ path('processos') }}">
             <twig:Navbar:Brand />
         </a>
 

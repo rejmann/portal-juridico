@@ -243,12 +243,24 @@ h2 {
   color: var(--pj-surface);
 }
 
+.navbar-brand svg {
+  @media (max-width: 359.98px) {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 .navbar-titulo {
   font-family: $headings-font-family;
   letter-spacing: 0;
+
+  @media (max-width: 359.98px) {
+    font-size: 18px !important;
+  }
 }
 
 .navbar-toggler-menu {
+  margin-left: -8px;
   --bs-btn-color: var(--pj-surface);
   --bs-btn-hover-color: var(--pj-accent);
   --bs-btn-active-color: var(--pj-accent);
@@ -530,6 +542,10 @@ h2 {
     --bs-card-spacer-y: 14px;
   }
 
+  @media (max-width: 359.98px) {
+    --bs-card-spacer-x: 8px;
+  }
+
   .card-body {
     flex-grow: 0;
   }
@@ -538,6 +554,10 @@ h2 {
 .indicador {
   gap: 10px;
 
+  @media (max-width: 374.98px) {
+    gap: 8px;
+  }
+
   @include media-breakpoint-up(md) {
     gap: 16px;
   }
@@ -545,6 +565,11 @@ h2 {
 
 .indicador-label {
   line-height: 20px;
+
+  @media (max-width: 359.98px) {
+    font-size: 12px;
+    line-height: 16px;
+  }
 }
 
 .indicador-icone {
@@ -552,6 +577,21 @@ h2 {
   height: 48px;
   background-color: $body-tertiary-bg;
   color: $primary;
+
+  @media (max-width: 374.98px) {
+    width: 40px;
+    height: 40px;
+  }
+
+  @media (max-width: 359.98px) {
+    width: 32px;
+    height: 32px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
 }
 
 @each $situacao in (andamento, aguardando, baixado) {
