@@ -59,9 +59,10 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     }
 
     atualizar(): void {
-        if (!this.hasFormTarget) {
-            void this.carregar();
+        if (this.hasFormTarget) {
+            return;
         }
+        void this.carregar();
     }
 
     protected renderizar({ data, metadata, indicadores }: ProcessosEncontrados): void {
@@ -77,12 +78,17 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     protected filtros(): URLSearchParams {
         const filtros = new URLSearchParams();
 
-        if (this.hasFormTarget) {
-            for (const [nome, valor] of new FormData(this.formTarget)) {
-                if (typeof valor === 'string' && valor.trim() !== '') {
-                    filtros.set(nome, valor.trim());
-                }
+        if (!this.hasFormTarget) {
+            return filtros;
+        }
+
+        for (const [nome, valor] of new FormData(this.formTarget)) {
+            const texto = String(valor).trim();
+            if (!texto) {
+                continue;
             }
+
+            filtros.set(nome, texto);
         }
 
         return filtros;
@@ -98,7 +104,9 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     }
 
     private atualizarTotal(total: number): void {
-        const texto = total === 1 ? '1 processo' : `${formatTotal(total)} processos`;
+        const texto = total === 1
+            ? '1 processo'
+            : `${formatTotal(total)} processos`;
 
         this.totalTargets.forEach((elemento) => (elemento.textContent = texto));
     }
@@ -118,9 +126,9 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     }
 
     private criarItem(modelo: HTMLTemplateElement, processo: Processo): DocumentFragment {
-        const item = modelo.content.cloneNode(true) as DocumentFragment;
         const { ultimaMovimentacao } = processo;
 
+        const item = modelo.content.cloneNode(true) as DocumentFragment;
         preencherCampos(item.querySelectorAll<HTMLElement>('[data-campo]'), {
             numero: processo.numero,
             partes: processo.partes,
@@ -139,11 +147,13 @@ export default class extends PaginatorController<ProcessosEncontrados> {
         }
 
         const favorito = item.querySelector<HTMLElement>('[data-favorito]');
-        if (favorito) {
-            favorito.dataset.favorito = String(processo.favorito);
-            favorito.dataset.favoritoNumeroParam = processo.numero;
-            favorito.setAttribute('aria-pressed', String(processo.favorito));
+        if (!favorito) {
+            return item;
         }
+
+        favorito.dataset.favorito = String(processo.favorito);
+        favorito.dataset.favoritoNumeroParam = processo.numero;
+        favorito.setAttribute('aria-pressed', String(processo.favorito));
 
         return item;
     }
