@@ -194,8 +194,6 @@ APP_SECRET=<secret>              # Chave secreta do Symfony
 APP_DOMAIN=portal-juridico.test  # Domínio da aplicação
 APP_PORT=8080                    # Porta da aplicação
 DATABASE_URL=mysql://...         # Conexão com o banco de dados
-REDIS_URL=redis://redis          # Conexão com o Redis
-MAILER_DSN=null://null           # Envio de e-mails (desativado em dev)
 ```
 
 ## Solução de problemas
