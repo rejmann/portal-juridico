@@ -67,10 +67,17 @@
             </template>
         {% endfor %}
 
-        <twig:Toast
-            titulo="Não foi possível atualizar o favorito"
-            texto="Verifique sua conexão e tente novamente."
-            data-action="favorito:falhou@window->toast#mostrar"
-        />
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <twig:Toast
+                tipo="sucesso"
+                titulo="Favoritos atualizados"
+                data-action="favorito:alterado@window->toast#mostrarSucesso"
+            />
+            <twig:Toast
+                titulo="Não foi possível atualizar o favorito"
+                texto="Verifique sua conexão e tente novamente."
+                data-action="favorito:falhou@window->toast#mostrarErro"
+            />
+        </div>
     </div>
 {% endblock %}
