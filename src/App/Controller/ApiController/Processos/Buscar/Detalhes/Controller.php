@@ -2,7 +2,7 @@
 
 namespace App\Controller\ApiController\Processos\Buscar\Detalhes;
 
-use App\Serializar\Normalizer\ProcessoNormalizer;
+use App\Serializar\Normalizer\Processo\ProcessoNormalizer;
 use PortalJuridico\Processo\BuscarProcessoFeature;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;

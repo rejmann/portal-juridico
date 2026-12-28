@@ -5,6 +5,7 @@ namespace PortalJuridico\Processo;
 use PortalJuridico\Situacao;
 use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\Positive;
 
 class BuscarProcessosDTO
 {
@@ -45,6 +46,8 @@ class BuscarProcessosDTO
         public private(set) ?string $ordenarPor = null {
             set => self::normalize($value);
         },
+        #[Positive(message: 'A página deve ser maior que zero.')]
+        public private(set) int $pagina = 1,
     ) {
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Serializar\Normalizer;
+namespace App\Serializar\Normalizer\Processo;
 
 use DateTimeInterface;
 use Override;

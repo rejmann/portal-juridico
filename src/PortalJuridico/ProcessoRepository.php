@@ -3,13 +3,19 @@
 namespace PortalJuridico;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
+use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use PortalJuridico\Common\PaginatorBuilderTrait;
 use PortalJuridico\Processo\BuscarProcessosDTO;
 use PortalJuridico\Processo\Exceptions\ProcessoNaoEncontradoException;
 
 /** @extends ServiceEntityRepository<Processo> */
 class ProcessoRepository extends ServiceEntityRepository
 {
+    /** @use PaginatorBuilderTrait<Processo> */
+    use PaginatorBuilderTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Processo::class);
@@ -30,10 +36,10 @@ class ProcessoRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
-    /** @return Processo[] */
-    public function buscarFiltrado(BuscarProcessosDTO $dto): array
+    /** @return Paginator<Processo> */
+    public function buscarFiltrado(BuscarProcessosDTO $dto): Paginator
     {
-        $query = $this->createQueryBuilder('processo');
+        $query = $this->filtrar($dto);
 
         if ($dto->isOrdenarPorDistribuicao()) {
             $query->orderBy('processo.dataDistribuicao', 'DESC');
@@ -44,6 +50,36 @@ class ProcessoRepository extends ServiceEntityRepository
         }
 
         $query->addOrderBy('processo.id', 'ASC');
+
+        return $this->queryPaginator($query, $dto->pagina);
+    }
+
+    /** @return array<string,int> */
+    public function contarPorSituacao(BuscarProcessosDTO $dto): array
+    {
+        /** @var array<array{descricao: string, total: int|string}> $contagens */
+        $contagens = $this->filtrar($dto)
+            ->select('situacao.descricao', 'COUNT(DISTINCT processo.id) AS total')
+            ->distinct(false)
+            ->groupBy('situacao.descricao')
+            ->getQuery()
+            ->getArrayResult();
+
+        $totais = array_column($contagens, column_key: 'total', index_key: 'descricao');
+
+        $indicadores = [];
+
+        foreach (Situacao::BADGES as $descricao => $badge) {
+            $indicadores[$badge] = (int) ($totais[$descricao] ?? 0);
+        }
+
+        return $indicadores;
+    }
+
+    private function filtrar(BuscarProcessosDTO $dto): QueryBuilder
+    {
+        $query = $this->createQueryBuilder('processo')
+            ->join('processo.situacao', 'situacao');
 
         if (null !== $dto->numeroProcesso) {
             $query
@@ -62,19 +98,21 @@ class ProcessoRepository extends ServiceEntityRepository
 
         if (null !== $dto->situacao) {
             $query
-                ->join('processo.situacao', 'situacao')
                 ->andWhere('situacao.descricao = :situacao')
                 ->setParameter('situacao', $dto->situacao);
         }
 
-        /** @var Processo[] */
-        return $query->getQuery()->getResult();
+        return $query;
     }
 
-    /** @return Processo[] */
-    public function buscarFavoritos(): array
+    /** @return Paginator<Processo> */
+    public function buscarFavoritos(int $pagina): Paginator
     {
-        return $this->findBy(['favorito' => true]);
+        $query = $this->createQueryBuilder('processo')
+            ->andWhere('processo.favorito = true')
+            ->orderBy('processo.id', 'ASC');
+
+        return $this->queryPaginator($query, $pagina);
     }
 
     public function buscarPorNumero(string $numero): ?Processo
