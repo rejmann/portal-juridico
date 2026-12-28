@@ -1,17 +1,12 @@
-import { Controller } from '@hotwired/stimulus';
-import type { Processo } from '../types/Processo';
+import type { Processo, ProcessosEncontrados } from '../types/Processo';
 import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
 import { formatTotal } from '../utils/formatTotal.ts';
-import { httpRequest } from '../utils/httpRequest.ts';
+import PaginatorController from '../utils/PaginatorController.ts';
 
-type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
-
-export default class extends Controller<HTMLElement> {
+export default class extends PaginatorController<ProcessosEncontrados> {
     static targets = [
         'form',
-        'botao',
-        'estado',
         'linhas',
         'cards',
         'modeloLinha',
@@ -20,13 +15,9 @@ export default class extends Controller<HTMLElement> {
         'ordenacao',
         'total',
     ];
-    static values = { url: String };
 
-    declare readonly urlValue: string;
     declare readonly formTarget: HTMLFormElement;
     declare readonly hasFormTarget: boolean;
-    declare readonly botaoTargets: HTMLButtonElement[];
-    declare readonly estadoTargets: HTMLElement[];
     declare readonly linhasTarget: HTMLElement;
     declare readonly cardsTarget: HTMLElement;
     declare readonly modeloLinhaTarget: HTMLTemplateElement;
@@ -35,20 +26,16 @@ export default class extends Controller<HTMLElement> {
     declare readonly ordenacaoTarget: HTMLSelectElement;
     declare readonly totalTargets: HTMLElement[];
 
-    private requisicao: AbortController | null = null;
     private agendarConsulta = debounce(() => void this.consultar());
-
-    connect(): void {
-        void this.consultar();
-    }
 
     disconnect(): void {
         this.agendarConsulta.cancel();
-        this.requisicao?.abort();
+        super.disconnect();
     }
 
     buscar(): void {
-        this.requisicao?.abort();
+        this.pagina = 1;
+        this.cancelar();
         this.mostrar('carregando');
         this.agendarConsulta();
     }
@@ -62,56 +49,39 @@ export default class extends Controller<HTMLElement> {
     }
 
     async ordenar(): Promise<void> {
-        this.requisicao?.abort();
+        this.pagina = 1;
         await this.consultar();
         this.ordenacaoTarget.focus();
     }
 
-    private async consultar(): Promise<void> {
-        const requisicao = new AbortController();
-        this.requisicao = requisicao;
-
-        const filtros = this.filtros();
-
-        this.atualizarUrl(filtros);
-        this.mostrar('carregando');
-
-        try {
-            const { data: processos } = await httpRequest<Processo[]>(`${this.urlValue}?${filtros}`, {
-                signal: requisicao.signal,
-            });
-
-            this.listar(processos);
-            this.atualizarIndicadores(processos);
-            this.mostrar(processos.length > 0 ? 'lista' : 'vazio');
-        } catch {
-            if (!requisicao.signal.aborted) {
-                this.limparIndicadores();
-                this.mostrar('erro');
-            }
+    atualizar(): void {
+        if (!this.hasFormTarget) {
+            void this.carregar();
         }
     }
 
-    private filtros(): URLSearchParams {
+    protected renderizar({ data, metadata, indicadores }: ProcessosEncontrados): void {
+        this.listar(data);
+        this.atualizarTotal(metadata.totalItems);
+        this.atualizarIndicadores(metadata.totalItems, indicadores);
+    }
+
+    protected falhar(): void {
+        this.limparIndicadores();
+    }
+
+    protected filtros(): URLSearchParams {
         const filtros = new URLSearchParams();
 
-        if (!this.hasFormTarget) {
-            return filtros;
-        }
-
-        for (const [nome, valor] of new FormData(this.formTarget)) {
-            if (typeof valor === 'string' && valor.trim() !== '') {
-                filtros.set(nome, valor.trim());
+        if (this.hasFormTarget) {
+            for (const [nome, valor] of new FormData(this.formTarget)) {
+                if (typeof valor === 'string' && valor.trim() !== '') {
+                    filtros.set(nome, valor.trim());
+                }
             }
         }
 
         return filtros;
-    }
-
-    private atualizarUrl(filtros: URLSearchParams): void {
-        const query = filtros.toString();
-
-        history.replaceState(history.state, '', query ? `?${query}` : location.pathname);
     }
 
     private listar(processos: Processo[]): void {
@@ -121,7 +91,6 @@ export default class extends Controller<HTMLElement> {
         this.cardsTarget.replaceChildren(
             ...processos.map((processo) => this.criarItem(this.modeloCardTarget, processo)),
         );
-        this.atualizarTotal(processos.length);
     }
 
     private atualizarTotal(total: number): void {
@@ -130,15 +99,11 @@ export default class extends Controller<HTMLElement> {
         this.totalTargets.forEach((elemento) => (elemento.textContent = texto));
     }
 
-    private atualizarIndicadores(processos: Processo[]): void {
+    private atualizarIndicadores(total: number, indicadores: Record<string, number> = {}): void {
         for (const indicador of this.indicadorTargets) {
-            const { indicador: tipo } = indicador.dataset;
-            const total =
-                tipo === 'total'
-                    ? processos.length
-                    : processos.filter(({ situacao }) => situacao.badge === tipo).length;
+            const tipo = indicador.dataset.indicador ?? '';
 
-            indicador.textContent = total.toLocaleString('pt-BR');
+            indicador.textContent = formatTotal(tipo === 'total' ? total : (indicadores[tipo] ?? 0));
         }
     }
 
@@ -176,20 +141,6 @@ export default class extends Controller<HTMLElement> {
         }
 
         return item;
-    }
-
-    private mostrar(estado: Estado): void {
-        for (const elemento of this.estadoTargets) {
-            elemento.hidden = elemento.dataset.estado !== estado;
-        }
-
-        const carregando = estado === 'carregando';
-
-        for (const botao of this.botaoTargets) {
-            botao.disabled = carregando;
-        }
-
-        this.element.setAttribute('aria-busy', String(carregando));
     }
 
     private preencherCampos(elementos: Iterable<HTMLElement>, dados: object): void {

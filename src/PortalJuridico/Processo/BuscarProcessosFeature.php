@@ -2,7 +2,6 @@
 
 namespace PortalJuridico\Processo;
 
-use PortalJuridico\Processo;
 use PortalJuridico\ProcessoRepository;
 
 readonly class BuscarProcessosFeature
@@ -12,9 +11,11 @@ readonly class BuscarProcessosFeature
     ) {
     }
 
-    /** @return Processo[] */
-    public function execute(BuscarProcessosDTO $dto): array
+    public function execute(BuscarProcessosDTO $dto): ProcessosEncontrados
     {
-        return $this->processoRepository->buscarFiltrado($dto);
+        return new ProcessosEncontrados(
+            processos: $this->processoRepository->buscarFiltrado($dto),
+            indicadores: $this->processoRepository->contarPorSituacao($dto),
+        );
     }
 }

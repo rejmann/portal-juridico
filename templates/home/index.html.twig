@@ -9,6 +9,7 @@
     <div
         class="gap-5 mx-3 mx-md-4 my-4"
         data-controller="detalhes sidebar favorito processos"
+        data-action="favorito:alterado->processos#atualizar"
         data-processos-url-value="{{ favoritos ? '/v1/processos/favoritos' : '/v1/processos' }}"
     >
         <twig:Cabecalho
@@ -38,8 +39,7 @@
         <twig:Processo:ProcessoList
             titulo="{{ favoritos ? 'Favoritos' : 'Resultados' }}"
             :ordenavel="not favoritos"
-            data-favorito-target="lista"
-            data-processos-target="estado"
+            data-processos-target="estado lista"
             data-estado="lista"
             hidden
         />
@@ -48,7 +48,6 @@
 
         {% if favoritos %}
             <twig:Processo:FavoritoEmpty
-                data-favorito-target="vazio"
                 data-processos-target="estado"
                 data-estado="vazio"
                 hidden

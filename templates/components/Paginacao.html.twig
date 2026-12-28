@@ -1,0 +1,48 @@
+{% props atual = 1, total = 1, label = 'Paginação' %}
+
+<nav
+    {{ attributes.defaults({
+        class: 'paginacao',
+        'aria-label': label,
+        'data-controller': 'paginacao',
+        'data-paginacao-atual-value': atual,
+        'data-paginacao-total-value': total
+    }) }}
+    hidden
+>
+    <span class="paginacao-resumo small text-body-secondary tabular-nums" data-paginacao-target="resumo"></span>
+
+    <twig:Button
+        variant="outline-primary"
+        icon="bi:chevron-left"
+        class="paginacao-botao"
+        aria-label="Página anterior"
+        data-paginacao-target="anterior"
+        data-action="paginacao#anterior"
+    />
+
+    <ul class="paginacao-numeros list-unstyled mb-0" data-paginacao-target="numeros"></ul>
+
+    <twig:Button
+        variant="outline-primary"
+        icon="bi:chevron-right"
+        class="paginacao-botao"
+        aria-label="Próxima página"
+        data-paginacao-target="proxima"
+        data-action="paginacao#proxima"
+    />
+
+    <template data-paginacao-target="modeloNumero">
+        <li>
+            <twig:Button
+                variant="outline-primary"
+                class="paginacao-botao tabular-nums"
+                data-action="paginacao#ir"
+            />
+        </li>
+    </template>
+
+    <template data-paginacao-target="modeloReticencias">
+        <li class="paginacao-reticencias text-body-secondary" aria-hidden="true">…</li>
+    </template>
+</nav>

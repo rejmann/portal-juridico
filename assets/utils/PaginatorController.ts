@@ -1,0 +1,125 @@
+import { Controller } from '@hotwired/stimulus';
+import type { Metadata, Paginador } from '../types/Paginador';
+import { httpRequest } from './httpRequest.ts';
+
+type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
+
+type PaginarEvent = CustomEvent<{ pagina: number }>;
+
+export default abstract class<Resposta extends Paginador<unknown>> extends Controller<HTMLElement> {
+    static targets = ['lista', 'paginacao', 'estado', 'botao'];
+    static values = { url: String };
+
+    declare readonly urlValue: string;
+    declare readonly listaTarget: HTMLElement;
+    declare readonly paginacaoTarget: HTMLElement;
+    declare readonly estadoTargets: HTMLElement[];
+    declare readonly botaoTargets: HTMLButtonElement[];
+
+    protected pagina = 1;
+    private requisicao: AbortController | null = null;
+
+    protected abstract filtros(): URLSearchParams;
+
+    protected abstract renderizar(resposta: Resposta): void;
+
+    connect(): void {
+        this.pagina = this.paginaDaUrl();
+        void this.consultar();
+    }
+
+    disconnect(): void {
+        this.cancelar();
+    }
+
+    async paginar({ detail: { pagina } }: PaginarEvent): Promise<void> {
+        this.pagina = pagina;
+        await this.consultar();
+        this.listaTarget.focus({ preventScroll: true });
+        this.listaTarget.scrollIntoView({ block: 'start' });
+    }
+
+    protected consultar(): Promise<void> {
+        this.mostrar('carregando');
+
+        return this.carregar();
+    }
+
+    protected async carregar(): Promise<void> {
+        this.cancelar();
+
+        const requisicao = new AbortController();
+        this.requisicao = requisicao;
+
+        const parametros = this.parametros();
+
+        this.atualizarUrl(parametros);
+
+        try {
+            const { data: resposta } = await httpRequest<Resposta>(`${this.urlValue}?${parametros}`, {
+                signal: requisicao.signal,
+            });
+
+            this.renderizar(resposta);
+            this.atualizarPaginacao(resposta.metadata);
+            this.mostrar(resposta.metadata.totalItems > 0 ? 'lista' : 'vazio');
+        } catch {
+            if (!requisicao.signal.aborted) {
+                this.falhar();
+                this.mostrar('erro');
+            }
+        }
+    }
+
+    protected cancelar(): void {
+        this.requisicao?.abort();
+    }
+
+    protected falhar(): void {}
+
+    protected mostrar(estado: Estado): void {
+        for (const elemento of this.estadoTargets) {
+            elemento.hidden = elemento.dataset.estado !== estado;
+        }
+
+        const carregando = estado === 'carregando';
+
+        for (const botao of this.botaoTargets) {
+            botao.disabled = carregando;
+        }
+
+        this.element.setAttribute('aria-busy', String(carregando));
+    }
+
+    private parametros(): URLSearchParams {
+        const parametros = this.filtros();
+
+        if (this.pagina > 1) {
+            parametros.set('pagina', String(this.pagina));
+        }
+
+        return parametros;
+    }
+
+    private paginaDaUrl(): number {
+        const pagina = Number(new URLSearchParams(location.search).get('pagina'));
+
+        return Number.isSafeInteger(pagina) && pagina > 0 ? pagina : 1;
+    }
+
+    private atualizarUrl(parametros: URLSearchParams): void {
+        const query = parametros.toString();
+
+        history.replaceState(history.state, '', query ? `?${query}` : location.pathname);
+    }
+
+    private atualizarPaginacao({ page: pagina, totalPages: totalPaginas }: Metadata): void {
+        this.paginacaoTarget.dataset.paginacaoAtualValue = String(pagina);
+        this.paginacaoTarget.dataset.paginacaoTotalValue = String(totalPaginas);
+
+        if (pagina !== this.pagina) {
+            this.pagina = pagina;
+            this.atualizarUrl(this.parametros());
+        }
+    }
+}

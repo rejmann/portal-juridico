@@ -2,6 +2,7 @@
 
 namespace PortalJuridico\Processo;
 
+use Doctrine\ORM\Tools\Pagination\Paginator;
 use PortalJuridico\Processo;
 use PortalJuridico\ProcessoRepository;
 
@@ -12,9 +13,9 @@ readonly class BuscarProcessosFavoritosFeature
     ) {
     }
 
-    /** @return Processo[] */
-    public function execute(): array
+    /** @return Paginator<Processo> */
+    public function execute(BuscarProcessosFavoritosDTO $dto): Paginator
     {
-        return $this->processoRepository->buscarFavoritos();
+        return $this->processoRepository->buscarFavoritos($dto->pagina);
     }
 }

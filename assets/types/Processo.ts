@@ -1,3 +1,5 @@
+import type { Paginador } from './Paginador';
+
 type Classe = {
     descricao: string
 }
@@ -28,6 +30,10 @@ export type Processo = ProcessoNumero & {
     situacao: Situacao
     dataDistribuicao: string
     ultimaMovimentacao: Movimentacao | null
+}
+
+export type ProcessosEncontrados = Paginador<Processo> & {
+    indicadores?: Record<string, number>
 }
 
 export type ProcessoDetalhado = Processo & {

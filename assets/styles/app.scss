@@ -430,6 +430,51 @@ h2 {
   }
 }
 
+.resultados:focus {
+  outline: 0;
+}
+
+.paginacao:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+
+  @include media-breakpoint-up(md) {
+    margin-top: 0;
+    padding: 16px 24px;
+  }
+}
+
+.paginacao-resumo {
+  margin-right: auto;
+}
+
+.paginacao-numeros {
+  display: none;
+  gap: 4px;
+
+  @include media-breakpoint-up(md) {
+    display: flex;
+  }
+}
+
+.paginacao-botao {
+  --bs-btn-padding-x: 8px;
+  --bs-btn-padding-y: 8px;
+  --bs-btn-active-color: var(--pj-surface);
+  --bs-btn-active-bg: #{$primary};
+  --bs-btn-active-border-color: #{$primary};
+  min-width: 38px;
+  height: 38px;
+}
+
+.paginacao-reticencias {
+  min-width: 38px;
+  line-height: 38px;
+  text-align: center;
+}
+
 .ordenacao {
   position: relative;
 

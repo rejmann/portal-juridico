@@ -1,6 +1,6 @@
 {% props titulo = 'Resultados', ordenavel = false %}
 
-<div {{ attributes.defaults({ class: 'resultados' }) }}>
+<div {{ attributes.defaults({ class: 'resultados', tabindex: '-1' }) }}>
     <div class="resultados-cabecalho {{ ordenavel ? 'd-flex' : 'd-none d-md-flex' }} align-items-center gap-3">
         <div class="d-flex align-items-baseline gap-2 me-auto">
             <h2 class="h3 mb-0">{{ titulo }}</h2>
@@ -28,6 +28,12 @@
     </div>
 
     <ul class="list-unstyled d-grid d-md-none mb-0" style="gap: 12px" data-processos-target="cards"></ul>
+
+    <twig:Paginacao
+        label="Paginação dos processos"
+        data-processos-target="paginacao"
+        data-action="paginacao:mudar->processos#paginar"
+    />
 
     <template data-processos-target="modeloLinha">
         <twig:Table:Row>
