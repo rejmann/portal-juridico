@@ -59,12 +59,6 @@ services:
     networks:
       - portal-juridico-network
 
-  redis:
-    container_name: portal-juridico-redis
-    image: redis:alpine
-    networks:
-      - portal-juridico-network
-
 networks:
   portal-juridico-network:
     driver: bridge
