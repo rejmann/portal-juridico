@@ -89,6 +89,7 @@ $toast-header-background-color: var(--pj-surface);
   --pj-situacao-baixado-bg: #d1e7dd;
   --pj-situacao-baixado-color: #0f5132;
   --pj-danger-text: #842029;
+  --pj-success-text: #0f5132;
 }
 
 .container-lg {
@@ -656,4 +657,11 @@ h2 {
   --bs-toast-color: var(--pj-danger-text);
   --bs-toast-header-bg: var(--bs-danger-bg-subtle);
   --bs-toast-header-color: var(--pj-danger-text);
+}
+
+.toast-sucesso {
+  --bs-toast-bg: var(--bs-success-bg-subtle);
+  --bs-toast-color: var(--pj-success-text);
+  --bs-toast-header-bg: var(--bs-success-bg-subtle);
+  --bs-toast-header-color: var(--pj-success-text);
 }

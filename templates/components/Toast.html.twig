@@ -1,20 +1,22 @@
-{% props titulo, texto, icon = 'bi:exclamation-triangle', tipo = 'erro' %}
+{% props titulo, texto = '', tipo = 'erro', icon = tipo == 'erro' ? 'bi:exclamation-triangle' : 'bi:check-circle' %}
 
-<div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div
-        {{ attributes.defaults({
-            class: 'toast toast-' ~ tipo,
-            role: 'alert',
-            'aria-live': 'assertive',
-            'aria-atomic': 'true',
-            'data-controller': 'toast'
-        }) }}
-    >
-        <div class="toast-header gap-2">
-            {{ ux_icon(icon, { width: '18px', height: '18px', class: 'flex-shrink-0' }) }}
-            <strong class="me-auto">{{ titulo }}</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
-        </div>
-        <div class="toast-body" data-mensagem-padrao="{{ texto }}">{% block content %}{{ texto }}{% endblock %}</div>
+<div
+    {{ attributes.defaults({
+        class: 'toast toast-' ~ tipo,
+        role: tipo == 'erro' ? 'alert' : 'status',
+        'aria-live': tipo == 'erro' ? 'assertive' : 'polite',
+        'aria-atomic': 'true',
+        'data-controller': 'toast'
+    }) }}
+>
+    <div class="toast-header gap-2">
+        {{ ux_icon(icon, { width: '18px', height: '18px', class: 'flex-shrink-0' }) }}
+        <strong class="me-auto">{{ titulo }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
     </div>
+    <div
+        class="toast-body"
+        data-toast-target="mensagem"
+        data-mensagem-padrao="{{ texto }}"
+    >{% block content %}{{ texto }}{% endblock %}</div>
 </div>

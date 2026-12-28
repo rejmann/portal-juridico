@@ -28,7 +28,13 @@ export default class extends Controller<HTMLElement> {
                 .querySelectorAll<HTMLElement>(`[data-favorito-numero-param="${numero}"]`)
                 .forEach((botao) => marcarFavorito({ botao, numero, favorito: data.favorito }));
 
-            this.dispatch(Events.Favorito.Alterado);
+            this.dispatch(Events.Favorito.Alterado, {
+                detail: {
+                    mensagem: data.favorito
+                        ? 'Processo adicionado aos favoritos.'
+                        : 'Processo removido dos favoritos.',
+                },
+            });
         } catch (erro) {
             this.dispatch(Events.Favorito.Falhou, { detail: { erro } });
         } finally {
