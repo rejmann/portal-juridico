@@ -1,8 +1,8 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
-import type { Processo, ProcessoNumero } from '../types/Processo';
+import type { Processo, ProcessoNumero } from '../types/processo';
 import { Events } from '../types/events.ts';
 import { httpRequest } from '../http/httpRequest.ts';
-import { marcarFavorito } from '../dom/marcarFavorito.ts';
+import { marcarFavorito } from '../dom/marcar_favorito.ts';
 
 type AlternarEvent = ActionEvent & {
     params: ProcessoNumero;
