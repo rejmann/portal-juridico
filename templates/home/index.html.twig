@@ -29,7 +29,6 @@
                 numero="{{ app.request.query.get('numeroProcesso') }}"
                 parte="{{ app.request.query.get('nomeParte') }}"
                 situacao="{{ app.request.query.get('situacao') }}"
-                :situacoes="situacoes"
             />
 
             <twig:Processo:Indicadores class="mb-4" :badges="badges" />

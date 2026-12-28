@@ -14,7 +14,6 @@ class Controller extends AbstractController
     public function __invoke(): Response
     {
         return $this->render('home/index.html.twig', [
-            'situacoes' => Situacao::SITUACOES,
             'badges' => Situacao::BADGES,
         ]);
     }

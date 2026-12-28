@@ -3,7 +3,6 @@ props
     numero = '',
     parte = '',
     situacao = '',
-    situacoes = [],
     id = 'filtro-consulta'
 %}
 
@@ -60,13 +59,7 @@ props
             </div>
 
             <div class="filtro-situacao col-12 col-md">
-                <label for="{{ id }}-situacao" class="form-label">Situação</label>
-                <select id="{{ id }}-situacao" name="situacao" class="form-select">
-                    <option value="">Todas</option>
-                    {% for opcao in situacoes %}
-                        <option value="{{ opcao }}" {{ opcao == situacao ? ' selected' }}>{{ opcao }}</option>
-                    {% endfor %}
-                </select>
+                <twig:SituacaoSelect id="{{ id }}-situacao" valor="{{ situacao }}" />
             </div>
 
             <div class="filtro-acoes col-12 col-md-auto d-flex">
