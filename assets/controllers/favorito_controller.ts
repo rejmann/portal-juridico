@@ -1,5 +1,6 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { Processo, ProcessoNumero } from '../types/Processo';
+import { Events } from '../types/events.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
 
 type AlternarEvent = ActionEvent & {
@@ -30,9 +31,9 @@ export default class extends Controller<HTMLElement> {
                     botao.setAttribute('aria-pressed', favorito);
                 });
 
-            this.dispatch('alterado');
+            this.dispatch(Events.Favorito.Alterado);
         } catch (erro) {
-            this.dispatch('falhou', { detail: { erro } });
+            this.dispatch(Events.Favorito.Falhou, { detail: { erro } });
         } finally {
             this.enviando = false;
         }

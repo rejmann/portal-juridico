@@ -1,4 +1,5 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
+import { Events } from '../types/events.ts';
 import { formatTotal } from '../utils/formatTotal.ts';
 import { listarPaginas, RETICENCIAS } from '../utils/listarPaginas.ts';
 
@@ -47,7 +48,7 @@ export default class extends Controller<HTMLElement> {
             return;
         }
 
-        this.dispatch('mudar', { detail: { pagina } });
+        this.dispatch(Events.Paginacao.Mudar, { detail: { pagina } });
     }
 
     private renderizar(): void {
