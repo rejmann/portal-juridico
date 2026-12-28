@@ -1,28 +1,21 @@
-{% props badges %}
-
-{% set icones = {
-    total: 'bi:folder2',
-    andamento: 'bi:arrow-repeat',
-    aguardando: 'bi:hourglass-split',
-    baixado: 'bi:check-circle',
-} %}
-
 <section {{ attributes.defaults({ class: 'indicadores', 'aria-label': 'Indicadores do resultado' }) }}>
-    {% for label, tipo in { Processos: 'total' }|merge(badges) %}
+    {% for indicador in this.indicadores %}
         <twig:Card class="border justify-content-center">
             <div class="indicador d-flex align-items-center">
-                <span class="indicador-icone indicador-icone-{{ tipo }} d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle">
-                    {{ ux_icon(icones[tipo], { width: '24px', height: '24px' }) }}
+                <span class="indicador-icone indicador-icone-{{ indicador.tipo }} d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle">
+                    {{ ux_icon(indicador.icon, { width: '24px', height: '24px' }) }}
                 </span>
                 <div>
                     <div
                         class="indicador-numero tabular-nums"
                         data-processos-target="indicador"
-                        data-indicador="{{ tipo }}"
-                    >–</div>
+                        data-indicador="{{ indicador.tipo == 'total' ? 'total' : indicador.label }}"
+                    >
+                        –
+                    </div>
                     <div class="indicador-label small text-body-secondary">
-                        {{ label }}
-                        {% if tipo == 'total' %}
+                        {{ indicador.label }}
+                        {% if indicador.tipo == 'total' %}
                             <span class="d-none d-md-inline">encontrados</span>
                         {% endif %}
                     </div>

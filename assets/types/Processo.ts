@@ -6,7 +6,6 @@ type Classe = {
 
 type Situacao = {
     descricao: string
-    badge: string
 }
 
 type MovimentacaoTipo = {

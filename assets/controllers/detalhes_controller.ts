@@ -1,5 +1,6 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { ProcessoDetalhado, ProcessoNumero } from '../types/Processo';
+import { criarBadge } from '../utils/criarBadge.ts';
 import { formatDate, formatDateTime } from '../utils/formatDate.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
 import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
@@ -11,7 +12,7 @@ type MostrarEvent = ActionEvent & {
 };
 
 export default class extends Controller<HTMLElement> {
-    static targets = ['estado', 'campo', 'favorito', 'situacao', 'movimentacoes', 'modeloMovimentacao'];
+    static targets = ['estado', 'campo', 'favorito', 'situacao', 'movimentacoes', 'modeloMovimentacao', 'modeloBadge'];
 
     declare readonly estadoTargets: HTMLElement[];
     declare readonly campoTargets: HTMLElement[];
@@ -19,6 +20,7 @@ export default class extends Controller<HTMLElement> {
     declare readonly situacaoTarget: HTMLElement;
     declare readonly movimentacoesTarget: HTMLElement;
     declare readonly modeloMovimentacaoTarget: HTMLTemplateElement;
+    declare readonly modeloBadgeTargets: HTMLTemplateElement[];
 
     private numero = '';
     private requisicao: AbortController | null = null;
@@ -68,7 +70,9 @@ export default class extends Controller<HTMLElement> {
             distribuicao: formatDate(processo.dataDistribuicao),
         });
 
-        this.preencherSituacao(processo.situacao);
+        this.situacaoTarget.replaceChildren(
+            criarBadge(this.modeloBadgeTargets, processo.situacao.descricao),
+        );
 
         this.movimentacoesTarget.replaceChildren(
             ...processo.movimentacoes.map((movimentacao) => this.criarMovimentacao(movimentacao)),
@@ -78,17 +82,6 @@ export default class extends Controller<HTMLElement> {
         this.favoritoTarget.dataset.favorito = favorito;
         this.favoritoTarget.dataset.favoritoNumeroParam = processo.numero;
         this.favoritoTarget.setAttribute('aria-pressed', favorito);
-    }
-
-    private preencherSituacao({ descricao, badge }: ProcessoDetalhado['situacao']): void {
-        const { classList } = this.situacaoTarget;
-
-        classList.remove(...[...classList].filter((classe) => classe.startsWith('badge-situacao-')));
-        classList.add(`badge-situacao-${badge}`);
-
-        this.preencherCampos(this.situacaoTarget.querySelectorAll<HTMLElement>('[data-campo]'), {
-            situacao: descricao,
-        });
     }
 
     private mostrarEstado(estado: Estado): void {
