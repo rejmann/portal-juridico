@@ -2,6 +2,7 @@ import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { Processo, ProcessoNumero } from '../types/Processo';
 import { Events } from '../types/events.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
+import { marcarFavorito } from '../utils/marcarFavorito.ts';
 
 type AlternarEvent = ActionEvent & {
     params: ProcessoNumero;
@@ -25,11 +26,7 @@ export default class extends Controller<HTMLElement> {
 
             this.element
                 .querySelectorAll<HTMLElement>(`[data-favorito-numero-param="${numero}"]`)
-                .forEach((botao) => {
-                    const favorito = String(data.favorito)
-                    botao.dataset.favorito = favorito;
-                    botao.setAttribute('aria-pressed', favorito);
-                });
+                .forEach((botao) => marcarFavorito({ botao, numero, favorito: data.favorito }));
 
             this.dispatch(Events.Favorito.Alterado);
         } catch (erro) {
