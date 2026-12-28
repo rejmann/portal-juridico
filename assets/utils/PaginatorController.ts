@@ -8,10 +8,9 @@ type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 type PaginarEvent = CustomEvent<{ pagina: number }>;
 
 export default abstract class <Resposta extends Paginador<unknown>> extends Controller<HTMLElement> {
-    static targets = ['lista', 'paginacao', 'estado', 'botao'];
-    static values = { url: String };
+    static targets = ['form', 'lista', 'paginacao', 'estado', 'botao'];
 
-    declare readonly urlValue: string;
+    declare readonly hasFormTarget: boolean;
     declare readonly listaTarget: HTMLElement;
     declare readonly paginacaoTarget: HTMLElement;
     declare readonly estadoTargets: HTMLElement[];
@@ -57,9 +56,10 @@ export default abstract class <Resposta extends Paginador<unknown>> extends Cont
         this.atualizarUrl(parametros);
 
         try {
-            const { data: resposta } = await httpRequest<Resposta>(`${this.urlValue}?${parametros}`, {
-                signal: requisicao.signal,
-            });
+            const { data: resposta } = await httpRequest<Resposta>(
+                `${this.hasFormTarget ? '/v1/processos' : '/v1/processos/favoritos'}?${parametros}`,
+                { signal: requisicao.signal },
+            );
 
             this.renderizar(resposta);
             this.atualizarPaginacao(resposta.metadata);
