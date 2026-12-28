@@ -31,7 +31,7 @@
                 situacao="{{ app.request.query.get('situacao') }}"
             />
 
-            <twig:Processo:Indicadores class="mb-4" :badges="badges" />
+            <twig:Processo:Indicadores class="mb-4" />
         {% endif %}
 
         <twig:Processo:ProcessoList
@@ -57,6 +57,16 @@
         <twig:Processo:Error data-processos-target="estado" data-estado="erro" hidden />
 
         {{ include('processo/_painel_detalhes.html.twig') }}
+
+        {% for situacao in situacoes %}
+            <template
+                data-processos-target="modeloBadge"
+                data-detalhes-target="modeloBadge"
+                data-situacao="{{ situacao }}"
+            >
+                <twig:Badge :situacao="situacao" />
+            </template>
+        {% endfor %}
 
         <twig:Toast
             titulo="Não foi possível atualizar o favorito"

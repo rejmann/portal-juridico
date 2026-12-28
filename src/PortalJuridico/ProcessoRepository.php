@@ -69,8 +69,8 @@ class ProcessoRepository extends ServiceEntityRepository
 
         $indicadores = [];
 
-        foreach (Situacao::BADGES as $descricao => $badge) {
-            $indicadores[$badge] = (int) ($totais[$descricao] ?? 0);
+        foreach (Situacao::SITUACOES as $descricao) {
+            $indicadores[$descricao] = (int) ($totais[$descricao] ?? 0);
         }
 
         return $indicadores;

@@ -1,4 +1,5 @@
 import type { Processo, ProcessosEncontrados } from '../types/Processo';
+import { criarBadge } from '../utils/criarBadge.ts';
 import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
 import { formatTotal } from '../utils/formatTotal.ts';
@@ -11,6 +12,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
         'cards',
         'modeloLinha',
         'modeloCard',
+        'modeloBadge',
         'indicador',
         'ordenacao',
         'total',
@@ -22,6 +24,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     declare readonly cardsTarget: HTMLElement;
     declare readonly modeloLinhaTarget: HTMLTemplateElement;
     declare readonly modeloCardTarget: HTMLTemplateElement;
+    declare readonly modeloBadgeTargets: HTMLTemplateElement[];
     declare readonly indicadorTargets: HTMLElement[];
     declare readonly ordenacaoTarget: HTMLSelectElement;
     declare readonly totalTargets: HTMLElement[];
@@ -121,12 +124,13 @@ export default class extends PaginatorController<ProcessosEncontrados> {
             numero: processo.numero,
             partes: processo.partes,
             classe: processo.classe.descricao,
-            situacao: processo.situacao.descricao,
             tipo: ultimaMovimentacao?.tipo.descricao,
             data: ultimaMovimentacao && formatDateTime(ultimaMovimentacao.dataMovimentacao),
         });
 
-        item.querySelector('.badge')?.classList.add(`badge-situacao-${processo.situacao.badge}`);
+        item.querySelector('[data-badge]')?.replaceChildren(
+            criarBadge(this.modeloBadgeTargets, processo.situacao.descricao),
+        );
 
         for (const detalhes of item.querySelectorAll<HTMLElement>('[data-detalhes-numero-param]')) {
             detalhes.title = `Ver detalhes do processo ${processo.numero}`;
