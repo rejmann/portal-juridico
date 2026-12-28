@@ -2,7 +2,7 @@
 
 namespace App\Controller\ApiController\Processos\Favoritos;
 
-use PortalJuridico\Processo\AtualizarProcessoFavoritoFeature;
+use PortalJuridico\Processo\FavoritarProcessoFeature;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -15,7 +15,7 @@ class Controller extends AbstractController
 {
     public function __invoke(
         string $numero,
-        AtualizarProcessoFavoritoFeature $feature,
+        FavoritarProcessoFeature $feature,
     ): JsonResponse {
         $processo = $feature->execute($numero);
 
