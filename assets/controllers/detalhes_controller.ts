@@ -35,21 +35,20 @@ export default class extends Controller<HTMLElement> {
     async buscar(): Promise<void> {
         this.requisicao?.abort();
 
-        const requisicao = new AbortController();
-        this.requisicao = requisicao;
+        this.requisicao = new AbortController();
 
         this.mostrarEstado('carregando');
 
         try {
             const { data: processo } = await httpRequest<ProcessoDetalhado>(
                 `/v1/processos/${encodeURIComponent(this.numero)}/detalhes`,
-                { signal: requisicao.signal },
+                { signal: this.requisicao.signal },
             );
 
             this.preencher(processo);
             this.mostrarEstado('detalhes');
         } catch {
-            if (!requisicao.signal.aborted) {
+            if (!this.requisicao.signal.aborted) {
                 this.mostrarEstado('erro');
             }
         }
@@ -69,8 +68,10 @@ export default class extends Controller<HTMLElement> {
             ...processo.movimentacoes.map((movimentacao) => this.criarMovimentacao(movimentacao)),
         );
 
-        this.favoritoTarget.dataset.favorito = String(processo.favorito);
+        const favorito = String(processo.favorito)
+        this.favoritoTarget.dataset.favorito = favorito;
         this.favoritoTarget.dataset.favoritoNumeroParam = processo.numero;
+        this.favoritoTarget.setAttribute('aria-pressed', favorito);
     }
 
     private preencherSituacao({ descricao, badge }: ProcessoDetalhado['situacao']): void {

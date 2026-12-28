@@ -3,7 +3,7 @@
 {% set posicao = { direita: 'end', esquerda: 'start' }[lado] %}
 
 <div
-    {{ attributes.defaults({ class: 'offcanvas offcanvas-' ~ posicao }) }}
+    {{ attributes.defaults({ class: 'offcanvas offcanvas-' ~ posicao, 'aria-label': titulo }) }}
     id="{{ id }}"
     tabindex="-1"
     data-sidebar-target="painel"
@@ -15,6 +15,7 @@
                 variant="icon"
                 icon="bi:arrow-left"
                 class="d-md-none"
+                aria-label="Voltar"
                 data-bs-dismiss="offcanvas"
             />
         {% endif %}
@@ -23,6 +24,7 @@
             variant="icon"
             icon="bi:x-lg"
             class="ms-auto {{ voltar ? 'd-none d-md-inline-flex' }}"
+            aria-label="Fechar"
             data-bs-dismiss="offcanvas"
         />
     </div>

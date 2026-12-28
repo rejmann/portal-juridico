@@ -1,8 +1,19 @@
-<nav {{ attributes.defaults({ class: 'navbar navbar-expand-lg' }) }} data-controller="sidebar">
+<nav {{ attributes.defaults({ class: 'navbar navbar-expand-lg', 'aria-label': 'Navegação principal' }) }} data-controller="sidebar">
     <div class="container-lg flex-nowrap gap-1 gap-sm-2 gap-lg-4">
-        <twig:Button variant="icon" icon="bi:list" class="navbar-toggler-menu d-lg-none" data-action="sidebar#open" />
+        <twig:Button
+            variant="icon"
+            icon="bi:list"
+            class="navbar-toggler-menu d-lg-none"
+            aria-label="Abrir menu"
+            aria-haspopup="dialog"
+            data-action="sidebar#open"
+        />
 
-        <a class="navbar-brand me-0 me-sm-3 focus-ring rounded-1" href="{{ path('processos') }}">
+        <a
+            class="navbar-brand me-0 me-sm-3 rounded-1"
+            href="{{ path('processos') }}"
+            aria-label="Portal Jurídico, ir para a página inicial"
+        >
             <twig:Navbar:Brand />
         </a>
 
@@ -18,14 +29,17 @@
             </twig:block>
         </twig:Sidebar>
 
-        <div class="navbar-notificacoes position-relative d-flex p-2 ms-auto">
+        <div class="navbar-notificacoes position-relative d-flex p-2 ms-auto" role="img" aria-label="Notificações">
             {{ ux_icon('bi:bell', { width: '20px', height: '20px' }) }}
         </div>
 
         <div class="d-flex align-items-center gap-2 small fw-semibold text-nowrap">
-            <span class="avatar d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-body">R
-            </span>
-            <span class="d-none d-lg-inline">Rejman Nascimento</span>
+            <span
+                class="avatar d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-body"
+                role="img"
+                aria-label="Rejman Nascimento"
+            >R</span>
+            <span class="d-none d-lg-inline" aria-hidden="true">Rejman Nascimento</span>
             {{ ux_icon('bi:chevron-down', { width: '16px', height: '16px', class: 'd-none d-lg-block' }) }}
         </div>
     </div>
