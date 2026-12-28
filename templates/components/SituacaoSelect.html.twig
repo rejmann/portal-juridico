@@ -1,0 +1,7 @@
+<label for="{{ id }}" class="form-label">Situação</label>
+<select {{ attributes.defaults({ id: id, name: 'situacao', class: 'form-select' }) }}>
+    <option value="">Todas</option>
+    {% for situacao in this.situacoes %}
+        <option value="{{ situacao }}" {{ situacao == valor ? 'selected' }}>{{ situacao }}</option>
+    {% endfor %}
+</select>
