@@ -71,6 +71,7 @@ export default class extends Controller<HTMLElement> {
 
         this.favoritoTarget.dataset.favorito = String(processo.favorito);
         this.favoritoTarget.dataset.favoritoNumeroParam = processo.numero;
+        this.favoritoTarget.setAttribute('aria-pressed', String(processo.favorito));
     }
 
     private preencherSituacao({ descricao, badge }: ProcessoDetalhado['situacao']): void {

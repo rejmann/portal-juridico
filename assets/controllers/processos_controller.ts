@@ -137,6 +137,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
         if (favorito) {
             favorito.dataset.favorito = String(processo.favorito);
             favorito.dataset.favoritoNumeroParam = processo.numero;
+            favorito.setAttribute('aria-pressed', String(processo.favorito));
         }
 
         return item;

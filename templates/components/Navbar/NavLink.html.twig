@@ -4,6 +4,7 @@
     <a
         class="nav-link d-flex align-items-center rounded {{ route == app.current_route ? 'active'}}"
         href="{{ route == '#' ? '#' : path(route) }}"
+        {{ route == app.current_route ? 'aria-current="page"'|raw }}
     >
         {{ ux_icon(icon) }}
         {{ text }}

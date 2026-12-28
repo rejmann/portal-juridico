@@ -24,7 +24,10 @@ export default class extends Controller<HTMLElement> {
 
             this.element
                 .querySelectorAll<HTMLElement>(`[data-favorito-numero-param="${numero}"]`)
-                .forEach((botao) => (botao.dataset.favorito = String(data.favorito)));
+                .forEach((botao) => {
+                    botao.dataset.favorito = String(data.favorito);
+                    botao.setAttribute('aria-pressed', String(data.favorito));
+                });
 
             this.dispatch('alterado');
         } finally {
