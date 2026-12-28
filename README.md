@@ -10,6 +10,7 @@ O foco do projeto é a qualidade do frontend: componentes reutilizáveis, boa us
 - [Como funciona](#como-funciona)
 - [Tecnologias](#tecnologias)
 - [Início rápido](#início-rápido)
+- [Gestão do projeto](#gestão-do-projeto)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Comandos (Make)](#comandos-make)
 - [Qualidade de código](#qualidade-de-código)
@@ -81,6 +82,12 @@ Popula o banco com processos, partes e movimentações de exemplo.
 | ------- | -------------------------------------------------------------- |
 | Web     | http://portal-juridico.test:8080 ou http://localhost:8080      |
 | MySQL   | `localhost:3310`                                               |
+
+## Gestão do projeto
+
+As tarefas foram planejadas e acompanhadas no GitHub Projects, com status, prioridade e pull requests vinculados.
+
+- [Ver o quadro do projeto](https://github.com/users/rejmann/projects/10)
 
 ## Estrutura do projeto
 
