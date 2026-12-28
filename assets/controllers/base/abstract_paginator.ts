@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
-import type { Metadata, Paginador } from '../types/Paginador';
-import { httpRequest } from './httpRequest.ts';
-import { preencherMensagemErro } from './preencherMensagemErro.ts';
+import type { Metadata, Paginador } from '../../types/paginador';
+import { httpRequest } from '../../http/httpRequest.ts';
+import { preencherMensagemErro } from '../../dom/preencher_mensagem_erro.ts';
 
 type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 

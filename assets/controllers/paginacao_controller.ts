@@ -1,7 +1,7 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import { Events } from '../types/events.ts';
-import { formatNumber } from '../utils/formatNumber.ts';
-import { listarPaginas, RETICENCIAS } from '../utils/listarPaginas.ts';
+import { formatNumber } from '../utils/format_number.ts';
+import { listarPaginas, RETICENCIAS } from '../utils/listar_paginas.ts';
 
 type IrEvent = ActionEvent & {
     params: { pagina: number };

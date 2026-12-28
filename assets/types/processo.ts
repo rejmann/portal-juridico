@@ -1,4 +1,4 @@
-import type { Paginador } from './Paginador';
+import type { Paginador } from './paginador';
 
 type Classe = {
     descricao: string
