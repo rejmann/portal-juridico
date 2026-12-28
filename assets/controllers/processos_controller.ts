@@ -4,6 +4,7 @@ import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
 import { formatTotal } from '../utils/formatTotal.ts';
 import PaginatorController from '../utils/PaginatorController.ts';
+import { preencherCampos } from '../utils/preencherCampos.ts';
 
 export default class extends PaginatorController<ProcessosEncontrados> {
     static targets = [
@@ -120,7 +121,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
         const item = modelo.content.cloneNode(true) as DocumentFragment;
         const { ultimaMovimentacao } = processo;
 
-        this.preencherCampos(item.querySelectorAll<HTMLElement>('[data-campo]'), {
+        preencherCampos(item.querySelectorAll<HTMLElement>('[data-campo]'), {
             numero: processo.numero,
             partes: processo.partes,
             classe: processo.classe.descricao,
@@ -145,13 +146,5 @@ export default class extends PaginatorController<ProcessosEncontrados> {
         }
 
         return item;
-    }
-
-    private preencherCampos(elementos: Iterable<HTMLElement>, dados: object): void {
-        const valores = new Map<string, unknown>(Object.entries(dados));
-
-        for (const elemento of elementos) {
-            elemento.textContent = String(valores.get(elemento.dataset.campo ?? '') ?? '');
-        }
     }
 }

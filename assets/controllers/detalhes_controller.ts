@@ -3,6 +3,7 @@ import type { ProcessoDetalhado, ProcessoNumero } from '../types/Processo';
 import { criarBadge } from '../utils/criarBadge.ts';
 import { formatDate, formatDateTime } from '../utils/formatDate.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
+import { preencherCampos } from '../utils/preencherCampos.ts';
 import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
 
 type Estado = 'carregando' | 'detalhes' | 'erro';
@@ -63,7 +64,7 @@ export default class extends Controller<HTMLElement> {
     }
 
     private preencher(processo: ProcessoDetalhado): void {
-        this.preencherCampos(this.campoTargets, {
+        preencherCampos(this.campoTargets, {
             numero: processo.numero,
             classe: processo.classe.descricao,
             partes: processo.partes,
@@ -97,20 +98,12 @@ export default class extends Controller<HTMLElement> {
     }: ProcessoDetalhado['movimentacoes'][number]): DocumentFragment {
         const copia = this.modeloMovimentacaoTarget.content.cloneNode(true) as DocumentFragment;
 
-        this.preencherCampos(copia.querySelectorAll<HTMLElement>('[data-campo]'), {
+        preencherCampos(copia.querySelectorAll<HTMLElement>('[data-campo]'), {
             tipo: tipo.descricao,
             data: formatDateTime(dataMovimentacao),
             descricao,
         });
 
         return copia;
-    }
-
-    private preencherCampos(elementos: Iterable<HTMLElement>, dados: object): void {
-        const valores = new Map<string, unknown>(Object.entries(dados));
-
-        for (const elemento of elementos) {
-            elemento.textContent = String(valores.get(elemento.dataset.campo ?? '') ?? '');
-        }
     }
 }
