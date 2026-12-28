@@ -1,6 +1,6 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import { Events } from '../types/events.ts';
-import { formatTotal } from '../utils/formatTotal.ts';
+import { formatNumber } from '../utils/formatNumber.ts';
 import { listarPaginas, RETICENCIAS } from '../utils/listarPaginas.ts';
 
 type IrEvent = ActionEvent & {
@@ -56,7 +56,7 @@ export default class extends Controller<HTMLElement> {
         this.anteriorTarget.disabled = this.atualValue <= 1;
         this.proximaTarget.disabled = this.atualValue >= this.totalValue;
         this.resumoTarget.textContent =
-            `Página ${formatTotal(this.atualValue)} de ${formatTotal(this.totalValue)}`;
+            `Página ${formatNumber(this.atualValue)} de ${formatNumber(this.totalValue)}`;
 
         this.numerosTarget.replaceChildren(
             ...listarPaginas(this.atualValue, this.totalValue).map((pagina) =>
@@ -75,9 +75,9 @@ export default class extends Controller<HTMLElement> {
             return item;
         }
 
-        botao.textContent = formatTotal(pagina);
+        botao.textContent = formatNumber(pagina);
         botao.dataset.paginacaoPaginaParam = String(pagina);
-        botao.setAttribute('aria-label', `Página ${formatTotal(pagina)}`);
+        botao.setAttribute('aria-label', `Página ${formatNumber(pagina)}`);
 
         if (pagina !== this.atualValue) {
             return item

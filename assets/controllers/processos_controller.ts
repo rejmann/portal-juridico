@@ -2,7 +2,7 @@ import type { Processo, ProcessosEncontrados } from '../types/Processo';
 import { criarBadge } from '../utils/criarBadge.ts';
 import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
-import { formatTotal } from '../utils/formatTotal.ts';
+import { formatNumber } from '../utils/formatNumber.ts';
 import PaginatorController from '../utils/PaginatorController.ts';
 import { preencherCampos } from '../utils/preencherCampos.ts';
 
@@ -106,7 +106,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     private atualizarTotal(total: number): void {
         const texto = total === 1
             ? '1 processo'
-            : `${formatTotal(total)} processos`;
+            : `${formatNumber(total)} processos`;
 
         this.totalTargets.forEach((elemento) => (elemento.textContent = texto));
     }
@@ -115,7 +115,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
         for (const indicador of this.indicadorTargets) {
             const tipo = indicador.dataset.indicador ?? '';
 
-            indicador.textContent = formatTotal(tipo === 'total' ? total : (indicadores[tipo] ?? 0));
+            indicador.textContent = formatNumber(tipo === 'total' ? total : (indicadores[tipo] ?? 0));
         }
     }
 
