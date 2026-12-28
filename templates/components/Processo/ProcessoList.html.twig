@@ -37,7 +37,13 @@
 
     <template data-processos-target="modeloLinha">
         <twig:Table:Row>
-            <twig:Table:Col class="text-nowrap text-primary fw-semibold tabular-nums" data-campo="numero" />
+            <twig:Table:Col
+                class="text-nowrap text-primary fw-semibold tabular-nums"
+                data-campo="numero"
+                role="button"
+                data-action="click->detalhes#mostrar click->sidebar#open"
+                data-detalhes-numero-param=""
+            />
             <twig:Table:Col data-campo="partes" />
             <twig:Table:Col class="d-none d-lg-table-cell text-nowrap" data-campo="classe" />
             <twig:Table:Col><twig:Badge /></twig:Table:Col>
