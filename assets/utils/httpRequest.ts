@@ -1,3 +1,5 @@
+import { HttpError } from './HttpError.ts';
+
 const BASE_URL = '/api';
 
 type Response<T> = {
@@ -11,7 +13,7 @@ export async function httpRequest<T>(url: string, options: RequestInit = {}): Pr
     });
 
     if (!response.ok) {
-        throw new Error(`Erro na requisição ${url} (${response.status})`);
+        throw await HttpError.fromResponse(response);
     }
 
     return { data: await response.json() };

@@ -1,12 +1,16 @@
 import { Controller } from '@hotwired/stimulus';
 import { Toast } from 'bootstrap';
+import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
+
+type FalhouEvent = CustomEvent<{ erro: unknown }>;
 
 export default class extends Controller<HTMLElement> {
     disconnect(): void {
         Toast.getInstance(this.element)?.dispose();
     }
 
-    mostrar(): void {
+    mostrar({ detail: { erro } }: FalhouEvent): void {
+        preencherMensagemErro(this.element, erro);
         Toast.getOrCreateInstance(this.element).show();
     }
 }

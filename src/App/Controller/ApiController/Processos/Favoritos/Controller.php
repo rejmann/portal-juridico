@@ -2,6 +2,7 @@
 
 namespace App\Controller\ApiController\Processos\Favoritos;
 
+use PortalJuridico\Infra\ExceptionResponseFormatter;
 use PortalJuridico\Processo\FavoritarProcessoFeature;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -16,9 +17,12 @@ class Controller extends AbstractController
     public function __invoke(
         string $numero,
         FavoritarProcessoFeature $feature,
+        ExceptionResponseFormatter $formatter,
     ): JsonResponse {
-        $processo = $feature->execute($numero);
-
-        return $this->json($processo);
+        try {
+            return $this->json($feature->execute($numero));
+        } catch (\Throwable $exception) {
+            return $formatter->toJsonResponse($exception);
+        }
     }
 }

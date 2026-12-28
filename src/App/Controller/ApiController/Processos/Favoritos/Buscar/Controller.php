@@ -2,6 +2,7 @@
 
 namespace App\Controller\ApiController\Processos\Favoritos\Buscar;
 
+use PortalJuridico\Infra\ExceptionResponseFormatter;
 use PortalJuridico\Processo\BuscarProcessosFavoritosDTO;
 use PortalJuridico\Processo\BuscarProcessosFavoritosFeature;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,7 +20,12 @@ class Controller extends AbstractController
         #[MapQueryString]
         BuscarProcessosFavoritosDTO $dto,
         BuscarProcessosFavoritosFeature $feature,
+        ExceptionResponseFormatter $formatter,
     ): JsonResponse {
-        return $this->json($feature->execute($dto));
+        try {
+            return $this->json($feature->execute($dto));
+        } catch (\Throwable $throwable) {
+            return $formatter->toJsonResponse($throwable);
+        }
     }
 }

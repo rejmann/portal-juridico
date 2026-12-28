@@ -6,7 +6,6 @@ framework:
         missing_import_mode: strict
         excluded_patterns:
             - '**/assets/styles/*/_*.scss'
-            - '**/assets/types/**'
 
 when@prod:
     framework:

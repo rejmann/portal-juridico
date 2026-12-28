@@ -1,6 +1,6 @@
 <?php
 
-namespace PortalJuridico\Common;
+namespace PortalJuridico\Infra;
 
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;

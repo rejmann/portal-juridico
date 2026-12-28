@@ -6,7 +6,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
-use PortalJuridico\Common\PaginatorBuilderTrait;
+use PortalJuridico\Infra\PaginatorBuilderTrait;
 use PortalJuridico\Processo\BuscarProcessosDTO;
 use PortalJuridico\Processo\Exceptions\ProcessoNaoEncontradoException;
 

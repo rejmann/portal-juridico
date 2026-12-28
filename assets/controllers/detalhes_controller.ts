@@ -2,6 +2,7 @@ import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { ProcessoDetalhado, ProcessoNumero } from '../types/Processo';
 import { formatDate, formatDateTime } from '../utils/formatDate.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
+import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
 
 type Estado = 'carregando' | 'detalhes' | 'erro';
 
@@ -35,20 +36,25 @@ export default class extends Controller<HTMLElement> {
     async buscar(): Promise<void> {
         this.requisicao?.abort();
 
-        this.requisicao = new AbortController();
+        const requisicao = new AbortController();
+        this.requisicao = requisicao;
 
         this.mostrarEstado('carregando');
 
         try {
             const { data: processo } = await httpRequest<ProcessoDetalhado>(
                 `/v1/processos/${encodeURIComponent(this.numero)}/detalhes`,
-                { signal: this.requisicao.signal },
+                { signal: requisicao.signal },
             );
 
             this.preencher(processo);
             this.mostrarEstado('detalhes');
-        } catch {
-            if (!this.requisicao.signal.aborted) {
+        } catch (erro) {
+            if (!requisicao.signal.aborted) {
+                preencherMensagemErro(
+                    this.estadoTargets.find(({ dataset }) => dataset.estado === 'erro'),
+                    erro,
+                );
                 this.mostrarEstado('erro');
             }
         }
