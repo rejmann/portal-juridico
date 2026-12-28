@@ -71,16 +71,20 @@ export default class extends Controller<HTMLElement> {
         const item = this.modeloNumeroTarget.content.cloneNode(true) as DocumentFragment;
         const botao = item.querySelector<HTMLElement>('button');
 
-        if (botao) {
-            botao.textContent = formatTotal(pagina);
-            botao.dataset.paginacaoPaginaParam = String(pagina);
-            botao.setAttribute('aria-label', `Página ${formatTotal(pagina)}`);
-
-            if (pagina === this.atualValue) {
-                botao.classList.add('active');
-                botao.setAttribute('aria-current', 'page');
-            }
+        if (!botao) {
+            return item;
         }
+
+        botao.textContent = formatTotal(pagina);
+        botao.dataset.paginacaoPaginaParam = String(pagina);
+        botao.setAttribute('aria-label', `Página ${formatTotal(pagina)}`);
+
+        if (pagina !== this.atualValue) {
+            return item
+        }
+
+        botao.classList.add('active');
+        botao.setAttribute('aria-current', 'page');
 
         return item;
     }
