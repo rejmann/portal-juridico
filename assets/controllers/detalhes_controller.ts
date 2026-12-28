@@ -53,13 +53,15 @@ export default class extends Controller<HTMLElement> {
             this.preencher(processo);
             this.mostrarEstado('detalhes');
         } catch (erro) {
-            if (!requisicao.signal.aborted) {
-                preencherMensagemErro(
-                    this.estadoTargets.find(({ dataset }) => dataset.estado === 'erro'),
-                    erro,
-                );
-                this.mostrarEstado('erro');
+            if (requisicao.signal.aborted) {
+                return;
             }
+
+            preencherMensagemErro(
+                this.estadoTargets.find(({ dataset }) => dataset.estado === 'erro'),
+                erro,
+            );
+            this.mostrarEstado('erro');
         }
     }
 
