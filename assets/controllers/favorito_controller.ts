@@ -31,6 +31,8 @@ export default class extends Controller<HTMLElement> {
                 });
 
             this.dispatch('alterado');
+        } catch {
+            this.dispatch('falhou');
         } finally {
             this.enviando = false;
         }

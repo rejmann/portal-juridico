@@ -69,6 +69,9 @@ $offcanvas-padding-x: 24px;
 $offcanvas-padding-y: 24px;
 $offcanvas-title-line-height: $headings-line-height;
 
+$toast-background-color: var(--pj-surface);
+$toast-header-background-color: var(--pj-surface);
+
 @import 'bootstrap';
 
 :root {
@@ -646,4 +649,11 @@ h2 {
   .estado-texto {
     color: inherit;
   }
+}
+
+.toast-erro {
+  --bs-toast-bg: var(--bs-danger-bg-subtle);
+  --bs-toast-color: var(--pj-danger-text);
+  --bs-toast-header-bg: var(--bs-danger-bg-subtle);
+  --bs-toast-header-color: var(--pj-danger-text);
 }

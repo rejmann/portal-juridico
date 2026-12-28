@@ -58,5 +58,11 @@
         <twig:Processo:Error data-processos-target="estado" data-estado="erro" hidden />
 
         {{ include('processo/_painel_detalhes.html.twig') }}
+
+        <twig:Toast
+            titulo="Não foi possível atualizar o favorito"
+            texto="Verifique sua conexão e tente novamente."
+            data-action="favorito:falhou@window->toast#mostrar"
+        />
     </div>
 {% endblock %}
