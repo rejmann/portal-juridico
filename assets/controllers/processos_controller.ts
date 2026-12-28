@@ -128,8 +128,7 @@ export default class extends PaginatorController<ProcessosEncontrados> {
 
         item.querySelector('.badge')?.classList.add(`badge-situacao-${processo.situacao.badge}`);
 
-        const detalhes = item.querySelector<HTMLElement>('[data-detalhes-numero-param]');
-        if (detalhes) {
+        for (const detalhes of item.querySelectorAll<HTMLElement>('[data-detalhes-numero-param]')) {
             detalhes.title = `Ver detalhes do processo ${processo.numero}`;
             detalhes.dataset.detalhesNumeroParam = processo.numero;
         }

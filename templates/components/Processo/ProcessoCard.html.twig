@@ -2,7 +2,13 @@
 
 <li {{ attributes.defaults({ class: 'card border shadow-sm p-3', style: 'gap: 12px' }) }}>
     <div class="d-flex align-items-center gap-2">
-        <span class="flex-fill text-break text-primary fw-medium tabular-nums" data-campo="numero"></span>
+        <span
+            class="flex-fill text-break text-primary fw-medium tabular-nums"
+            data-campo="numero"
+            role="button"
+            data-action="click->detalhes#mostrar click->sidebar#open"
+            data-detalhes-numero-param=""
+        ></span>
         <twig:Processo:FavoritoButton />
     </div>
 
