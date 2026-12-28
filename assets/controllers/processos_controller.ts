@@ -1,11 +1,11 @@
 import type { Processo, ProcessosEncontrados } from '../types/Processo';
-import { criarBadge } from '../utils/criarBadge.ts';
+import { criarBadge } from '../dom/criarBadge.ts';
 import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
 import { formatNumber } from '../utils/formatNumber.ts';
-import { marcarFavorito } from '../utils/marcarFavorito.ts';
-import PaginatorController from '../utils/PaginatorController.ts';
-import { preencherCampos } from '../utils/preencherCampos.ts';
+import { marcarFavorito } from '../dom/marcarFavorito.ts';
+import PaginatorController from './base/abstract_paginator.ts';
+import { preencherCampos } from '../dom/preencherCampos.ts';
 
 export default class extends PaginatorController<ProcessosEncontrados> {
     static targets = [

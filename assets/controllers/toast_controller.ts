@@ -1,6 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 import { Toast } from 'bootstrap';
-import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
+import { preencherMensagemErro } from '../dom/preencherMensagemErro.ts';
 
 type FalhouEvent = CustomEvent<{ erro: unknown }>;
 

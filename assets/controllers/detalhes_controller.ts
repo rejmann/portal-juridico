@@ -1,11 +1,11 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { ProcessoDetalhado, ProcessoNumero } from '../types/Processo';
-import { criarBadge } from '../utils/criarBadge.ts';
+import { criarBadge } from '../dom/criarBadge.ts';
 import { formatDate, formatDateTime } from '../utils/formatDate.ts';
 import { httpRequest } from '../http/httpRequest.ts';
-import { marcarFavorito } from '../utils/marcarFavorito.ts';
-import { preencherCampos } from '../utils/preencherCampos.ts';
-import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
+import { marcarFavorito } from '../dom/marcarFavorito.ts';
+import { preencherCampos } from '../dom/preencherCampos.ts';
+import { preencherMensagemErro } from '../dom/preencherMensagemErro.ts';
 
 type Estado = 'carregando' | 'detalhes' | 'erro';
 
