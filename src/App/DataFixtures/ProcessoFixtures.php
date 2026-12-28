@@ -16,10 +16,12 @@ use PortalJuridico\Parte;
 use PortalJuridico\Polo;
 use PortalJuridico\Processo;
 use PortalJuridico\SituacaoRepository;
-use ReflectionProperty;
+use Tests\Helpers\SetDataTrait;
 
 class ProcessoFixtures extends Fixture implements DependentFixtureInterface
 {
+    use SetDataTrait;
+
     private const int QUANTIDADE_MAXIMA = 22;
 
     public function __construct(
@@ -104,7 +106,12 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
 
             $data = new DateTimeImmutable(sprintf('-%d days', $diasDesdeDistribuicao[$i]));
 
-            $this->setData($processo, 'dataDistribuicao', $data);
+            $this->hydrateObject(
+                object: $processo,
+                properties: [
+                    'dataDistribuicao' => $data,
+                ],
+            );
 
             shuffle($tipos);
 
@@ -155,26 +162,15 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
         Tipo $tipo,
         DateTimeImmutable $data,
     ): Movimentacao {
-        $movimentacao = new Movimentacao(
-            processo: $processo,
-            descricao: 'Movimentação com descrição padrão',
-            tipo: $tipo,
+        return $this->hydrateObject(
+            object: new Movimentacao(
+                processo: $processo,
+                descricao: 'Movimentação com descrição padrão',
+                tipo: $tipo,
+            ),
+            properties: [
+                'dataMovimentacao' => $data,
+            ],
         );
-
-        $this->setData($movimentacao, 'dataMovimentacao', $data);
-
-        return $movimentacao;
-    }
-
-    private function setData(
-        Processo|Movimentacao $entidade,
-        string $propriedade,
-        DateTimeImmutable $data,
-    ): void {
-        new ReflectionProperty(
-            class: $entidade,
-            property: $propriedade,
-        )
-            ->setValue(objectOrValue: $entidade, value: $data);
     }
 }
