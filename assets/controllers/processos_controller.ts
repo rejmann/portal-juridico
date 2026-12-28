@@ -9,7 +9,6 @@ import { preencherCampos } from '../utils/preencherCampos.ts';
 
 export default class extends PaginatorController<ProcessosEncontrados> {
     static targets = [
-        'form',
         'linhas',
         'cards',
         'modeloLinha',
@@ -21,7 +20,6 @@ export default class extends PaginatorController<ProcessosEncontrados> {
     ];
 
     declare readonly formTarget: HTMLFormElement;
-    declare readonly hasFormTarget: boolean;
     declare readonly linhasTarget: HTMLElement;
     declare readonly cardsTarget: HTMLElement;
     declare readonly modeloLinhaTarget: HTMLTemplateElement;
