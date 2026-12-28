@@ -7,7 +7,6 @@
 
 {% block body %}
     <div
-        class="gap-5 mx-3 mx-md-4 my-4"
         data-controller="detalhes sidebar favorito processos"
         data-action="favorito:alterado->processos#atualizar"
         data-processos-url-value="{{ favoritos ? '/v1/processos/favoritos' : '/v1/processos' }}"

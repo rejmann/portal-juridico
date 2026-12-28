@@ -22,9 +22,16 @@
     {% endblock %}
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
     <twig:Navbar />
-    {% block body %}{% endblock %}
+
+    <main class="container-lg flex-grow-1 my-4">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="container-lg small text-body-secondary d-none d-md-block">
+        <div class="border-top py-4">&copy; 2026 Portal Jurídico · Dados fictícios para o desafio técnico</div>
+    </footer>
 </body>
 
 </html>

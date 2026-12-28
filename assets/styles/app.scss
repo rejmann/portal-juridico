@@ -88,6 +88,12 @@ $offcanvas-title-line-height: $headings-line-height;
   --pj-danger-text: #842029;
 }
 
+.container-lg {
+  @include media-breakpoint-down(lg) {
+    --bs-gutter-x: 32px;
+  }
+}
+
 h1 {
   line-height: 40px;
   letter-spacing: -.5px;
@@ -235,12 +241,6 @@ h2 {
   min-height: 72px;
   background-color: var(--pj-navy);
   color: var(--pj-surface);
-
-  >.container-lg {
-    @include media-breakpoint-down(lg) {
-      --bs-gutter-x: 32px;
-    }
-  }
 }
 
 .navbar-titulo {
