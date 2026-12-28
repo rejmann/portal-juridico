@@ -1,4 +1,8 @@
-import type { ErrorResponse } from '../types/ErrorResponse';
+type ErrorResponse = {
+    message: string
+    error: string
+    status: number
+}
 
 const MENSAGEM_PADRAO = 'Ocorreu um erro inesperado. Tente novamente.';
 
@@ -15,8 +19,12 @@ export class HttpError extends Error {
     }
 
     static async fromResponse(response: Response): Promise<HttpError> {
-        const corpo: Partial<ErrorResponse> | null = await response.json().catch(() => null);
+        try {
+            const corpo: Partial<ErrorResponse> | null = await response.json();
 
-        return new HttpError(response.status, corpo ?? {});
+            return new HttpError(response.status, corpo ?? {});
+        } catch {
+            return new HttpError(response.status);
+        }
     }
 }

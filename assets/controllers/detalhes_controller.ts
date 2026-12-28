@@ -2,7 +2,7 @@ import { ActionEvent, Controller } from '@hotwired/stimulus';
 import type { ProcessoDetalhado, ProcessoNumero } from '../types/Processo';
 import { criarBadge } from '../utils/criarBadge.ts';
 import { formatDate, formatDateTime } from '../utils/formatDate.ts';
-import { httpRequest } from '../utils/httpRequest.ts';
+import { httpRequest } from '../http/httpRequest.ts';
 import { marcarFavorito } from '../utils/marcarFavorito.ts';
 import { preencherCampos } from '../utils/preencherCampos.ts';
 import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';

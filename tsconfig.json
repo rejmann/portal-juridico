@@ -13,5 +13,5 @@
         "noEmit": true,
         "allowImportingTsExtensions": true
     },
-    "include": ["assets/controllers/**/*.ts", "assets/utils/**/*.ts"]
+    "include": ["assets/**/*.ts"]
 }
