@@ -70,6 +70,10 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
 
         $reus = $this->getPartes(ParteFixtures::REUS);
 
+        $diasDesdeDistribuicao = range(start: 30, end: 365);
+
+        shuffle($diasDesdeDistribuicao);
+
         foreach (range(1, self::QUANTIDADE_MAXIMA) as $i) {
             $situacao = $situacoes[array_rand($situacoes)]
                 ?? throw new \RuntimeException('Situação não encontrada');
@@ -98,7 +102,7 @@ class ProcessoFixtures extends Fixture implements DependentFixtureInterface
                 $processo->favoritar();
             }
 
-            $data = new DateTimeImmutable('-30 days');
+            $data = new DateTimeImmutable(sprintf('-%d days', $diasDesdeDistribuicao[$i]));
 
             $this->setData($processo, 'dataDistribuicao', $data);
 
