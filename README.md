@@ -1,278 +1,213 @@
-# PortalJuridico Project
 
-Um template (template) de projeto PHP moderno usando Symfony 7.4 com Docker, ferramentas de qualidade de código e ambiente de desenvolvimento completo.
+# Portal de Consulta Processual
 
-## 📋 Visão Geral
+> Desafio técnico: módulo de consulta e acompanhamento de processos judiciais.
 
-Este projeto é um template base para desenvolvimento de aplicações web usando Symfony Framework. Inclui configuração completa de ambiente de desenvolvimento com Docker, ferramentas de análise de código, testes automatizados e estrutura organizacional otimizada.
+O foco do projeto é a qualidade do frontend: componentes reutilizáveis, boa usabilidade e código organizado.
 
-## 🛠 Stack Tecnológica
+## Sumário
 
-### Framework & Runtime
-- **PHP 8.5+** - Linguagem principal
-- **Symfony 7.4 (LTS)** - Framework web
-- **MySQL 9.7 (LTS)** - Banco de dados
-- **Redis** - Cache e filas
-- **Nginx** - Servidor web
-- **Docker & Docker Compose** - Containerização
+- [Como funciona](#como-funciona)
+- [Tecnologias](#tecnologias)
+- [Início rápido](#início-rápido)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Comandos (Make)](#comandos-make)
+- [Qualidade de código](#qualidade-de-código)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Solução de problemas](#solução-de-problemas)
+- [Documentação](#documentação)
 
-### Dependências Principais
-- **Doctrine ORM** - Mapeamento objeto-relacional
-- **Twig** - Template engine
-- **Symfony Security** - Autenticação e autorização
-- **Symfony Mailer** - Envio de emails
-- **Symfony Messenger** - Sistema de filas
-- **Monolog** - Sistema de logs
+## Como funciona
 
-### Ferramentas de Desenvolvimento
-- **PHPUnit** - Testes unitários
-- **PHPStan** - Análise estática de código
-- **PHP-CS-Fixer** - Formatação de código
-- **PHPMD** - Detector de bagunça de código
-- **Doctrine Fixtures** - Dados de teste
-- **Symfony Web Profiler** - Debug e profiling
+1. O Symfony renderiza a página com Twig.
+2. Os controllers Stimulus, escritos em TypeScript, buscam os dados na API.
+3. A tela é preenchida sem recarregar a página.
 
-### 📌 Política de Versões (Symfony LTS)
+Tudo roda em containers Docker.
 
-Este projeto utiliza **somente versões LTS (Long-Term Support) do Symfony**, atualmente a **7.4**, com correções de bugs até novembro de 2028 e de segurança até novembro de 2029.
+## Tecnologias
 
-A versão é travada em dois pontos do `composer.json`:
+| Camada         | Ferramentas                                   |
+| -------------- | ----------------------------------------------|
+| Backend        | PHP 8.5+, Symfony 7.4, Doctrine ORM           |
+| Frontend       | Twig, Stimulus, TypeScript, Sass, Bootstrap 5 |
+| Banco de dados | MySQL 9.7                                     |
+| Infraestrutura | Nginx, Docker e Docker Compose                |
+| Qualidade      | PHPUnit, PHPStan, PHP-CS-Fixer, PHPMD         |
+| Apoio          | Doctrine Fixtures, Symfony Web Profiler       |
 
-- `"symfony/*": "7.4.*"` em `require` e `require-dev`
-- `"extra.symfony.require": "7.4.*"`, que impede o Symfony Flex de instalar outra versão
-
-Ao atualizar dependências:
-
-- Use `cli/composer update` normalmente: apenas versões de patch da 7.4 serão instaladas.
-- **Não** migre para versões não-LTS (8.0, 8.1, 8.2...). A migração deve ocorrer apenas para a próxima LTS (**8.4**, prevista para novembro de 2027), em um PR dedicado.
-- Demais dependências (PHP, Doctrine, ferramentas de qualidade) podem seguir a última versão estável, desde que compatíveis com o Symfony LTS.
-
-## 🚀 Instalação e Configuração
+## Início rápido
 
 ### Pré-requisitos
-- Docker e Docker Compose
-- Make (opcional, mas recomendado)
-- Git
 
-### 1. Clone o projeto
+- Docker e Docker Compose
+- Git
+- Make (opcional, mas recomendado)
+
+### 1. Clone o repositório
+
 ```bash
-git clone <repository-url>
+git clone https://github.com/rejmann/portal-juridico
 cd portal-juridico
 ```
 
-### 2. Configuração inicial
+### 2. Rode a configuração inicial
+
 ```bash
-# Instala arquivo de ambiente e hooks do git
 make setup
 ```
 
-Este comando irá:
-- Copiar `.env.dist` para `.env`
-- Instalar hooks do git para pre-commit
-- Subir os containers Docker
-- Instalar dependências do Composer
-- Executar migrações do banco
-- Configurar permissões
-- Adicionar entrada no `/etc/hosts`
+Esse comando:
 
-### 3. Acesso à aplicação
-Após a instalação, a aplicação estará disponível em:
-- **Web**: http://portal-juridico.test:8080 ou http://localhost:8080
-- **MySQL**: localhost:3310
-- **Redis**: localhost:6379
+- copia `.env.dist` para `.env`
+- instala o hook de pre-commit do Git
+- sobe os containers
+- instala as dependências do Composer
+- executa as migrações do banco
+- ajusta as permissões dos arquivos
+- adiciona `portal-juridico.test` ao `/etc/hosts` (pode pedir sua senha de `sudo`)
 
-## 🐳 Docker Services
+### 3. Carregue os dados fictícios
 
-O projeto utiliza os seguintes serviços Docker:
-
-### app
-- Container principal da aplicação PHP-FPM
-- Base: PHP 8.5-FPM com extensões necessárias
-
-### nginx
-- Servidor web
-- Proxy reverso para a aplicação PHP
-
-### mysql
-- Banco de dados MySQL 9.7 (LTS)
-- Dados persistidos em volume Docker
-
-> **Atualizando um volume existente do MySQL 8.0:** o MySQL só permite upgrade a partir da LTS anterior, então o 9.7 não abre dados do 8.0 diretamente (`Invalid MySQL server upgrade`). Passe antes pela 8.4:
->
-> ```bash
-> docker compose stop mysql
-> # 1) altere temporariamente a imagem para mysql:8.4 no compose.yml
-> docker compose up -d mysql   # aguarde ficar healthy (upgrade 8.0 -> 8.4)
-> docker compose stop mysql
-> # 2) volte a imagem para mysql:9.7
-> docker compose up -d mysql   # upgrade 8.4 -> 9.7
-> ```
->
-> Em ambiente de desenvolvimento, também é possível recriar o volume do zero com `docker compose down -v` (**apaga todos os dados**).
->
-> Lembre-se também de atualizar o `serverVersion=9.7` no `DATABASE_URL` do seu `.env`.
-
-### redis
-- Cache e sistema de filas
-- Usado pelo Symfony Lock e Messenger
-
-## 📁 Estrutura do Projeto
-
-```
-portal-juridico/
-├── src/
-│   ├── App/           # Código da aplicação principal
-│   └── PortalJuridico/      # Módulos/domínios específicos
-├── config/            # Configurações do Symfony
-├── templates/         # Templates Twig
-├── tests/            # Testes automatizados
-├── migrations/       # Migrações do banco de dados
-├── public/           # Assets públicos
-├── devops/           # Configurações Docker
-├── bin/              # Scripts executáveis
-└── cli/              # Scripts CLI customizados
-```
-
-## 🔧 Comandos Disponíveis (Make)
-
-### Configuração e Infraestrutura
 ```bash
-make setup              # Configuração inicial completa
-make up                 # Iniciar ambiente de desenvolvimento
-make docker-up          # Apenas subir containers
-make composer-install   # Instalar dependências PHP
-make fix-permissions    # Corrigir permissões de arquivos
+make fixtures
 ```
 
-### Banco de Dados
+Popula o banco com processos, partes e movimentações de exemplo.
+
+### 4. Acesse
+
+| Serviço | Endereço                                                       |
+| ------- | -------------------------------------------------------------- |
+| Web     | http://portal-juridico.test:8080 ou http://localhost:8080      |
+| MySQL   | `localhost:3310`                                               |
+
+## Estrutura do projeto
+
+- **`src/PortalJuridico`**: as regras do negócio (processo, partes, movimentações)
+- **`src/App`**: a ligação com a web (rotas, API, dados de exemplo)
+- **`templates` e `assets`**: o que aparece na tela
+
+### Scripts da pasta `cli/`
+
+Cada script executa o comando correspondente dentro do container, sem precisar entrar nele.
+
+| Script                 | O que faz                              |
+| ---------------------- | -------------------------------------- |
+| `cli/console`          | Console do Symfony                     |
+| `cli/composer`         | Composer                               |
+| `cli/tests`            | Testes                                 |
+| `cli/phpstan`          | Análise estática                       |
+| `cli/phpmd`            | Detecção de problemas                  |
+| `cli/php-cs-fixer`     | Formatação de código                   |
+| `cli/run-at-container` | Qualquer comando dentro do container   |
+
+## Comandos (Make)
+
+### Ambiente
+
 ```bash
-make migrate            # Executar migrações
-make doctrine-diff      # Gerar migração baseada em mudanças nas entidades
-make empty-migration    # Criar migração vazia
-make migrations-check   # Verificar status das migrações
+make setup              # config inicial completa
+make up                 # sobre ambiente de desenvolvimento
+make composer-install   # instala as dependências PHP
+make fix-permissions    # corrige as permissões dos arquivos
 ```
 
-### Qualidade de Código
+### Banco de dados
+
 ```bash
-make check              # Executar todas as verificações
-make phpstan            # Análise estática com PHPStan
-make phpmd              # Detecção de problemas com PHPMD
-make php-cs-fixer       # Corrigir formatação do código
-make php-cs-fixer-check # Verificar formatação sem corrigir
-make auto-fix           # Corrigir problemas automaticamente
+make migrate            # executa as migrations pendentes
+make fixtures           # carrega os dados fictícios
+make doctrine-diff      # gera uma migration com o diff das entidades
+make empty-migration    # cria uma migration vazia
 ```
 
 ### TypeScript
-Os controllers Stimulus ficam em `assets/controllers/*_controller.ts`. O build só remove os tipos, sem conferi-los; para isso existe o `ts-check`.
+
+Os controllers Stimulus ficam em `assets/controllers/*_controller.ts`. O build apenas remove os tipos, sem validá-los. Para validar, use `make ts-check`.
+
 ```bash
-make ts-build           # Compilar uma vez
-make ts-watch           # Compilar a cada mudança
-make ts-types           # Baixar os tipos do Stimulus e do Bootstrap (uma vez, ou ao mudar o importmap)
-make ts-check           # Conferir os tipos
+make ts-build           # compilar o TS
+make ts-watch           # recompilar o TS a cada mudança
+make ts-check           # validar os tipos
 ```
 
-### Testes
+### Sass
+
 ```bash
-make tests              # Executar todos os testes
+make sass-build         # compilar o SCSS
+make sass-watch         # recompilar o SCSS a cada mudança
 ```
 
-## 🧪 Scripts CLI Customizados
+### Qualidade e testes
 
-O projeto inclui vários scripts personalizados na pasta `cli/`:
+```bash
+make check              # executa todas as verificações
+make tests              # executa todos os testes
+make phpstan            # análise estática
+make phpmd              # detecção de problemas
+make php-cs-fixer       # corrige a formatação
+make auto-fix           # corrige automaticamente o que for possível
+```
 
-- `cli/console` - Wrapper para comandos Symfony
-- `cli/composer` - Wrapper para Composer
-- `cli/tests` - Executar testes
-- `cli/phpstan` - Análise estática
-- `cli/phpmd` - Detector de problemas
-- `cli/php-cs-fixer` - Formatação de código
-- `cli/run-at-container` - Executar comandos dentro do container
+## Qualidade de código
 
-## 🔒 Qualidade e Padronização
+### Hook de pre-commit
 
-### Pre-commit Hook
-O projeto inclui um hook de pre-commit que executa:
-- Verificação de sintaxe PHP
-- PHPStan (análise estática)
-- PHPMD (detecção de problemas)
-- PHP-CS-Fixer (formatação)
+Antes de cada commit, o hook executa:
 
-### Configurações de Qualidade
-- **phpstan.neon** - Configuração do PHPStan
-- **phpmd.xml** - Regras do PHPMD
-- **phpunit.dist.xml** - Configuração dos testes
-- **.php-cs-fixer.dist.php** - Regras de formatação
+1. verificação de sintaxe PHP
+2. PHPStan
+3. PHPMD
+4. PHP-CS-Fixer
 
-## 🌐 Variáveis de Ambiente
+### Arquivos de configuração
 
-As principais variáveis estão no arquivo `.env`:
+| Arquivo                  | Ferramenta    |
+| ------------------------ | ------------- |
+| `phpstan.neon`           | PHPStan       |
+| `phpmd.xml`              | PHPMD         |
+| `phpunit.dist.xml`       | PHPUnit       |
+| `.php-cs-fixer.dist.php` | PHP-CS-Fixer  |
+
+### Padrões adotados
+
+- Formatação PSR-12
+- PHPStan no nível máximo
+- Testes para todo código novo
+- Classes e métodos públicos documentados
+
+## Variáveis de ambiente
+
+As principais variáveis ficam no `.env`, gerado a partir do `.env.dist`:
 
 ```env
-APP_ENV=dev                    # Ambiente (dev/prod)
-APP_SECRET=<secret>            # Chave secreta do Symfony
-APP_DOMAIN=portal-juridico.test       # Domínio da aplicação
-APP_PORT=8080                  # Porta da aplicação
-DATABASE_URL=mysql://...       # URL do banco de dados
-REDIS_URL=redis://redis        # URL do Redis
-MAILER_DSN=null://null         # Configuração do mailer
+APP_ENV=dev                      # Ambiente (dev/prod)
+APP_SECRET=<secret>              # Chave secreta do Symfony
+APP_DOMAIN=portal-juridico.test  # Domínio da aplicação
+APP_PORT=8080                    # Porta da aplicação
+DATABASE_URL=mysql://...         # Conexão com o banco de dados
+REDIS_URL=redis://redis          # Conexão com o Redis
+MAILER_DSN=null://null           # Envio de e-mails (desativado em dev)
 ```
 
-## 🤝 Contribuição
+## Solução de problemas
 
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -am 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
+- **Erro de permissão:** rode `make fix-permissions`.
+- **O site não carrega:** confira se o `/etc/hosts` tem `127.0.0.1 portal-juridico.test` e se a porta 8080 está livre. Também dá para acessar por http://localhost:8080.
 
-### Padrões de Código
-- Seguir PSR-12 para formatação
-- Utilizar PHPStan nível máximo
-- Manter cobertura de testes
-- Documentar classes e métodos públicos
-
-## 🆘 Troubleshooting
-
-### Problemas Comuns
-
-**Erro de permissões:**
-```bash
-make fix-permissions
-```
-
-**Containers não sobem:**
-```bash
-docker compose down
-docker compose up -d --remove-orphans
-```
-
-**Banco de dados não conecta:**
-- Verificar se o MySQL está healthy: `docker compose ps`
-- Verificar logs: `docker compose logs mysql`
-
-**Site não carrega:**
-- Verificar se foi adicionado ao `/etc/hosts`: `127.0.0.1 portal-juridico.test`
-- Verificar se a porta 8080 está livre
-
-### Comandos Úteis de Debug
+### Comandos úteis
 
 ```bash
-# Ver logs dos containers
-docker compose logs -f
-
-# Executar bash no container da aplicação
-docker compose exec app bash
-
-# Ver status dos serviços
-docker compose ps
-
-# Limpar cache do Symfony
-cli/console cache:clear
+make up                   # sobe o ambiente (depois do primeiro setup)
+cli/console <comando>     # executa o bin/console do Symfony no container
+cli/console cache:clear   # limpa o cache, se necessario
 ```
 
-## 📚 Documentação Adicional
+## Documentação
 
-- [Symfony Documentation](https://symfony.com/doc)
+- [Symfony](https://symfony.com/doc)
+- [Stimulus](https://stimulus.hotwired.dev/handbook/introduction)
 - [Doctrine ORM](https://www.doctrine-project.org/projects/orm.html)
 - [PHPUnit](https://phpunit.de/documentation.html)
 - [PHPStan](https://phpstan.org/user-guide/getting-started)
