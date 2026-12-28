@@ -3,12 +3,12 @@
 namespace App\Serializar\Normalizer\Processo;
 
 use Override;
-use PortalJuridico\Processo\ProcessosEncontrados;
+use PortalJuridico\Processo\ProcessosEncontradosDTO;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-class ProcessosEncontradosNormalizer implements NormalizerAwareInterface, NormalizerInterface
+class ProcessosEncontradosDTONormalizer implements NormalizerAwareInterface, NormalizerInterface
 {
     use NormalizerAwareTrait;
 
@@ -19,7 +19,7 @@ class ProcessosEncontradosNormalizer implements NormalizerAwareInterface, Normal
         ?string $format = null,
         array $context = [],
     ): array {
-        assert($data instanceof ProcessosEncontrados);
+        assert($data instanceof ProcessosEncontradosDTO);
 
         $processos = $this->normalizer->normalize(
             data: $data->processos,
@@ -40,12 +40,12 @@ class ProcessosEncontradosNormalizer implements NormalizerAwareInterface, Normal
         ?string $format = null,
         array $context = [],
     ): bool {
-        return $data instanceof ProcessosEncontrados;
+        return $data instanceof ProcessosEncontradosDTO;
     }
 
     #[Override]
     public function getSupportedTypes(?string $format): array
     {
-        return [ProcessosEncontrados::class => true];
+        return [ProcessosEncontradosDTO::class => true];
     }
 }

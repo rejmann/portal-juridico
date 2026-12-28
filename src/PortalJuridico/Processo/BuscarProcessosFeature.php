@@ -11,9 +11,9 @@ readonly class BuscarProcessosFeature
     ) {
     }
 
-    public function execute(BuscarProcessosDTO $dto): ProcessosEncontrados
+    public function execute(BuscarProcessosDTO $dto): ProcessosEncontradosDTO
     {
-        return new ProcessosEncontrados(
+        return new ProcessosEncontradosDTO(
             processos: $this->processoRepository->buscarFiltrado($dto),
             indicadores: $this->processoRepository->contarPorSituacao($dto),
         );

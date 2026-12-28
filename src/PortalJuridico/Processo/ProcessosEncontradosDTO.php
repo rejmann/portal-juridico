@@ -5,7 +5,7 @@ namespace PortalJuridico\Processo;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use PortalJuridico\Processo;
 
-readonly class ProcessosEncontrados
+readonly class ProcessosEncontradosDTO
 {
     /**
      * @param Paginator<Processo> $processos
