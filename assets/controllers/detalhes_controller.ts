@@ -3,6 +3,7 @@ import type { ProcessoDetalhado, ProcessoNumero } from '../types/Processo';
 import { criarBadge } from '../utils/criarBadge.ts';
 import { formatDate, formatDateTime } from '../utils/formatDate.ts';
 import { httpRequest } from '../utils/httpRequest.ts';
+import { marcarFavorito } from '../utils/marcarFavorito.ts';
 import { preencherCampos } from '../utils/preencherCampos.ts';
 import { preencherMensagemErro } from '../utils/preencherMensagemErro.ts';
 
@@ -81,10 +82,11 @@ export default class extends Controller<HTMLElement> {
             ...processo.movimentacoes.map((movimentacao) => this.criarMovimentacao(movimentacao)),
         );
 
-        const favorito = String(processo.favorito)
-        this.favoritoTarget.dataset.favorito = favorito;
-        this.favoritoTarget.dataset.favoritoNumeroParam = processo.numero;
-        this.favoritoTarget.setAttribute('aria-pressed', favorito);
+        marcarFavorito({
+            botao: this.favoritoTarget,
+            numero: processo.numero,
+            favorito: processo.favorito,
+        });
     }
 
     private mostrarEstado(estado: Estado): void {

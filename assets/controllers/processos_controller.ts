@@ -3,6 +3,7 @@ import { criarBadge } from '../utils/criarBadge.ts';
 import { debounce } from '../utils/debounce.ts';
 import { formatDateTime } from '../utils/formatDate.ts';
 import { formatNumber } from '../utils/formatNumber.ts';
+import { marcarFavorito } from '../utils/marcarFavorito.ts';
 import PaginatorController from '../utils/PaginatorController.ts';
 import { preencherCampos } from '../utils/preencherCampos.ts';
 
@@ -151,9 +152,11 @@ export default class extends PaginatorController<ProcessosEncontrados> {
             return item;
         }
 
-        favorito.dataset.favorito = String(processo.favorito);
-        favorito.dataset.favoritoNumeroParam = processo.numero;
-        favorito.setAttribute('aria-pressed', String(processo.favorito));
+        marcarFavorito({
+            botao: favorito,
+            numero: processo.numero,
+            favorito: processo.favorito,
+        });
 
         return item;
     }
