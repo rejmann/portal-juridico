@@ -7,7 +7,7 @@ type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 
 type PaginarEvent = CustomEvent<{ pagina: number }>;
 
-export default abstract class<Resposta extends Paginador<unknown>> extends Controller<HTMLElement> {
+export default abstract class <Resposta extends Paginador<unknown>> extends Controller<HTMLElement> {
     static targets = ['lista', 'paginacao', 'estado', 'botao'];
     static values = { url: String };
 
@@ -65,14 +65,16 @@ export default abstract class<Resposta extends Paginador<unknown>> extends Contr
             this.atualizarPaginacao(resposta.metadata);
             this.mostrar(resposta.metadata.totalItems > 0 ? 'lista' : 'vazio');
         } catch (erro) {
-            if (!requisicao.signal.aborted) {
-                preencherMensagemErro(
-                    this.estadoTargets.find(({ dataset }) => dataset.estado === 'erro'),
-                    erro,
-                );
-                this.falhar();
-                this.mostrar('erro');
+            if (requisicao.signal.aborted) {
+                return;
             }
+
+            preencherMensagemErro(
+                this.estadoTargets.find(({ dataset }) => dataset.estado === 'erro'),
+                erro,
+            );
+            this.falhar();
+            this.mostrar('erro');
         }
     }
 
@@ -80,7 +82,7 @@ export default abstract class<Resposta extends Paginador<unknown>> extends Contr
         this.requisicao?.abort();
     }
 
-    protected falhar(): void {}
+    protected falhar(): void { }
 
     protected mostrar(estado: Estado): void {
         for (const elemento of this.estadoTargets) {
@@ -122,9 +124,11 @@ export default abstract class<Resposta extends Paginador<unknown>> extends Contr
         this.paginacaoTarget.dataset.paginacaoAtualValue = String(pagina);
         this.paginacaoTarget.dataset.paginacaoTotalValue = String(totalPaginas);
 
-        if (pagina !== this.pagina) {
-            this.pagina = pagina;
-            this.atualizarUrl(this.parametros());
+        if (pagina === this.pagina) {
+            return;
         }
+
+        this.pagina = pagina;
+        this.atualizarUrl(this.parametros());
     }
 }

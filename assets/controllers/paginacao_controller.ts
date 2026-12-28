@@ -1,6 +1,6 @@
 import { ActionEvent, Controller } from '@hotwired/stimulus';
 import { Events } from '../types/events.ts';
-import { formatTotal } from '../utils/formatTotal.ts';
+import { formatNumber } from '../utils/formatNumber.ts';
 import { listarPaginas, RETICENCIAS } from '../utils/listarPaginas.ts';
 
 type IrEvent = ActionEvent & {
@@ -56,7 +56,7 @@ export default class extends Controller<HTMLElement> {
         this.anteriorTarget.disabled = this.atualValue <= 1;
         this.proximaTarget.disabled = this.atualValue >= this.totalValue;
         this.resumoTarget.textContent =
-            `Página ${formatTotal(this.atualValue)} de ${formatTotal(this.totalValue)}`;
+            `Página ${formatNumber(this.atualValue)} de ${formatNumber(this.totalValue)}`;
 
         this.numerosTarget.replaceChildren(
             ...listarPaginas(this.atualValue, this.totalValue).map((pagina) =>
@@ -71,16 +71,20 @@ export default class extends Controller<HTMLElement> {
         const item = this.modeloNumeroTarget.content.cloneNode(true) as DocumentFragment;
         const botao = item.querySelector<HTMLElement>('button');
 
-        if (botao) {
-            botao.textContent = formatTotal(pagina);
-            botao.dataset.paginacaoPaginaParam = String(pagina);
-            botao.setAttribute('aria-label', `Página ${formatTotal(pagina)}`);
-
-            if (pagina === this.atualValue) {
-                botao.classList.add('active');
-                botao.setAttribute('aria-current', 'page');
-            }
+        if (!botao) {
+            return item;
         }
+
+        botao.textContent = formatNumber(pagina);
+        botao.dataset.paginacaoPaginaParam = String(pagina);
+        botao.setAttribute('aria-label', `Página ${formatNumber(pagina)}`);
+
+        if (pagina !== this.atualValue) {
+            return item
+        }
+
+        botao.classList.add('active');
+        botao.setAttribute('aria-current', 'page');
 
         return item;
     }
