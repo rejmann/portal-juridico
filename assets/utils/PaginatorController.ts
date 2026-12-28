@@ -1,6 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 import type { Metadata, Paginador } from '../types/Paginador';
 import { httpRequest } from './httpRequest.ts';
+import { preencherMensagemErro } from './preencherMensagemErro.ts';
 
 type Estado = 'lista' | 'carregando' | 'vazio' | 'erro';
 
@@ -63,8 +64,12 @@ export default abstract class<Resposta extends Paginador<unknown>> extends Contr
             this.renderizar(resposta);
             this.atualizarPaginacao(resposta.metadata);
             this.mostrar(resposta.metadata.totalItems > 0 ? 'lista' : 'vazio');
-        } catch {
+        } catch (erro) {
             if (!requisicao.signal.aborted) {
+                preencherMensagemErro(
+                    this.estadoTargets.find(({ dataset }) => dataset.estado === 'erro'),
+                    erro,
+                );
                 this.falhar();
                 this.mostrar('erro');
             }

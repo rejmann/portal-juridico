@@ -6,7 +6,7 @@
             {{ ux_icon(icon, { width: '28px', height: '28px' }) }}
         </span>
         <h2 class="h3 mb-0">{{ titulo }}</h2>
-        <p class="estado-texto small mb-0">{{ texto }}</p>
+        <p class="estado-texto small mb-0" data-mensagem-padrao="{{ texto }}">{{ texto }}</p>
         {% block content %}{% endblock %}
     </div>
 </div>
