@@ -542,6 +542,10 @@ h2 {
     --bs-card-spacer-y: 14px;
   }
 
+  @media (max-width: 359.98px) {
+    --bs-card-spacer-x: 8px;
+  }
+
   .card-body {
     flex-grow: 0;
   }
@@ -550,6 +554,10 @@ h2 {
 .indicador {
   gap: 10px;
 
+  @media (max-width: 374.98px) {
+    gap: 8px;
+  }
+
   @include media-breakpoint-up(md) {
     gap: 16px;
   }
@@ -557,6 +565,11 @@ h2 {
 
 .indicador-label {
   line-height: 20px;
+
+  @media (max-width: 359.98px) {
+    font-size: 12px;
+    line-height: 16px;
+  }
 }
 
 .indicador-icone {
@@ -564,6 +577,21 @@ h2 {
   height: 48px;
   background-color: $body-tertiary-bg;
   color: $primary;
+
+  @media (max-width: 374.98px) {
+    width: 40px;
+    height: 40px;
+  }
+
+  @media (max-width: 359.98px) {
+    width: 32px;
+    height: 32px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
 }
 
 @each $situacao in (andamento, aguardando, baixado) {
